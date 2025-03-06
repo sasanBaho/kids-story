@@ -13,6 +13,12 @@ enum AgeRange: String, CaseIterable {
     case tenToTwelve = "10-12"
 }
 
+enum StoryLength: String, CaseIterable {
+    case ThreeToFive = "3-5"
+    case sixToNine = "6-9"
+    case nineToTwelve = "9-12"
+}
+
 enum Language: String, CaseIterable, Identifiable {
     case english = "en"
     case french = "fr"
@@ -67,7 +73,7 @@ class StoryGenerator: ObservableObject {
     @Published var kidsName: String = ""
     @Published var useKidsName: Bool = true
     @Published var kidsAge: AgeRange = .fourToSix
-    @Published var storyLength: String = "3-5"
+    @Published var storyLength: StoryLength = .ThreeToFive
     @Published var language: Language = .english
     @Published var storyDescription: String = ""
 

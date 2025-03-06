@@ -86,7 +86,7 @@ struct GenerateStoryView: View {
                     showErrorAlert = true
                 }
                 .navigationDestination(isPresented: $showStoryView) {
-                    StoryView(storyText: viewModel.storyText)
+                    ReadStoryView(storyText: viewModel.storyText)
                 }
             }
         }

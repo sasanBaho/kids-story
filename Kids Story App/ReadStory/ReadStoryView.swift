@@ -1,7 +1,7 @@
 import SwiftUI
 import AVFoundation
 
-struct StoryView: View {
+struct ReadStoryView: View {
     @State private var fontSize: CGFloat = 18
     @State private var isDarkMode = false
     @State private var isLiked = false

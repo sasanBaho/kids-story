@@ -45,7 +45,7 @@ struct TabViewBuilder: View {
                         Label(Tab.home.title, systemImage: Tab.home.iconName)
                     }
                     .tag(Tab.home)
-                StoryView(storyText: "Once upon a time ...")
+                ReadStoryView(storyText: "Once upon a time ...")
                     .tabItem {
                         Label(Tab.favorites.title, systemImage: Tab.favorites.iconName)
                     }

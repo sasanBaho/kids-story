@@ -13,7 +13,7 @@ enum AgeRange: String, CaseIterable {
     case tenToTwelve = "10-12"
 }
 
-enum StoryLength: String, CaseIterable {
+enum StoryTime: String, CaseIterable {
     case ThreeToFive = "3-5"
     case sixToNine = "6-9"
     case nineToTwelve = "9-12"
@@ -73,7 +73,7 @@ class StoryGenerator: ObservableObject {
     @Published var kidsName: String = ""
     @Published var useKidsName: Bool = true
     @Published var kidsAge: AgeRange = .fourToSix
-    @Published var storyLength: StoryLength = .ThreeToFive
+    @Published var storyTime: StoryTime = .ThreeToFive
     @Published var language: Language = .english
     @Published var storyDescription: String = ""
 
@@ -85,7 +85,7 @@ class StoryGenerator: ObservableObject {
         }
 
         basePrompt += "Age range: \(kidsAge.rawValue). "
-        basePrompt += "Story length: \(storyLength) paragraphs. "
+        basePrompt += "Story length: \(storyTime) paragraphs. "
         basePrompt += "Language: \(language.rawValue). "
 
         if !storyDescription.isEmpty {

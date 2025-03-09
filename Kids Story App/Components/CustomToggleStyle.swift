@@ -15,18 +15,18 @@ struct CustomToggleStyle: ToggleStyle {
             isOn.toggle()
         }) {
             HStack(alignment: .center) {
-                Text("Use my kid's name as a main character")
-                    .font(.custom("Arial Rounded MT Bold", size: 16))
-                    .foregroundColor(.mainOrange)
+                Text("Make my child the hero of the story!")
+                    .font(.custom("Arial Rounded MT Bold", size: 14))
+                    .foregroundColor(.white)
                     .multilineTextAlignment(.leading)
                     .frame(maxWidth: .infinity, alignment: .leading)
 
                 RoundedRectangle(cornerRadius: 12)
-                    .fill(isOn ? Color.mainDarkGreen : Color.gray)
+                    .fill(isOn ? .white : Color.gray)
                     .frame(width: 40, height: 25)
                     .overlay(
                         Circle()
-                            .fill(Color.mainOrange)
+                            .fill(Color.mainDarkGreen)
                             .padding(3)
                             .offset(x: isOn ? 7 : -7)
                             .animation(.easeInOut(duration: 0.2), value: isOn)

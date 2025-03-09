@@ -51,7 +51,7 @@ struct TabViewBuilder: View {
                     }
                     .tag(Tab.favorites)
             }
-            .tint(Color(.systemBrown))
+            .tint(Color(.mainDarkGreen))
             .tabViewStyle(.automatic)
           
         }

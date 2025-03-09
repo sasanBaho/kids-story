@@ -9,6 +9,7 @@ import SwiftUI
 
 struct RoundedButton: View {
     var title: String
+    var icon: String
     var backgroundColor: Color
     var shadowColor: Color
     var textColor: Color
@@ -27,11 +28,19 @@ struct RoundedButton: View {
                         .fill(backgroundColor)
                         .frame(maxWidth: .infinity, maxHeight: 40)
                         .shadow(color: Color.black.opacity(0.2), radius: 3, x: 0, y: 3)
-
-                    Text(title)
-                        .font(.system(size: 18, weight: .bold))
-                        .foregroundColor(textColor)
-                        .frame(maxWidth: .infinity, minHeight: 40)
+                    HStack (alignment: .center) {
+                        
+                        Text(title)
+                            .font(.custom("Arial Rounded MT Bold", size: 18))
+                            .foregroundColor(textColor)
+                            .frame(minHeight: 40)
+                        
+                        Image(systemName: icon)
+                            .foregroundColor(textColor)
+                            .font(.system(size: 18))
+                    }
+                    .frame(maxWidth: .infinity)
+                    
                 }
             }
         }
@@ -40,5 +49,5 @@ struct RoundedButton: View {
 
 
 #Preview {
-    RoundedButton(title: "Next", backgroundColor: .blue, shadowColor: .green, textColor: .white, action: {})
+    RoundedButton(title: "Next", icon: "book.pages.fill", backgroundColor: .blue, shadowColor: .green, textColor: .white, action: {})
 }

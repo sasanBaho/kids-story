@@ -22,7 +22,7 @@ struct RoundedButton: View {
                     RoundedRectangle(cornerRadius: 10)
                         .fill(shadowColor)
                         .frame(maxWidth: .infinity, maxHeight: 40)
-                        .offset(x: -1, y: 6)
+                        .offset(x: 0, y: 6)
 
                     RoundedRectangle(cornerRadius: 10)
                         .fill(backgroundColor)

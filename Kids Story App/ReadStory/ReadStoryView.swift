@@ -53,7 +53,7 @@ struct ReadStoryView: View {
                 HStack {
                     Button(action: shareStory) {
                         Image(systemName: "arrowshape.turn.up.right.fill")
-                            .foregroundColor(.mainDarkGreen)
+                            .foregroundColor(.mainDarkBlue)
                     }
                     
                     Spacer()
@@ -66,7 +66,7 @@ struct ReadStoryView: View {
                         isLiked.toggle()
                     }) {
                         Image(systemName: isLiked ? "heart.fill" : "heart")
-                            .foregroundColor(isLiked ? .mainDarkGreen : .gray)
+                            .foregroundColor(isLiked ? .mainDarkBlue : .gray)
                     }
                 }
                 .padding(.horizontal)
@@ -83,7 +83,7 @@ struct ReadStoryView: View {
                     }) {
                         Image(systemName: isPlaying ? "pause.circle.fill" : "play.circle.fill")
                             .font(.system(size: 60))
-                            .foregroundColor(.mainDarkGreen)
+                            .foregroundColor(.mainDarkBlue)
                     }
                     
                     Menu {
@@ -92,7 +92,7 @@ struct ReadStoryView: View {
                     } label: {
                         Image(systemName: "ellipsis")
                             .font(.title)
-                            .foregroundColor(.mainDarkGreen)
+                            .foregroundColor(.mainDarkBlue)
                     }
                 }
                 .padding(.bottom, 20)
@@ -105,18 +105,18 @@ struct ReadStoryView: View {
         var fontSizeSelector: some View {
             HStack(spacing: 8) {
                 Button("A−") { fontSize = 14 }
-                Circle().fill(Color.mainDarkGreen).frame(width: 6, height: 6)
+                Circle().fill(Color.mainDarkBlue).frame(width: 6, height: 6)
                 Button("A") { fontSize = 18 }
-                Circle().fill(Color.mainDarkGreen).frame(width: 6, height: 6)
+                Circle().fill(Color.mainDarkBlue).frame(width: 6, height: 6)
                 Button("A+") { fontSize = 24 }
             }
-            .foregroundColor(.mainDarkGreen)
+            .foregroundColor(.mainDarkBlue)
         }
         
         struct PageIndicator: View {
             var body: some View {
                 HStack(spacing: 4) {
-                    Circle().fill(Color.mainDarkGreen).frame(width: 6, height: 6)
+                    Circle().fill(Color.mainDarkBlue).frame(width: 6, height: 6)
                     Circle().fill(Color.gray).frame(width: 6, height: 6)
                     Circle().fill(Color.gray).frame(width: 6, height: 6)
                 }

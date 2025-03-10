@@ -15,7 +15,7 @@ enum AgeRange: String, CaseIterable {
 
 enum StoryTime: String, CaseIterable {
     case ThreeToFive = "3-5"
-    case sixToNine = "6-9"
+    case sixToEight = "6-8"
     case nineToTwelve = "9-12"
 }
 
@@ -70,12 +70,35 @@ enum Language: String, CaseIterable, Identifiable {
 }
 
 class StoryGenerator: ObservableObject {
-    @Published var kidsName: String = ""
-    @Published var useKidsName: Bool = true
-    @Published var kidsAge: AgeRange = .fourToSix
-    @Published var storyTime: StoryTime = .ThreeToFive
-    @Published var language: Language = .english
+    @Published var kidsName: String {
+        didSet { UserDefaults.standard.set(kidsName, forKey: "kidsName") }
+    }
+    
+    @Published var useKidsName: Bool {
+        didSet { UserDefaults.standard.set(useKidsName, forKey: "useKidsName") }
+    }
+    
+    @Published var kidsAge: AgeRange {
+        didSet { UserDefaults.standard.set(kidsAge.rawValue, forKey: "kidsAge") }
+    }
+    
+    @Published var storyTime: StoryTime {
+        didSet { UserDefaults.standard.set(storyTime.rawValue, forKey: "storyTime") }
+    }
+    
+    @Published var language: Language {
+        didSet { UserDefaults.standard.set(language.rawValue, forKey: "language") }
+    }
+    
     @Published var storyDescription: String = ""
+
+    init() {
+        self.kidsName = UserDefaults.standard.string(forKey: "kidsName") ?? ""
+        self.useKidsName = UserDefaults.standard.bool(forKey: "useKidsName")
+        self.kidsAge = AgeRange(rawValue: UserDefaults.standard.string(forKey: "kidsAge") ?? AgeRange.fourToSix.rawValue) ?? .fourToSix
+        self.storyTime = StoryTime(rawValue: UserDefaults.standard.string(forKey: "storyTime") ?? StoryTime.ThreeToFive.rawValue) ?? .ThreeToFive
+        self.language = Language(rawValue: UserDefaults.standard.string(forKey: "language") ?? Language.english.rawValue) ?? .english
+    }
 
     var prompt: String {
         var basePrompt = "Generate a story. "

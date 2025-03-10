@@ -1,3 +1,9 @@
+//
+//  GenerateStoryView.swift
+//  Kids Story App
+//
+//  Created by Sasan Baho on 2025-03-09.
+//
 import SwiftUI
 
 struct GenerateStoryView: View {
@@ -10,54 +16,46 @@ struct GenerateStoryView: View {
     
     var body: some View {
         NavigationStack {
-            
             ZStack {
-                Color(.mainGreen) // Background color
+                LinearGradient(gradient: Gradient(colors: [.mainLightBlue, .white, .mainLightPurple,.mainLightBlue, .mainLightBlue, .white, .mainLightBlue]), startPoint: .topLeading , endPoint: .bottomTrailing)
                     .edgesIgnoringSafeArea(.all)
                 
-                
                 ScrollView {
-                    VStack {
-                        Image("mother-kids")
-                            .resizable()
-                            .scaledToFit()
-                            .cornerRadius(10)
-                            .padding(.horizontal, 20)
-                            .frame(maxWidth: UIScreen.main.bounds.size.width * 1.7)
-                            .rotationEffect(Angle.degrees(-9))
-                            .offset(y: -60)
-                    }
-                    .ignoresSafeArea()
-                    
                     VStack(alignment: .center) {
-//                        Text("Create Story")
-//                            .font(.custom("Marker Felt", size: 32))
-//                            .foregroundColor(.white)
-//
-                        
+                        HStack () {
+                            Spacer()
+                            
+                            Image("girl-reading")
+                                .resizable()
+                                .scaledToFit()
+                                .frame(width: 170)
+                                .padding(.trailing, 30)
+                                
+                        }
                         VStack(alignment: .leading) {
                             HStack {
                                 Text("Your Kid's Name:")
-                                    .font(.custom("Arial Rounded MT Bold", size: 18))
-                                    .foregroundColor(.white)
+                                    .font(.custom("Arial Rounded MT Bold", size: 17))
+                                    .foregroundColor(.mainDarkBlue)
                                 
                                 Spacer()
                                 
                                 TextField("Enter your child's name(s)", text: $storyGenerator.kidsName)
-                                    .font(.custom("Arial Rounded MT Bold", size: 13))
+                                    .font(.custom("Arial Rounded MT Bold", size: 14))
                                     .frame(height: 40)
                                     .padding(.horizontal, 5)
-                                    .foregroundStyle(Color.mainDarkGreen)
+                                    .foregroundStyle(Color.black.opacity(0.8))
                                     .background(Color.white.opacity(0))
                                     .cornerRadius(8)
                                     .disabled(!storyGenerator.useKidsName)
                                     .overlay(
-                                         Rectangle()
-                                             .frame(height: 1) // Border height
-                                             .foregroundColor(.white) // Border color
-                                             .padding(.top, 38), // Position at the bottom
-                                         alignment: .bottom
-                                     )
+                                        Rectangle()
+                                            .frame(height: 1)
+                                            .foregroundColor(Color.mainDarkBlue)
+                                            .padding(.top, 38),
+                                        alignment: .bottom
+                                    )
+                                    .opacity(storyGenerator.useKidsName ? 1 : 0.3)
                             }
                             .padding(.horizontal)
                             
@@ -66,13 +64,13 @@ struct GenerateStoryView: View {
                             .toggleStyle(CustomToggleStyle(isOn: $storyGenerator.useKidsName))
                             .padding(.horizontal)
                             .padding(.vertical, 10)
-                                                        
+                            
                             HStack {
                                 Text("Your kid’s age:")
                                     .font(.custom("Arial Rounded MT Bold", size: 16))
-                                    .foregroundColor(.white)
+                                    .foregroundColor(.mainDarkBlue)
                                     .frame(minWidth:115, alignment: .leading)
-
+                                
                                 Spacer()
                                 
                                 ForEach(AgeRange.allCases, id: \.self) { age in
@@ -83,9 +81,9 @@ struct GenerateStoryView: View {
                                         .padding(6)
                                         .frame(maxWidth: .infinity)
                                         .background(isSelected ? Color.white.opacity(1) : Color.white.opacity(0.6))
-                                        .foregroundStyle(isSelected ? Color.mainDarkGreen : Color.mainDarkGreen.opacity(0.4))
+                                        .foregroundStyle(isSelected ? Color.mainDarkBlue : Color.mainDarkBlue.opacity(0.8))
                                         .cornerRadius(8)
-                                        
+                                    
                                         .onTapGesture {
                                             storyGenerator.kidsAge = age
                                         }
@@ -94,28 +92,33 @@ struct GenerateStoryView: View {
                             .padding(.horizontal)
                             .padding(.bottom)
                             
+                            Text("Tell us an idea for the story!")
+                                .font(.custom("Arial Rounded MT Bold", size: 16))
+                                .foregroundColor(.mainDarkBlue)
+                                .padding(.horizontal)
+                            
                             ZStack(alignment: .topLeading) {
                                 TextEditor(text: $storyGenerator.storyDescription)
-                                    .foregroundStyle(Color.mainDarkGreen)
+                                    .foregroundStyle(Color.black.opacity(0.8))
                                     .font(.custom("Arial Rounded MT Bold", size: 16))
                                     .frame(height: 80)
                                     .cornerRadius(7)
-                                    .padding(.horizontal, 20)
-                                    .tint(.mainDarkGreen)
+                                    .padding(.horizontal)
+                                    .tint(Color.black.opacity(0.7))
                                     .autocorrectionDisabled(true)
                                 if storyGenerator.storyDescription.isEmpty {
-                                    Text("Tell us an idea for the story! \n(e.g., A brave girl exploring a magical forest)")
+                                    Text("e.g., A brave girl exploring a magical forest")
                                         .font(.custom("Arial Rounded MT Bold", size: 14))
-                                        .foregroundColor(.mainDarkGreen.opacity(0.3))
+                                        .foregroundColor(.gray.opacity(0.4))
                                         .padding(.top, 5)
-                                        .padding(.leading, 30)
+                                        .padding(.leading, 22)
                                 }
                             }
-
+                            
                             HStack {
                                 Text("Story time:")
                                     .font(.custom("Arial Rounded MT Bold", size: 16))
-                                    .foregroundColor(.white)
+                                    .foregroundColor(.mainDarkBlue)
                                     .frame(minWidth:115, alignment: .leading)
                                 
                                 Spacer()
@@ -128,7 +131,7 @@ struct GenerateStoryView: View {
                                         .padding(6)
                                         .frame(maxWidth: .infinity)
                                         .background(isSelected ? Color.white.opacity(1) : Color.white.opacity(0.6))
-                                        .foregroundStyle(isSelected ? Color.mainDarkGreen : Color.mainDarkGreen.opacity(0.4))
+                                        .foregroundStyle(isSelected ? Color.mainDarkBlue : Color.mainDarkBlue.opacity(0.8))
                                         .cornerRadius(8)
                                         .onTapGesture {
                                             storyGenerator.storyTime = time
@@ -136,12 +139,12 @@ struct GenerateStoryView: View {
                                 }
                             }
                             .padding(.top, 10)
-                            .padding(.horizontal, 20)
+                            .padding(.horizontal)
                             
                             HStack {
                                 Text("Story language:")
                                     .font(.custom("Arial Rounded MT Bold", size: 16))
-                                    .foregroundColor(.white)
+                                    .foregroundColor(.mainDarkBlue)
                                 
                                 Spacer()
                                 
@@ -152,28 +155,28 @@ struct GenerateStoryView: View {
                                         }) {
                                             Text(language.displayName)
                                                 .font(.custom("Arial Rounded MT Bold", size: 16))
-                                                .foregroundColor(.mainDarkGreen)
+                                                .foregroundColor(.mainDarkBlue)
                                         }
                                     }
                                 } label: {
                                     HStack {
                                         Text(storyGenerator.language.displayName)
                                             .font(.custom("Arial Rounded MT Bold", size: 16))
-                                            .foregroundColor(Color.mainDarkGreen)
+                                            .foregroundColor(Color.mainDarkBlue)
                                         Image(systemName: "chevron.down")
-                                            .foregroundColor(Color.mainDarkGreen)
+                                            .foregroundColor(Color.mainDarkBlue)
                                     }
                                     .cornerRadius(8)
                                 }
-
+                                
                             }
                             .padding(.vertical, 15)
-                            .padding(.horizontal, 20)
+                            .padding(.horizontal)
                             
                             RoundedButton(
                                 title: "Create My Story!",
                                 icon: "book.pages.fill",
-                                backgroundColor: .mainDarkGreen,
+                                backgroundColor: .mainDarkBlue,
                                 shadowColor: .white,
                                 textColor: .white
                             ) {
@@ -184,11 +187,22 @@ struct GenerateStoryView: View {
                             }
                             .padding(.horizontal, 20)
                             .padding(.top)
+                            .zIndex(100)
+                            
+                            HStack () {
+                                Image("boy-reading")
+                                    .resizable()
+                                    .scaledToFit()
+                                    .frame(width: 180)
+                                    .rotationEffect(Angle(degrees: -7))
+                                    .padding(.leading, 40)
+                                
+                                Spacer()
+                            }
+                            .offset(x: 00, y: -10)
                         }
                         .padding(.bottom, 20)
-                        .padding(.top, 20)
                     }
-                    .offset(y: -45)
                     .padding(.horizontal, 20)
                 }
             }

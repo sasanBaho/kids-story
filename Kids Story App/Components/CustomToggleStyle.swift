@@ -9,24 +9,25 @@ import SwiftUI
 
 struct CustomToggleStyle: ToggleStyle {
     @Binding var isOn: Bool
-
+    var text: Text
+    
     func makeBody(configuration: Configuration) -> some View {
         Button(action: {
             isOn.toggle()
         }) {
             HStack(alignment: .center) {
-                Text("Make my child the hero of the story!")
+                text
                     .font(.custom("Arial Rounded MT Bold", size: 14))
-                    .foregroundColor(.mainDarkBlue)
+                    .foregroundColor(.black.opacity(0.8))
                     .multilineTextAlignment(.leading)
                     .frame(maxWidth: .infinity, alignment: .leading)
-
+                
                 RoundedRectangle(cornerRadius: 12)
-                    .fill(isOn ? .mainDarkBlue : Color.gray)
+                    .fill(isOn ? .mainDarkBlue : .gray.opacity(0.6))
                     .frame(width: 40, height: 25)
                     .overlay(
                         Circle()
-                            .fill(Color.mainLightBlue)
+                            .fill(Color.mainOrange)
                             .padding(3)
                             .offset(x: isOn ? 7 : -7)
                             .animation(.easeInOut(duration: 0.2), value: isOn)
@@ -35,4 +36,8 @@ struct CustomToggleStyle: ToggleStyle {
             .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
+}
+
+#Preview {
+    GenerateStoryView()
 }

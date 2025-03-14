@@ -7,54 +7,72 @@
 
 import SwiftUI
 
-enum Tab: Int, CaseIterable, Identifiable {
-    case home
-    case search
-    case favorites
-    case profile
-
-    var id: Int { rawValue }
-
-    var title: String {
-        switch self {
-        case .home: return "Home"
-        case .search: return "Search"
-        case .favorites: return "Favorites"
-        case .profile: return "Profile"
-        }
-    }
-
-    var iconName: String {
-        switch self {
-        case .home: return "house"
-        case .search: return "magnifyingglass"
-        case .favorites: return "heart"
-        case .profile: return "person.crop.circle"
+struct TabViewBuilder: View {
+    
+    @State private var selectedTab = 2
+    
+    var body: some View {
+        VStack {
+            ZStack {
+                switch selectedTab {
+                case 0:
+                    MyStories()
+                case 1:
+                    Text("Most Liked")
+                        .font(.largeTitle)
+                case 2:
+                    GenerateStoryView()
+                case 3:
+                    Text("Settings")
+                        .font(.largeTitle)
+                default:
+                    Text("Most Liked")
+                        .font(.largeTitle)
+                }
+            }
+            
+            // Custom TabBar
+            HStack {
+                TabButton(image: "books.vertical.fill", title: "My Stories", index: 0, selectedTab: $selectedTab)
+                Spacer()
+                TabButton(image: "heart.fill", title: "Most Liked", index: 1, selectedTab: $selectedTab)
+                Spacer()
+                TabButton(image: "book.pages.fill", title: "Create Story", index: 2, selectedTab: $selectedTab)
+                Spacer()
+                TabButton(image: "gearshape.fill", title: "Setting", index: 3, selectedTab: $selectedTab)
+            }
+            .frame(maxWidth: .infinity)
+            .background()
+            .overlay(
+                Divider().frame(height: 1).background(Color.mainDarkBlue),
+                alignment: .top
+            )
         }
     }
 }
 
-struct TabViewBuilder: View {
+struct TabButton: View {
+    var image: String
+    var title: String
+    var index: Int
+    @Binding var selectedTab: Int
     
-    @State private var selectedTab: Tab = .home
-
-        var body: some View {
-            TabView(selection: $selectedTab) {
-                GenerateStoryView()
-                    .tabItem {
-                        Label(Tab.home.title, systemImage: Tab.home.iconName)
-                    }
-                    .tag(Tab.home)
-                ReadStoryView(storyText: "Once upon a time ...")
-                    .tabItem {
-                        Label(Tab.favorites.title, systemImage: Tab.favorites.iconName)
-                    }
-                    .tag(Tab.favorites)
-            }
-            .tint(Color(.mainDarkBlue))
-            .tabViewStyle(.automatic)
-          
+    var body: some View {
+        VStack {
+            Image(systemName: image)
+                .font(.system(size: 24))
+                .foregroundColor(selectedTab == index ? .mainDarkBlue : .gray)
+            
+            Text(title)
+                .font(.caption2)
+                .foregroundColor(selectedTab == index ? .mainDarkBlue : .gray)
         }
+        .padding(.horizontal)
+        .padding(.top, 5)
+        .onTapGesture {
+            selectedTab = index
+        }
+    }
 }
 
 #Preview {

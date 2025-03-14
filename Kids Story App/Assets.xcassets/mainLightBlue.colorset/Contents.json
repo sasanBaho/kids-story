@@ -6,8 +6,8 @@
         "components" : {
           "alpha" : "1.000",
           "blue" : "0xED",
-          "green" : "0xD5",
-          "red" : "0xBF"
+          "green" : "0xE0",
+          "red" : "0xCE"
         }
       },
       "idiom" : "universal"

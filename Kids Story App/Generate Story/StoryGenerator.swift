@@ -101,7 +101,8 @@ class StoryGenerator: ObservableObject {
     }
 
     var prompt: String {
-        var basePrompt = "Generate a story. "
+        var storyTitle = "Make title in this format: 'Title: The title of story'."
+        var basePrompt = "Generate a story. \(storyTitle)"
 
         if useKidsName && !kidsName.isEmpty {
             basePrompt += "For a child named \(kidsName), "
@@ -116,7 +117,9 @@ class StoryGenerator: ObservableObject {
         } else {
             basePrompt += "Use a general children's story theme."
         }
-
+        
+        basePrompt += "Ensure the response format is:\n\nTitle: [Story Title]\n\n[Story Content]"
+        
         return basePrompt
     }
 }

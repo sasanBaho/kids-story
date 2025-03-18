@@ -1,0 +1,80 @@
+//
+//  MyStoriesViewModel.swift
+//  Kids Story App
+//
+//  Created by Sasan Baho on 2025-03-16.
+//
+
+import Foundation
+import FirebaseFirestore
+import FirebaseAuth
+
+class MyStoriesViewModel: ObservableObject {
+    @Published var stories: [StoryModel] = []
+    @Published var filteredStories: [StoryModel] = []
+    @Published var selectedLanguage: String = "All"
+    
+    private let db = Firestore.firestore()
+
+    func fetchUserStories() async {
+        guard let userId = Auth.auth().currentUser?.uid else { return }
+        
+        do {
+            let userDoc = try await db.collection("users").document(userId).getDocument()
+            
+            if let storyIds = userDoc.data()?["storiesId"] as? [String] {
+                var fetchedStories: [StoryModel] = []
+                
+                for storyId in storyIds {
+                    let storyDoc = try await db.collection("stories").document(storyId).getDocument()
+                    
+                    if let data = storyDoc.data() {
+                        let story = StoryModel(
+                            storyId: data["storyId"] as? String ?? "",
+                            userId: data["userId"] as? String ?? "",
+                            created_date: data["timestamp"] as? Timestamp ?? Timestamp(),
+                            likes: data["likes"] as? Int ?? 0,
+                            description: data["description"] as? String ?? "",
+                            language: data["language"] as? String ?? "",
+                            title: data["title"] as? String ?? "", 
+                            text: data["text"] as? String ?? ""
+                        )
+                        print(story)
+                        fetchedStories.append(story)
+                    }
+                } 
+                // Sort stories by date (most recent first)
+                fetchedStories.sort { $0.created_date.dateValue() > $1.created_date.dateValue() }
+                
+                await MainActor.run {
+                    self.stories = fetchedStories
+                    self.selectedLanguage = "All"
+                    self.filterStoriesByLanguage()
+                }
+            }
+        } catch {
+            print("Error fetching user stories: \(error.localizedDescription)")
+        }
+    }
+    
+    // Function to filter stories by selected language
+    func filterStoriesByLanguage() {
+        if selectedLanguage == "All" {
+            filteredStories = stories
+        } else {
+            filteredStories = stories.filter { $0.language == selectedLanguage }
+        }
+    }
+    
+    // Get list of available languages for the picker
+    func getAvailableLanguages() -> [String] {
+        let languages = Set(stories.map { $0.language }).sorted()
+        return ["All"] + languages // Include "All" as the default option
+    }
+    
+    func signInAnonymous() async throws {
+        let authDataResult = try await AuthenticationManager.shared.signInAnonymous()
+        try await UserManager.shared.createNewUser(auth: authDataResult)
+    }
+}
+

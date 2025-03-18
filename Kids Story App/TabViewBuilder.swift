@@ -9,14 +9,14 @@ import SwiftUI
 
 struct TabViewBuilder: View {
     
-    @State private var selectedTab = 2
+    @State private var selectedTab = 0
     
     var body: some View {
-        VStack {
+        VStack(spacing: 0) {
             ZStack {
                 switch selectedTab {
                 case 0:
-                    MyStories()
+                    MyStoriesView()
                 case 1:
                     Text("Most Liked")
                         .font(.largeTitle)
@@ -30,6 +30,7 @@ struct TabViewBuilder: View {
                         .font(.largeTitle)
                 }
             }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
             
             // Custom TabBar
             HStack {
@@ -41,13 +42,16 @@ struct TabViewBuilder: View {
                 Spacer()
                 TabButton(image: "gearshape.fill", title: "Setting", index: 3, selectedTab: $selectedTab)
             }
-            .frame(maxWidth: .infinity)
-            .background()
+            .frame(maxWidth: .infinity, maxHeight: 35)
+            .padding(.top, 10)
+            .background(Color.mainGreen.opacity(0.3))
             .overlay(
-                Divider().frame(height: 1).background(Color.mainDarkBlue),
+                Divider().frame(height: 1).background(Color.white),
                 alignment: .top
             )
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        
     }
 }
 
@@ -61,11 +65,11 @@ struct TabButton: View {
         VStack {
             Image(systemName: image)
                 .font(.system(size: 24))
-                .foregroundColor(selectedTab == index ? .mainDarkBlue : .gray)
+                .foregroundColor(selectedTab == index ? .mainDarkBlue : .mainGreen)
             
             Text(title)
                 .font(.caption2)
-                .foregroundColor(selectedTab == index ? .mainDarkBlue : .gray)
+                .foregroundColor(selectedTab == index ? .mainDarkBlue : .mainGreen)
         }
         .padding(.horizontal)
         .padding(.top, 5)

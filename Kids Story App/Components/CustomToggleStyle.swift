@@ -27,7 +27,7 @@ struct CustomToggleStyle: ToggleStyle {
                     .frame(width: 40, height: 25)
                     .overlay(
                         Circle()
-                            .fill(Color.mainOrange)
+                            .fill(Color.mainGreen)
                             .padding(3)
                             .offset(x: isOn ? 7 : -7)
                             .animation(.easeInOut(duration: 0.2), value: isOn)
@@ -39,5 +39,5 @@ struct CustomToggleStyle: ToggleStyle {
 }
 
 #Preview {
-    GenerateStoryView()
+    ReadStoryView(storyTitle: "Title of Story", storyText: "Once upon a time ...", storyId: "")
 }

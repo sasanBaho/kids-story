@@ -5,7 +5,7 @@
 //  Created by Sasan Baho on 2025-03-04.
 //
 import SwiftUI
-import Foundation // Needed for String.isEmpty
+import Foundation
 
 enum AgeRange: String, CaseIterable {
     case fourToSix = "4-6"
@@ -101,7 +101,7 @@ class StoryGenerator: ObservableObject {
     }
 
     var prompt: String {
-        var storyTitle = "Make title in this format: 'Title: The title of story'."
+        let storyTitle = "Make title in this format: 'Title: The title of story'."
         var basePrompt = "Generate a story. \(storyTitle)"
 
         if useKidsName && !kidsName.isEmpty {

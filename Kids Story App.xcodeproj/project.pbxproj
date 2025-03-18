@@ -6,6 +6,14 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		BEAA10072D84A77300174FBC /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = BEAA10062D84A77300174FBC /* FirebaseAuth */; };
+		BEAA10092D84A77300174FBC /* FirebaseAuthCombine-Community in Frameworks */ = {isa = PBXBuildFile; productRef = BEAA10082D84A77300174FBC /* FirebaseAuthCombine-Community */; };
+		BEAA100B2D84A77300174FBC /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = BEAA100A2D84A77300174FBC /* FirebaseCore */; };
+		BEAA100D2D84A77300174FBC /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = BEAA100C2D84A77300174FBC /* FirebaseFirestore */; };
+		BEAA100F2D84A77300174FBC /* FirebaseFirestoreCombine-Community in Frameworks */ = {isa = PBXBuildFile; productRef = BEAA100E2D84A77300174FBC /* FirebaseFirestoreCombine-Community */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		BECB5E952D6FE7CF0070C018 /* Kids Story App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Kids Story App.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -23,6 +31,11 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				BEAA10072D84A77300174FBC /* FirebaseAuth in Frameworks */,
+				BEAA100D2D84A77300174FBC /* FirebaseFirestore in Frameworks */,
+				BEAA100B2D84A77300174FBC /* FirebaseCore in Frameworks */,
+				BEAA100F2D84A77300174FBC /* FirebaseFirestoreCombine-Community in Frameworks */,
+				BEAA10092D84A77300174FBC /* FirebaseAuthCombine-Community in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -65,6 +78,11 @@
 			);
 			name = "Kids Story App";
 			packageProductDependencies = (
+				BEAA10062D84A77300174FBC /* FirebaseAuth */,
+				BEAA10082D84A77300174FBC /* FirebaseAuthCombine-Community */,
+				BEAA100A2D84A77300174FBC /* FirebaseCore */,
+				BEAA100C2D84A77300174FBC /* FirebaseFirestore */,
+				BEAA100E2D84A77300174FBC /* FirebaseFirestoreCombine-Community */,
 			);
 			productName = "Kids Story App";
 			productReference = BECB5E952D6FE7CF0070C018 /* Kids Story App.app */;
@@ -94,6 +112,9 @@
 			);
 			mainGroup = BECB5E8C2D6FE7CF0070C018;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				BEAA10052D84A77300174FBC /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = BECB5E962D6FE7CF0070C018 /* Products */;
 			projectDirPath = "";
@@ -328,6 +349,45 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		BEAA10052D84A77300174FBC /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 11.9.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		BEAA10062D84A77300174FBC /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = BEAA10052D84A77300174FBC /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+		BEAA10082D84A77300174FBC /* FirebaseAuthCombine-Community */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = BEAA10052D84A77300174FBC /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = "FirebaseAuthCombine-Community";
+		};
+		BEAA100A2D84A77300174FBC /* FirebaseCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = BEAA10052D84A77300174FBC /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCore;
+		};
+		BEAA100C2D84A77300174FBC /* FirebaseFirestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = BEAA10052D84A77300174FBC /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestore;
+		};
+		BEAA100E2D84A77300174FBC /* FirebaseFirestoreCombine-Community */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = BEAA10052D84A77300174FBC /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = "FirebaseFirestoreCombine-Community";
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = BECB5E8D2D6FE7CF0070C018 /* Project object */;
 }

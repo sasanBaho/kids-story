@@ -18,22 +18,9 @@
 		BECB5E952D6FE7CF0070C018 /* Kids Story App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Kids Story App.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
-/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		BE8EFE192D93829800251487 /* Exceptions for "Kids Story App" folder in "Kids Story App" target */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				"Kids-Story-App-Info.plist",
-			);
-			target = BECB5E942D6FE7CF0070C018 /* Kids Story App */;
-		};
-/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
-
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		BECB5E972D6FE7CF0070C018 /* Kids Story App */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-				BE8EFE192D93829800251487 /* Exceptions for "Kids Story App" folder in "Kids Story App" target */,
-			);
 			path = "Kids Story App";
 			sourceTree = "<group>";
 		};

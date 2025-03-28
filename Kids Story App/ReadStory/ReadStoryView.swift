@@ -113,7 +113,7 @@ struct ReadStoryView: View {
                     Button(action: {
                         Task {
                             do {
-                                try await tts.generateAndPlaySpeech(text: storyText) // Assuming you use generateAndPlaySpeech
+                                try await viewModel.generateAndPlaySpeech(text: storyText)
                                 print("Speech playback started.")
                             } catch {
                                 print("Speech playback failed: \(error)")
@@ -157,21 +157,6 @@ struct ReadStoryView: View {
         .frame(maxWidth: 120)
     }
 }
-
-//struct PlayButtonView: View {
-//    @ObservedObject var viewModel: ReadStoryViewModel
-//    var storyText: String
-//
-//    var body: some View {
-//        Button(action: { viewModel.togglePlay(with: storyText) }) {
-//            Image(systemName: viewModel.isPlaying ? "pause.circle.fill" : "play.circle.fill")
-//                .font(.system(size: 60))
-//                .foregroundStyle(.mainGreen)
-//        }
-//    }
-//}
-
-
 
 #Preview {
     ReadStoryView(storyTitle: "Title", storyText: "Once upon a time ...", storyId: "")

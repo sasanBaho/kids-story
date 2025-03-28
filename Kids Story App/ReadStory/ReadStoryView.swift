@@ -11,6 +11,7 @@ import AVFAudio
 struct ReadStoryView: View {
     @Environment(\.dismiss) var dismiss
     @ObservedObject private var viewModel = ReadStoryViewModel()
+    @ObservedObject var tts = OpenAITTS()
     
     let storyTitle: String
     let storyText: String
@@ -88,12 +89,12 @@ struct ReadStoryView: View {
                     .frame(maxWidth: .infinity, maxHeight: 40)
                 
                 HStack {
-                    Button(action: { viewModel.shareStory() }) {
-                        Image(systemName: "arrowshape.turn.up.right.fill")
-                            .foregroundColor(.white)
-                            .font(.system(size: 25))
-                    }
-                    .padding(.horizontal, 10)
+//                    Button(action: { viewModel.shareStory() }) {
+//                        Image(systemName: "arrowshape.turn.up.right.fill")
+//                            .foregroundColor(.white)
+//                            .font(.system(size: 25))
+//                    }
+//                    .padding(.horizontal, 10)
                     
                     Menu {
                         ForEach(OpenAIVoice.allCases, id: \.self) { voice in
@@ -109,17 +110,31 @@ struct ReadStoryView: View {
                     
                     Spacer()
                     
-                    PlayButtonView(viewModel: viewModel, storyText: storyText)
+                    Button(action: {
+                        Task {
+                            do {
+                                try await tts.generateAndPlaySpeech(text: storyText) // Assuming you use generateAndPlaySpeech
+                                print("Speech playback started.")
+                            } catch {
+                                print("Speech playback failed: \(error)")
+                            }
+                        }
+                    }) {
+                        Image(systemName: viewModel.isPlaying ? "pause.circle.fill" : "play.circle.fill")
+                            .font(.system(size: 60))
+                            .foregroundStyle(.mainGreen)
+                    }
+                    .disabled(tts.isPlaying)
                     
                     Spacer()
                     
-                    Button(action: { viewModel.toggleBookmark() }) {
+                    Button(action: { }) {
                         Image(systemName: viewModel.isBookmarked ? "bookmark.fill" : "bookmark")
                             .font(.system(size: 24))
                             .foregroundColor(.white)
                     }
                     
-                    Button(action: { Task { await viewModel.toggleLike() } }) {
+                    Button(action: { }) {
                         Image(systemName: viewModel.isLiked ? "heart.fill" : "heart")
                             .font(.system(size: 24))
                             .foregroundColor(.white)
@@ -129,9 +144,6 @@ struct ReadStoryView: View {
             }
             .padding(.horizontal)
             .offset(x: 0, y: -35)
-        }
-        .onAppear {
-            viewModel.preloadAudio(for: storyText)  // Preload TTS
         }
         
     }
@@ -146,18 +158,18 @@ struct ReadStoryView: View {
     }
 }
 
-struct PlayButtonView: View {
-    @ObservedObject var viewModel: ReadStoryViewModel
-    var storyText: String
-
-    var body: some View {
-        Button(action: { viewModel.togglePlay(with: storyText) }) {
-            Image(systemName: viewModel.isPlaying ? "pause.circle.fill" : "play.circle.fill")
-                .font(.system(size: 60))
-                .foregroundStyle(.mainGreen)
-        }
-    }
-}
+//struct PlayButtonView: View {
+//    @ObservedObject var viewModel: ReadStoryViewModel
+//    var storyText: String
+//
+//    var body: some View {
+//        Button(action: { viewModel.togglePlay(with: storyText) }) {
+//            Image(systemName: viewModel.isPlaying ? "pause.circle.fill" : "play.circle.fill")
+//                .font(.system(size: 60))
+//                .foregroundStyle(.mainGreen)
+//        }
+//    }
+//}
 
 
 

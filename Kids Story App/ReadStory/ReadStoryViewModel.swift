@@ -16,14 +16,55 @@ class ReadStoryViewModel: ObservableObject {
     @Published var isLiked = false
     @Published var isBookmarked = false
     @Published var isPlaying = false
-    @Published var selectedVoice = "Woman"
     @Published var storyTitle: String = ""
     @Published var storyText: String = ""
     @Published var isLoading = true
+    @Published var isAudioLoading = false
+    @Published var selectedVoice: OpenAIVoice = .alloy
+    
+    private var audioPlayer = AudioPlayer()
+    private var cachedAudioURL: URL?
     
     private var storyId: String {
         return db.collection("stories").document().documentID
     }
+    
+    func togglePlay(with storyText: String) {
+            if isPlaying {
+                audioPlayer.player?.pause()
+                isPlaying = false
+            } else {
+                if let cachedURL = cachedAudioURL {
+                    audioPlayer.playAudio(from: cachedURL)
+                    isPlaying = true
+                } else {
+                    isAudioLoading = true
+                    OpenAITTS.shared.synthesizeSpeech(text: storyText, voice: selectedVoice.rawValue) { [weak self] url in
+                        DispatchQueue.main.async {
+                            self?.isAudioLoading = false
+                            if let url = url {
+                                self?.cachedAudioURL = url
+                                self?.audioPlayer.playAudio(from: url)
+                                self?.isPlaying = true
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    
+    /// **Preload Audio to Reduce Delay**
+        func preloadAudio(for storyText: String) {
+            isAudioLoading = true
+            OpenAITTS.shared.synthesizeSpeech(text: storyText, voice: selectedVoice.rawValue) { [weak self] url in
+                DispatchQueue.main.async {
+                    self?.isAudioLoading = false
+                    self?.cachedAudioURL = url
+                }
+            }
+        }
+
+    
     private let db = Firestore.firestore()
     
     /// **Fetch Like Status**
@@ -66,16 +107,6 @@ class ReadStoryViewModel: ObservableObject {
     /// **Toggle Bookmark**
     func toggleBookmark() {
         isBookmarked.toggle()
-    }
-    
-    /// **Toggle Play/Pause**
-    func togglePlay() {
-        isPlaying.toggle()
-        if isPlaying {
-            // Call function to start narration
-        } else {
-            // Call function to stop narration
-        }
     }
     
     /// **Share Story**

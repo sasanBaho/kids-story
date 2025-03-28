@@ -6,10 +6,11 @@
 //
 
 import SwiftUI
+import AVFAudio
 
 struct ReadStoryView: View {
     @Environment(\.dismiss) var dismiss
-    @StateObject private var viewModel = ReadStoryViewModel()
+    @ObservedObject private var viewModel = ReadStoryViewModel()
     
     let storyTitle: String
     let storyText: String
@@ -58,7 +59,7 @@ struct ReadStoryView: View {
             
             VStack(alignment: .leading) {
                 Text(storyTitle)
-                    .font(.custom("Arial Rounded MT Bold", size: 22))
+                    .font(.ArialRoundedBold(size: 22))
                     .foregroundStyle(Color.mainDarkBlue)
                     .fontWeight(.bold)
                     .padding(.top, 10)
@@ -66,7 +67,7 @@ struct ReadStoryView: View {
                 
                 ScrollView {
                     Text(storyText)
-                        .font(.custom("Arial Rounded MT", size: viewModel.fontSize))
+                        .font(.ArialRounded(size: viewModel.fontSize))
                         .foregroundStyle(!viewModel.isDarkMode ? .black : .white)
                         .padding()
                 }
@@ -95,8 +96,11 @@ struct ReadStoryView: View {
                     .padding(.horizontal, 10)
                     
                     Menu {
-                        Button("Woman") { viewModel.selectedVoice = "Woman" }
-                        Button("Man") { viewModel.selectedVoice = "Man" }
+                        ForEach(OpenAIVoice.allCases, id: \.self) { voice in
+                            Button(voice.displayName) {
+                                viewModel.selectedVoice = voice
+                            }
+                        }
                     } label: {
                         Image(systemName: "speaker.wave.2.circle.fill")
                             .font(.system(size: 28))
@@ -105,11 +109,7 @@ struct ReadStoryView: View {
                     
                     Spacer()
                     
-                    Button(action: { viewModel.togglePlay() }) {
-                        Image(systemName: viewModel.isPlaying ? "pause.circle.fill" : "play.circle.fill")
-                            .font(.system(size: 60))
-                            .foregroundStyle(.mainGreen)
-                    }
+                    PlayButtonView(viewModel: viewModel, storyText: storyText)
                     
                     Spacer()
                     
@@ -130,18 +130,35 @@ struct ReadStoryView: View {
             .padding(.horizontal)
             .offset(x: 0, y: -35)
         }
+        .onAppear {
+            viewModel.preloadAudio(for: storyText)  // Preload TTS
+        }
         
     }
     
     var fontSizeSelector: some View {
         HStack {
-            Text("A").font(.system(size: 16)).foregroundColor(.black.opacity(0.8))
+            Text("A").font(.system(size: 16)).foregroundColor(.black.opacity(0.7))
             Slider(value: $viewModel.fontSize, in: 16...24, step: 4).tint(.mainGreen).frame(width: 70)
-            Text("A").font(.system(size: 24)).foregroundColor(.black.opacity(0.8))
+            Text("A").font(.system(size: 24)).foregroundColor(.black.opacity(0.7))
         }
         .frame(maxWidth: 120)
     }
 }
+
+struct PlayButtonView: View {
+    @ObservedObject var viewModel: ReadStoryViewModel
+    var storyText: String
+
+    var body: some View {
+        Button(action: { viewModel.togglePlay(with: storyText) }) {
+            Image(systemName: viewModel.isPlaying ? "pause.circle.fill" : "play.circle.fill")
+                .font(.system(size: 60))
+                .foregroundStyle(.mainGreen)
+        }
+    }
+}
+
 
 
 #Preview {

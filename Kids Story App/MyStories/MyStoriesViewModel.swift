@@ -13,6 +13,7 @@ class MyStoriesViewModel: ObservableObject {
     @Published var stories: [StoryModel] = []
     @Published var filteredStories: [StoryModel] = []
     @Published var selectedLanguage: String = "All"
+    @Published var isLoading: Bool = false
     
     private let db = Firestore.firestore()
 
@@ -32,14 +33,13 @@ class MyStoriesViewModel: ObservableObject {
                         let story = StoryModel(
                             storyId: data["storyId"] as? String ?? "",
                             userId: data["userId"] as? String ?? "",
-                            created_date: data["timestamp"] as? Timestamp ?? Timestamp(),
+                            created_date: data["created_date"] as? Timestamp ?? Timestamp(),
                             likes: data["likes"] as? Int ?? 0,
                             description: data["description"] as? String ?? "",
                             language: data["language"] as? String ?? "",
                             title: data["title"] as? String ?? "", 
                             text: data["text"] as? String ?? ""
                         )
-                        print(story)
                         fetchedStories.append(story)
                     }
                 } 
@@ -47,6 +47,7 @@ class MyStoriesViewModel: ObservableObject {
                 fetchedStories.sort { $0.created_date.dateValue() > $1.created_date.dateValue() }
                 
                 await MainActor.run {
+                    isLoading = false
                     self.stories = fetchedStories
                     self.selectedLanguage = "All"
                     self.filterStoriesByLanguage()

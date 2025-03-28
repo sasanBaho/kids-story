@@ -31,7 +31,7 @@ struct RoundedButton: View {
                     HStack (alignment: .center) {
                         
                         Text(title)
-                            .font(.custom("Arial Rounded MT Bold", size: 18))
+                            .font(.ArialRoundedBold(size: 18))
                             .foregroundColor(textColor)
                             .frame(minHeight: 40)
                         

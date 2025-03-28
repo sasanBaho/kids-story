@@ -13,7 +13,7 @@ struct AgeSelectionSection: View {
     var body: some View {
         HStack {
             Text("Your kid’s age:")
-                .font(.custom("Arial Rounded MT Bold", size: 16))
+                .font(.ArialRoundedBold(size: 16))
                 .foregroundColor(.mainDarkBlue)
                 .frame(minWidth:115, alignment: .leading)
             
@@ -23,7 +23,7 @@ struct AgeSelectionSection: View {
                 let isSelected = storyGenerator.kidsAge == age
                 
                 Text(age.rawValue)
-                    .font(.custom("Arial Rounded MT Bold", size: 16))
+                    .font(.ArialRoundedBold(size: 16))
                     .padding(6)
                     .frame(maxWidth: .infinity)
                     .background(isSelected ? Color.mainGreen : Color.mainGreen.opacity(0.3))

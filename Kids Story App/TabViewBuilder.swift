@@ -9,22 +9,21 @@ import SwiftUI
 
 struct TabViewBuilder: View {
     
-    @State private var selectedTab = 0
+    @State private var selectedTab = 3
     
     var body: some View {
         VStack(spacing: 0) {
             ZStack {
                 switch selectedTab {
                 case 0:
-                    MyStoriesView()
+                    MyStoriesView(selectedTab: $selectedTab)
                 case 1:
                     Text("Most Liked")
                         .font(.largeTitle)
                 case 2:
                     GenerateStoryView()
                 case 3:
-                    Text("Settings")
-                        .font(.largeTitle)
+                    StoryIdeaCard()
                 default:
                     Text("Most Liked")
                         .font(.largeTitle)

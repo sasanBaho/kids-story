@@ -13,7 +13,7 @@ struct StoryLanguageSelector: View {
     var body: some View {
         HStack {
             Text("Story language:")
-                .font(.custom("Arial Rounded MT Bold", size: 16))
+                .font(.ArialRoundedBold(size: 16))
                 .foregroundColor(.mainDarkBlue)
             
             Spacer()
@@ -24,17 +24,17 @@ struct StoryLanguageSelector: View {
                         storyGenerator.language = language
                     }) {
                         Text(language.displayName)
-                            .font(.custom("Arial Rounded MT Bold", size: 16))
+                            .font(.ArialRoundedBold(size: 16))
                     }
                 }
             } label: {
                 HStack {
                     Text(storyGenerator.language.displayName)
-                        .font(.custom("Arial Rounded MT Bold", size: 16))
+                        .font(.ArialRoundedBold(size: 16))
                         .foregroundColor(Color.black.opacity(0.8))
                     Image(systemName: "chevron.down")
                         .foregroundColor(Color.black.opacity(0.8))
-                        .font(.custom("Arial Rounded MT Bold", size: 20))
+                        .font(.ArialRoundedBold(size: 20))
                 }
                 .cornerRadius(8)
             }

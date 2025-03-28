@@ -14,14 +14,14 @@ struct StoryIdeaInput: View {
     var body: some View {
         VStack(alignment: .leading) {
             Text("Tell us an idea for the story!")
-                .font(.custom("Arial Rounded MT Bold", size: 16))
+                .font(.ArialRoundedBold(size: 16))
                 .foregroundColor(.mainDarkBlue)
                 .padding(.horizontal)
             
             ZStack(alignment: .topLeading) {
                 TextEditor(text: $storyGenerator.storyDescription)
                     .foregroundColor(.black.opacity(0.8))
-                    .font(.custom("Arial Rounded MT Bold", size: 16))
+                    .font(.ArialRoundedBold(size: 16))
                     .frame(height: 100)
                     .cornerRadius(7)
                     .autocorrectionDisabled(true)
@@ -35,7 +35,7 @@ struct StoryIdeaInput: View {
                 
                 if storyGenerator.storyDescription.isEmpty {
                     Text("e.g., A brave girl exploring a magical forest")
-                        .font(.custom("Arial Rounded MT Bold", size: 14))
+                        .font(.ArialRoundedBold(size: 14))
                         .foregroundColor(.gray.opacity(0.4))
                         .padding(.top, 5)
                         .padding(.leading, 22)

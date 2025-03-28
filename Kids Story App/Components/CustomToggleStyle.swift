@@ -17,7 +17,7 @@ struct CustomToggleStyle: ToggleStyle {
         }) {
             HStack(alignment: .center) {
                 text
-                    .font(.custom("Arial Rounded MT Bold", size: 14))
+                    .font(.ArialRoundedBold(size: 14))
                     .foregroundColor(.black.opacity(0.8))
                     .multilineTextAlignment(.leading)
                     .frame(maxWidth: .infinity, alignment: .leading)

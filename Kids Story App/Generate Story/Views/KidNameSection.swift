@@ -14,13 +14,13 @@ struct KidNameSection: View {
         VStack {
             HStack {
                 Text("Your Kid's Name:")
-                    .font(.custom("Arial Rounded MT Bold", size: 17))
+                    .font(.ArialRoundedBold(size: 17))
                     .foregroundColor(.mainDarkBlue)
                 
                 Spacer()
                 
                 TextField("Enter your child's name(s)", text: $storyGenerator.kidsName)
-                    .font(.custom("Arial Rounded MT Bold", size: 14))
+                    .font(.ArialRoundedBold(size: 14))
                     .frame(height: 40)
                     .padding(.horizontal, 5)
                     .foregroundStyle(Color.black.opacity(0.8))

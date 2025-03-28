@@ -13,7 +13,7 @@ struct StoryTimeSelector: View {
     var body: some View {
         HStack {
             Text("Story time:")
-                .font(.custom("Arial Rounded MT Bold", size: 16))
+                .font(.ArialRoundedBold(size: 16))
                 .foregroundColor(.mainDarkBlue)
                 .frame(minWidth:115, alignment: .leading)
             
@@ -23,7 +23,7 @@ struct StoryTimeSelector: View {
                 let isSelected = storyGenerator.storyTime == time
                 
                 Text(time.rawValue)
-                    .font(.custom("Arial Rounded MT Bold", size: 16))
+                    .font(.ArialRoundedBold(size: 16))
                     .padding(6)
                     .frame(maxWidth: .infinity)
                     .background(isSelected ? Color.mainGreen : Color.mainGreen.opacity(0.3))

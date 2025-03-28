@@ -9,28 +9,46 @@ import SwiftUI
 
 struct MyStoriesView: View {
     @StateObject private var viewModel = MyStoriesViewModel()
-    @State private var showStoryView = false  // State variable for the sheet
-    @State private var selectedStory: StoryModel? = nil  // Store selected story to pass to ReadStoryView
+    @Binding var selectedTab: Int
+    @State private var showStoryView = false
+    @State private var selectedStory: StoryModel? = nil
     
     var body: some View {
-        NavigationView {
-            VStack {
-                if viewModel.filteredStories.isEmpty {
+        NavigationStack {
+            ScrollView {
+                if viewModel.isLoading {
+                    ProgressView("Loading stories...")
+                        .font(.title2)
+                        .padding()
+                } else if viewModel.filteredStories.isEmpty {
                     Text("No stories available")
                         .font(.title2)
                         .foregroundColor(.gray)
                         .padding()
+                    
+                    Button(action: {
+                        selectedTab = 2
+                    }) {
+                        Text("Create your own story")
+                            .foregroundColor(.blue)
+                            .underline()
+                            .padding()
+                    }
                 } else {
-                    List(viewModel.filteredStories, id: \.storyId) { story in
-                        StoryCardView(story: story)
-                            .onTapGesture {
-                                selectedStory = story
-                                showStoryView = true
-                            }
+                    LazyVStack {
+                        ForEach(viewModel.filteredStories, id: \.storyId) { story in
+                            StoryCardView(story: story)
+                                .padding(.vertical, 7)
+                                .onTapGesture {
+                                    selectedStory = story
+                                    showStoryView = true
+                                }
+                        }
                     }
                 }
             }
             .navigationTitle("My Stories")
+            .navigationBarTitleDisplayMode(.automatic)
             .navigationBarItems(trailing: languagePicker)
             .onAppear {
                 Task {
@@ -38,29 +56,32 @@ struct MyStoriesView: View {
                     await viewModel.fetchUserStories()
                 }
             }
-            .onChange(of: viewModel.selectedLanguage) { _ in
-                viewModel.filterStoriesByLanguage()
-            }
-            // Show the sheet when a story is selected
-            .sheet(item: $selectedStory) { story in
-                ReadStoryView(storyTitle: story.title, storyText: story.text, storyId: story.storyId)
-                    .presentationDetents([.fraction(1.0)])
-                    .presentationDragIndicator(.visible)
-            }
+        }
+        .onChange(of: viewModel.selectedLanguage) { _ in
+            viewModel.filterStoriesByLanguage()
+        }
+        // Show the sheet when a story is selected
+        .sheet(item: $selectedStory) { story in
+            ReadStoryView(storyTitle: story.title, storyText: story.text, storyId: story.storyId)
+                .presentationDetents([.fraction(1.0)])
+                .presentationDragIndicator(.visible)
         }
     }
-
+    
     private var languagePicker: some View {
-        Picker("", selection: $viewModel.selectedLanguage) {
-            ForEach(viewModel.getAvailableLanguages(), id: \.self) { language in
-                Text(language).tag(language)
+        HStack {
+            Picker("", selection: $viewModel.selectedLanguage) {
+                ForEach(viewModel.getAvailableLanguages(), id: \.self) { language in
+                    Text(language).tag(language)
+                }
             }
+            .pickerStyle(MenuPickerStyle())
+            .frame(width: 120)
         }
-        .pickerStyle(MenuPickerStyle())
-        .frame(width: 120) // Adjust width for better UI
+        
     }
 }
 
 #Preview {
-    MyStoriesView()
+    MyStoriesView(selectedTab: .constant(0))
 }

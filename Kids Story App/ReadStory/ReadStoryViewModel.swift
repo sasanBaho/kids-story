@@ -11,6 +11,13 @@ import FirebaseFirestore
 import AVFAudio
 import AVFoundation
 
+enum TTSAudioError: Error {
+    case invalidURL
+    case audioPlaybackFailed
+    case apiError(Error)
+    case invalidResponse
+}
+
 @MainActor
 class ReadStoryViewModel: ObservableObject {
     @Published var fontSize: CGFloat = 18
@@ -22,144 +29,122 @@ class ReadStoryViewModel: ObservableObject {
     @Published var storyText: String = ""
     @Published var isLoading = true
     @Published var isAudioLoading = false
-    @Published var selectedVoice: OpenAIVoice = .alloy
-
+    @Published var selectedVoice: OpenAIVoice = .nova
+    
     private let apiKey = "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"
     private let db = Firestore.firestore()
     private var storyId: String {
         return db.collection("stories").document().documentID
     }
-
+    
     private var audioPlayer: AVAudioPlayer?
     private var playbackTime: TimeInterval = 0
     private var isUserStopped = false
-
-    // Play and generate speech
-    func generateAndPlaySpeech(text: String, voice: String = "alloy") async throws {
-        let chunks = text.components(separatedBy: ". ")
-        var audioQueue: [Data] = []
-        
-        // Preload first few chunks before starting playback
-        for chunk in chunks.prefix(2) { // Change `2` as needed to determine how many chunks to preload
-            let audioData = try await generateSpeech(text: chunk, voice: voice)
-            audioQueue.append(audioData)
-        }
-        
-        // Start playing after preloading
-        Task {
-            try await playQueuedAudio(&audioQueue)
-        }
-
-        // Continue loading remaining chunks asynchronously
-        for chunk in chunks.dropFirst(2) {
-            if isUserStopped {
-                break
-            }
-            
-            let audioData = try await generateSpeech(text: chunk, voice: voice)
-            audioQueue.append(audioData)
-        }
-
+    var audioQueue: [Data] = []
+    
+    func generateSpeechForStory(text: String, voice: String) async throws {
         isUserStopped = false
+        audioQueue.removeAll() // Clear any previous audio
+        
+        let chunks = text.components(separatedBy: ". ")
+        for chunk in chunks {
+            let audioData = try await generateSpeech(text: chunk, voice: voice)
+            audioQueue.append(audioData)
+        }
+        
+        print("✅ \(audioQueue.count) chunks of audio generated.")
     }
-
-    // Generate speech data
-    func generateSpeech(text: String, voice: String = "alloy", speechRate: Float = 0.7) async throws -> Data {
+    
+    // Play audio from queue when requested
+    func playSpeech() {
+        guard !audioQueue.isEmpty else {
+            print("❌ No audio in queue. Call generateSpeechForStory() first.")
+            return
+        }
+        
+        if isPlaying {
+            print("⚠️ Already playing.")
+            return
+        }
+        
+        isPlaying = true
+        isUserStopped = false
+        Task {
+            do {
+                try await playQueuedAudio()
+            } catch {
+                print("❌ Error playing audio: \(error)")
+            }
+        }
+    }
+    
+    // Stop playback
+    func stopSpeech() {
+        isUserStopped = true
+        audioPlayer?.stop()
+        isPlaying = false
+        print("🛑 Playback stopped.")
+    }
+    
+    // Generate speech using OpenAI API
+    private func generateSpeech(text: String, voice: String) async throws -> Data {
         guard let url = URL(string: "https://api.openai.com/v1/audio/speech") else {
             throw TTSAudioError.invalidURL
         }
-
+        
         var request = URLRequest(url: url)
         request.httpMethod = "POST"
         request.addValue("Bearer \(apiKey)", forHTTPHeaderField: "Authorization")
         request.addValue("application/json", forHTTPHeaderField: "Content-Type")
-
+        
         let parameters: [String: Any] = [
             "model": "tts-1",
             "input": text,
             "voice": voice,
             "response_format": "mp3",
-            "rate": speechRate
+            "speed": 0.95
         ]
-
+        
         request.httpBody = try JSONSerialization.data(withJSONObject: parameters)
-
         let (data, response) = try await URLSession.shared.data(for: request)
-
+        
         guard let httpResponse = response as? HTTPURLResponse, (200...299).contains(httpResponse.statusCode) else {
             throw TTSAudioError.invalidResponse
         }
-
+        
         return data
     }
-
-    // Play speech data
-    func playSpeechData(audioData: Data) async throws {
+    
+    // Play all queued audio data
+    private func playQueuedAudio() async throws {
+        while !audioQueue.isEmpty && !isUserStopped {
+            let audioData = audioQueue.removeFirst()
+            try await playSpeechData(audioData: audioData)
+        }
+        isPlaying = false
+    }
+    
+    // Play a single audio chunk
+    private func playSpeechData(audioData: Data) async throws {
         do {
             try AVAudioSession.sharedInstance().setCategory(.playback, mode: .default, options: [])
             try AVAudioSession.sharedInstance().setActive(true)
-
-            // Ensure player is created and used on the main thread
+            
             await MainActor.run {
-                let player = try? AVAudioPlayer(data: audioData, fileTypeHint: AVFileType.mp3.rawValue)
-                self.audioPlayer = player
+                self.audioPlayer = try? AVAudioPlayer(data: audioData, fileTypeHint: AVFileType.mp3.rawValue)
                 self.audioPlayer?.play()
-                self.isPlaying = true
             }
-
+            
             // Wait for the audio to finish playing
             while await isAudioPlaying() {
                 try await Task.sleep(nanoseconds: 100_000_000) // Sleep for 0.1s
             }
-
-            // Stop playing state on the main thread
-            await MainActor.run {
-                self.isPlaying = false
-            }
-
         } catch {
             throw TTSAudioError.audioPlaybackFailed
         }
     }
-
+    
     private func isAudioPlaying() async -> Bool {
         await MainActor.run { self.audioPlayer?.isPlaying ?? false }
-    }
-
-    // Play all queued audio data
-    private func playQueuedAudio(_ audioQueue: inout [Data]) async throws {
-        while !audioQueue.isEmpty {
-            let audioData = audioQueue.removeFirst()
-            try await playSpeechData(audioData: audioData)
-        }
-    }
-
-    // Stop speech playback
-    func stopSpeech() {
-        if isPlaying, let player = audioPlayer {
-            player.stop()
-            playbackTime = player.currentTime
-            isPlaying = false
-            isUserStopped = true
-        }
-    }
-
-    // Resume speech playback
-    func resumeSpeech() {
-        if !isPlaying, let player = audioPlayer {
-            player.currentTime = playbackTime
-            player.play()
-            isPlaying = true
-            isUserStopped = false
-        }
-    }
-
-    // Play speech
-    func playSpeech() {
-        if let player = audioPlayer {
-            player.play()
-            isPlaying = true
-            isUserStopped = false
-        }
     }
 }

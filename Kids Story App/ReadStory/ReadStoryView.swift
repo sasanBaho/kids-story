@@ -11,7 +11,6 @@ import AVFAudio
 struct ReadStoryView: View {
     @Environment(\.dismiss) var dismiss
     @ObservedObject private var viewModel = ReadStoryViewModel()
-    @ObservedObject var tts = OpenAITTS()
     
     let storyTitle: String
     let storyText: String
@@ -22,7 +21,10 @@ struct ReadStoryView: View {
             // Close Button
             HStack {
                 Spacer()
-                Button(action: { dismiss() }) {
+                Button(action: {
+                    dismiss()
+                    viewModel.stopSpeech()
+                }) {
                     Image(systemName: "xmark.circle.fill")
                         .font(.system(size: 24))
                         .foregroundColor(.black.opacity(0.8))
@@ -111,20 +113,22 @@ struct ReadStoryView: View {
                     Spacer()
                     
                     Button(action: {
+                        
                         Task {
-                            do {
-                                try await viewModel.generateAndPlaySpeech(text: storyText)
-                                print("Speech playback started.")
-                            } catch {
-                                print("Speech playback failed: \(error)")
-                            }
-                        }
+                               if viewModel.isPlaying {
+                                   viewModel.stopSpeech()
+                               } else {
+                                   if viewModel.audioQueue.isEmpty { // Ensure audio is generated first
+                                       try await viewModel.generateSpeechForStory(text: viewModel.storyText, voice: viewModel.selectedVoice.rawValue)
+                                   }
+                                   viewModel.playSpeech()
+                               }
+                           }
                     }) {
                         Image(systemName: viewModel.isPlaying ? "pause.circle.fill" : "play.circle.fill")
                             .font(.system(size: 60))
                             .foregroundStyle(.mainGreen)
                     }
-                    .disabled(tts.isPlaying)
                     
                     Spacer()
                     
@@ -144,6 +148,11 @@ struct ReadStoryView: View {
             }
             .padding(.horizontal)
             .offset(x: 0, y: -35)
+        }
+        .onAppear {
+            Task {
+                try await viewModel.generateSpeechForStory(text: storyText, voice: viewModel.selectedVoice.rawValue)
+            }
         }
         
     }

@@ -1,0 +1,55 @@
+//
+//  OpenAITTS.swift
+//  test-deepseek
+//
+//  Created by Sasan Baho on 2025-04-05.
+//
+
+import Foundation
+
+class OpenAITTS {
+    private let apiKey = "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"
+    private let baseURL = "https://api.openai.com/v1/audio/speech"
+    
+    enum VoiceType: String, CaseIterable {
+        case alloy, echo, fable, onyx, nova, shimmer
+        var displayName: String { rawValue.capitalized }
+    }
+    
+    func generateSpeech(from text: String, voice: VoiceType = .nova) async throws -> Data {
+        guard !text.isEmpty else {
+            throw NSError(domain: "OpenAITTS", code: 0, userInfo: [NSLocalizedDescriptionKey: "Empty text input"])
+        }
+        
+        guard let url = URL(string: baseURL) else {
+            throw URLError(.badURL)
+        }
+        
+        var request = URLRequest(url: url)
+        request.httpMethod = "POST"
+        request.setValue("Bearer \(apiKey)", forHTTPHeaderField: "Authorization")
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        
+        let requestBody: [String: Any] = [
+            "model": "tts-1",
+            "input": text,
+            "voice": voice.rawValue,
+            "response_format": "mp3",
+            "speed": 0.95
+        ]
+        
+        do {
+            request.httpBody = try JSONSerialization.data(withJSONObject: requestBody)
+            let (data, response) = try await URLSession.shared.data(for: request)
+            
+            guard let httpResponse = response as? HTTPURLResponse,
+                  httpResponse.statusCode == 200 else {
+                throw URLError(.badServerResponse)
+            }
+            
+            return data
+        } catch {
+            throw error
+        }
+    }
+}

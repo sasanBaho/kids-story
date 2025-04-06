@@ -16,6 +16,15 @@ struct ReadStoryView: View {
     let storyText: String
     let storyId: String
     
+    var fontSizeSelector: some View {
+        HStack {
+            Text("A").font(.system(size: 16)).foregroundColor(.black.opacity(0.7))
+            Slider(value: $viewModel.fontSize, in: 16...24, step: 4).tint(.mainGreen).frame(width: 70)
+            Text("A").font(.system(size: 24)).foregroundColor(.black.opacity(0.7))
+        }
+        .frame(maxWidth: 120)
+    }
+    
     var body: some View {
         VStack(spacing: 16) {
             // Close Button
@@ -61,6 +70,8 @@ struct ReadStoryView: View {
             .padding(.horizontal)
             
             VStack(alignment: .leading) {
+                
+                // STORY TITLE
                 Text(storyTitle)
                     .font(.ArialRoundedBold(size: 22))
                     .foregroundStyle(Color.mainDarkBlue)
@@ -68,6 +79,7 @@ struct ReadStoryView: View {
                     .padding(.top, 10)
                     .padding(.horizontal, 30)
                 
+                // STORY TEXT
                 ScrollView {
                     Text(storyText)
                         .font(.ArialRounded(size: viewModel.fontSize))
@@ -91,12 +103,12 @@ struct ReadStoryView: View {
                     .frame(maxWidth: .infinity, maxHeight: 40)
                 
                 HStack {
-//                    Button(action: { viewModel.shareStory() }) {
-//                        Image(systemName: "arrowshape.turn.up.right.fill")
-//                            .foregroundColor(.white)
-//                            .font(.system(size: 25))
-//                    }
-//                    .padding(.horizontal, 10)
+                    Button(action: { }) {
+                        Image(systemName: "arrowshape.turn.up.right.fill")
+                            .foregroundColor(.white)
+                            .font(.system(size: 25))
+                    }
+                    .padding(.horizontal, 10)
                     
                     Menu {
                         ForEach(OpenAIVoice.allCases, id: \.self) { voice in
@@ -109,21 +121,22 @@ struct ReadStoryView: View {
                             .font(.system(size: 28))
                             .foregroundColor(.white)
                     }
+                    .padding(.horizontal, 10)
                     
                     Spacer()
                     
+                    // PLAY BUTTON
                     Button(action: {
-                        
                         Task {
-                               if viewModel.isPlaying {
-                                   viewModel.stopSpeech()
-                               } else {
-                                   if viewModel.audioQueue.isEmpty { // Ensure audio is generated first
-                                       try await viewModel.generateSpeechForStory(text: viewModel.storyText, voice: viewModel.selectedVoice.rawValue)
-                                   }
-                                   viewModel.playSpeech()
-                               }
-                           }
+                            if viewModel.isPlaying {
+                                viewModel.stopSpeech()
+                            } else {
+                                if viewModel.audioQueue.isEmpty { // Ensure audio is generated first
+                                    try await viewModel.generateSpeechForStory(text: storyText, voice: viewModel.selectedVoice.rawValue)
+                                }
+                                viewModel.playSpeech()
+                            }
+                        }
                     }) {
                         Image(systemName: viewModel.isPlaying ? "pause.circle.fill" : "play.circle.fill")
                             .font(.system(size: 60))
@@ -133,13 +146,7 @@ struct ReadStoryView: View {
                     Spacer()
                     
                     Button(action: { }) {
-                        Image(systemName: viewModel.isBookmarked ? "bookmark.fill" : "bookmark")
-                            .font(.system(size: 24))
-                            .foregroundColor(.white)
-                    }
-                    
-                    Button(action: { }) {
-                        Image(systemName: viewModel.isLiked ? "heart.fill" : "heart")
+                        Image(systemName:"bookmark")
                             .font(.system(size: 24))
                             .foregroundColor(.white)
                     }
@@ -154,17 +161,9 @@ struct ReadStoryView: View {
                 try await viewModel.generateSpeechForStory(text: storyText, voice: viewModel.selectedVoice.rawValue)
             }
         }
-        
     }
     
-    var fontSizeSelector: some View {
-        HStack {
-            Text("A").font(.system(size: 16)).foregroundColor(.black.opacity(0.7))
-            Slider(value: $viewModel.fontSize, in: 16...24, step: 4).tint(.mainGreen).frame(width: 70)
-            Text("A").font(.system(size: 24)).foregroundColor(.black.opacity(0.7))
-        }
-        .frame(maxWidth: 120)
-    }
+    
 }
 
 #Preview {

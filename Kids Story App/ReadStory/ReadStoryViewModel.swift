@@ -22,7 +22,6 @@ enum TTSAudioError: Error {
 class ReadStoryViewModel: ObservableObject {
     @Published var fontSize: CGFloat = 18
     @Published var isDarkMode = false
-    @Published var isLiked = false
     @Published var isBookmarked = false
     @Published var isPlaying = false
     @Published var storyTitle: String = ""
@@ -31,24 +30,24 @@ class ReadStoryViewModel: ObservableObject {
     @Published var isAudioLoading = false
     @Published var selectedVoice: OpenAIVoice = .nova
     
-    private let apiKey = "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"
     private let db = Firestore.firestore()
     private var storyId: String {
         return db.collection("stories").document().documentID
     }
-    
+    private let openAITTS = OpenAITTS()
     private var audioPlayer: AVAudioPlayer?
     private var playbackTime: TimeInterval = 0
     private var isUserStopped = false
     var audioQueue: [Data] = []
     
     func generateSpeechForStory(text: String, voice: String) async throws {
+        isAudioLoading = true
         isUserStopped = false
         audioQueue.removeAll() // Clear any previous audio
         
         let chunks = text.components(separatedBy: ". ")
         for chunk in chunks {
-            let audioData = try await generateSpeech(text: chunk, voice: voice)
+            let audioData = try await openAITTS.generateSpeech(from: chunk)
             audioQueue.append(audioData)
         }
         
@@ -86,35 +85,7 @@ class ReadStoryViewModel: ObservableObject {
         print("🛑 Playback stopped.")
     }
     
-    // Generate speech using OpenAI API
-    private func generateSpeech(text: String, voice: String) async throws -> Data {
-        guard let url = URL(string: "https://api.openai.com/v1/audio/speech") else {
-            throw TTSAudioError.invalidURL
-        }
-        
-        var request = URLRequest(url: url)
-        request.httpMethod = "POST"
-        request.addValue("Bearer \(apiKey)", forHTTPHeaderField: "Authorization")
-        request.addValue("application/json", forHTTPHeaderField: "Content-Type")
-        
-        let parameters: [String: Any] = [
-            "model": "tts-1",
-            "input": text,
-            "voice": voice,
-            "response_format": "mp3",
-            "speed": 0.95
-        ]
-        
-        request.httpBody = try JSONSerialization.data(withJSONObject: parameters)
-        let (data, response) = try await URLSession.shared.data(for: request)
-        
-        guard let httpResponse = response as? HTTPURLResponse, (200...299).contains(httpResponse.statusCode) else {
-            throw TTSAudioError.invalidResponse
-        }
-        
-        return data
-    }
-    
+   
     // Play all queued audio data
     private func playQueuedAudio() async throws {
         while !audioQueue.isEmpty && !isUserStopped {

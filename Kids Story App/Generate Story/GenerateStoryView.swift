@@ -7,11 +7,11 @@
 import SwiftUI
 
 struct GenerateStoryView: View {
-    @StateObject var viewModel = GenerateStoryViewModel()
     @State private var showErrorAlert = false
     @State private var errorMessage = ""
     @State private var showStoryView = false
     
+    @StateObject var viewModel = GenerateStoryViewModel()
     @StateObject private var storyGenerator = StoryGenerator()
     
     var body: some View {
@@ -19,10 +19,15 @@ struct GenerateStoryView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
                     Spacer()
+                    
                     KidNameSection(storyGenerator: storyGenerator)
+                    
                     AgeSelectionSection(storyGenerator: storyGenerator)
+                    
                     StoryIdeaInput(storyGenerator: storyGenerator)
+                    
                     StoryTimeSelector(storyGenerator: storyGenerator)
+                    
                     StoryLanguageSelector(storyGenerator: storyGenerator)
                     
                     RoundedButton(

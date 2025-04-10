@@ -10,11 +10,21 @@ import AVFAudio
 
 struct ReadStoryView: View {
     @Environment(\.dismiss) var dismiss
-    @ObservedObject private var viewModel = ReadStoryViewModel()
+    @StateObject private var viewModel: ReadStoryViewModel
     
     let storyTitle: String
     let storyText: String
-    let storyId: String
+
+    let voice: OpenAITTS.VoiceType
+    
+    init(storyText: String, storyTitle: String, voice: OpenAITTS.VoiceType) {
+        self.storyText = storyText
+        self.storyTitle = storyTitle
+        self.voice = voice
+        self._viewModel = StateObject(
+            wrappedValue: ReadStoryViewModel(storyText: storyText, storyTitle: storyTitle, voice: voice)
+        )
+    }
     
     var fontSizeSelector: some View {
         HStack {
@@ -32,7 +42,7 @@ struct ReadStoryView: View {
                 Spacer()
                 Button(action: {
                     dismiss()
-                    viewModel.stopSpeech()
+                    viewModel.stopAudio()
                 }) {
                     Image(systemName: "xmark.circle.fill")
                         .font(.system(size: 24))
@@ -111,9 +121,9 @@ struct ReadStoryView: View {
                     .padding(.horizontal, 10)
                     
                     Menu {
-                        ForEach(OpenAIVoice.allCases, id: \.self) { voice in
+                        ForEach(OpenAITTS.VoiceType.allCases, id: \.self) { voice in
                             Button(voice.displayName) {
-                                viewModel.selectedVoice = voice
+                                viewModel.voice = voice
                             }
                         }
                     } label: {
@@ -127,18 +137,24 @@ struct ReadStoryView: View {
                     
                     // PLAY BUTTON
                     Button(action: {
-                        Task {
-                            if viewModel.isPlaying {
-                                viewModel.stopSpeech()
-                            } else {
-                                if viewModel.audioQueue.isEmpty { // Ensure audio is generated first
-                                    try await viewModel.generateSpeechForStory(text: storyText, voice: viewModel.selectedVoice.rawValue)
-                                }
-                                viewModel.playSpeech()
-                            }
+                        if viewModel.playerReady {
+                            viewModel.togglePlayback()
                         }
                     }) {
-                        Image(systemName: viewModel.isPlaying ? "pause.circle.fill" : "play.circle.fill")
+                        if viewModel.isLoading {
+                            ProgressView()
+                                .progressViewStyle(CircularProgressViewStyle(tint: .white))
+                        } else {
+                            Image(systemName: viewModel.isPlaying ? "pause.circle.fill" : "play.circle.fill")
+                                .font(.system(size: 60))
+                                .foregroundStyle(viewModel.playerReady ? .mainGreen : .gray)
+                        }
+                    }
+                    .disabled(!viewModel.playerReady)
+                    
+                    // STOP BUTTON
+                    Button(action: { viewModel.stopAudio() }) {
+                        Image(systemName: "stop.circle.fill")
                             .font(.system(size: 60))
                             .foregroundStyle(.mainGreen)
                     }
@@ -152,20 +168,23 @@ struct ReadStoryView: View {
                     }
                     .padding(.horizontal, 10)
                 }
+                
+                // Status text
+                Text(viewModel.playerReady ? "Ready to play" : "Preparing audio...")
+                    .font(.caption)
+                    .foregroundColor(.gray)
             }
             .padding(.horizontal)
             .offset(x: 0, y: -35)
         }
         .onAppear {
-            Task {
-                try await viewModel.generateSpeechForStory(text: storyText, voice: viewModel.selectedVoice.rawValue)
-            }
+            if !viewModel.playerReady && viewModel.audioPlayer == nil {
+                           viewModel.prepareAudio()
+                       }
+        }
+        .onDisappear {
+            viewModel.stopAudio()
         }
     }
-    
-    
 }
 
-#Preview {
-    ReadStoryView(storyTitle: "Title", storyText: "Once upon a time ...", storyId: "")
-}

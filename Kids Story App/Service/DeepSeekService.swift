@@ -1,6 +1,5 @@
 //
 //  DeepSeekService.swift
-//  test-deepseek
 //
 //  Created by Sasan Baho on 2025-04-05.
 //
@@ -22,7 +21,6 @@ class DeepSeekService {
         let requestBody: [String: Any] = [
             "model": "deepseek-chat", // Verify the correct model name
             "messages": [
-                ["role": "system", "content": "You are a children's story writer. Create simple, fun stories for kids aged 5-7 based on the user's input. Keep stories under 200 words with 3 paragraphs max."],
                 ["role": "user", "content": prompt]
             ],
             "max_tokens": 500,

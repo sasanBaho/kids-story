@@ -1,6 +1,5 @@
 //
 //  OpenAITTS.swift
-//  test-deepseek
 //
 //  Created by Sasan Baho on 2025-04-05.
 //
@@ -16,7 +15,7 @@ class OpenAITTS {
         var displayName: String { rawValue.capitalized }
     }
     
-    func generateSpeech(from text: String, voice: VoiceType = .nova) async throws -> Data {
+    func generateSpeech(from text: String, voice: VoiceType = .alloy) async throws -> Data {
         guard !text.isEmpty else {
             throw NSError(domain: "OpenAITTS", code: 0, userInfo: [NSLocalizedDescriptionKey: "Empty text input"])
         }
@@ -35,7 +34,8 @@ class OpenAITTS {
             "input": text,
             "voice": voice.rawValue,
             "response_format": "mp3",
-            "speed": 0.95
+            "speed": 1,
+            "quality": "low"
         ]
         
         do {

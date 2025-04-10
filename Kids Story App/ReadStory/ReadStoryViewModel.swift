@@ -8,7 +8,6 @@
 import SwiftUI
 import FirebaseAuth
 import FirebaseFirestore
-import AVFAudio
 import AVFoundation
 
 enum TTSAudioError: Error {
@@ -19,103 +18,121 @@ enum TTSAudioError: Error {
 }
 
 @MainActor
-class ReadStoryViewModel: ObservableObject {
+class ReadStoryViewModel: NSObject, ObservableObject {
     @Published var fontSize: CGFloat = 18
     @Published var isDarkMode = false
     @Published var isBookmarked = false
+    @Published var generatedStory: String = ""
     @Published var isPlaying = false
-    @Published var storyTitle: String = ""
-    @Published var storyText: String = ""
     @Published var isLoading = true
-    @Published var isAudioLoading = false
-    @Published var selectedVoice: OpenAIVoice = .nova
+    @Published var errorMessage: String?
+    @Published var voice: OpenAITTS.VoiceType
+    @Published var playerReady: Bool = false // New property to expose player state
     
-    private let db = Firestore.firestore()
-    private var storyId: String {
-        return db.collection("stories").document().documentID
-    }
+    // MARK: - Private Properties
+    private let storyText: String
+    private let storyTitle: String
     private let openAITTS = OpenAITTS()
-    private var audioPlayer: AVAudioPlayer?
-    private var playbackTime: TimeInterval = 0
-    private var isUserStopped = false
-    var audioQueue: [Data] = []
+    var audioPlayer: AVAudioPlayer?
+    private var audioSession = AVAudioSession.sharedInstance()
+    private var playbackTimer: Timer?
+    private var audioData: Data?
     
-    func generateSpeechForStory(text: String, voice: String) async throws {
-        isAudioLoading = true
-        isUserStopped = false
-        audioQueue.removeAll() // Clear any previous audio
-        
-        let chunks = text.components(separatedBy: ". ")
-        for chunk in chunks {
-            let audioData = try await openAITTS.generateSpeech(from: chunk)
-            audioQueue.append(audioData)
-        }
-        
-        print("✅ \(audioQueue.count) chunks of audio generated.")
+    init(storyText: String, storyTitle: String, voice: OpenAITTS.VoiceType) {
+        self.storyText = storyText
+        self.storyTitle = storyTitle
+        self.voice = voice
+        super.init()
+        setupAudioSession()
     }
     
-    // Play audio from queue when requested
-    func playSpeech() {
-        guard !audioQueue.isEmpty else {
-            print("❌ No audio in queue. Call generateSpeechForStory() first.")
-            return
-        }
+    deinit {
+        playbackTimer?.invalidate()
+    }
+    
+    func prepareAudio() {
+        guard audioData == nil else { return } // Don't reload if we already have audio
         
-        if isPlaying {
-            print("⚠️ Already playing.")
-            return
-        }
+        isLoading = true
+        errorMessage = nil
         
-        isPlaying = true
-        isUserStopped = false
         Task {
             do {
-                try await playQueuedAudio()
+                // Preload audio data
+                audioData = try await openAITTS.generateSpeech(
+                    from: storyTitle + " " + storyText,
+                    voice: voice
+                )
+                
+                // Create player with preloaded data
+                audioPlayer = try AVAudioPlayer(data: audioData!, fileTypeHint: AVFileType.mp3.rawValue)
+                audioPlayer?.prepareToPlay()
+                audioPlayer?.delegate = self
+                playerReady = true
+                
             } catch {
-                print("❌ Error playing audio: \(error)")
+                errorMessage = error.localizedDescription
+                playerReady = false
             }
+            
+            isLoading = false
         }
     }
     
-    // Stop playback
-    func stopSpeech() {
-        isUserStopped = true
-        audioPlayer?.stop()
-        isPlaying = false
-        print("🛑 Playback stopped.")
-    }
-    
-   
-    // Play all queued audio data
-    private func playQueuedAudio() async throws {
-        while !audioQueue.isEmpty && !isUserStopped {
-            let audioData = audioQueue.removeFirst()
-            try await playSpeechData(audioData: audioData)
-        }
-        isPlaying = false
-    }
-    
-    // Play a single audio chunk
-    private func playSpeechData(audioData: Data) async throws {
+    func playAudio() {
+        guard let player = audioPlayer, playerReady else { return }
+        
+        // Ensure audio session is properly configured
         do {
-            try AVAudioSession.sharedInstance().setCategory(.playback, mode: .default, options: [])
-            try AVAudioSession.sharedInstance().setActive(true)
+            try audioSession.setCategory(.playback, mode: .default, options: [.duckOthers])
+            try audioSession.setActive(true)
             
-            await MainActor.run {
-                self.audioPlayer = try? AVAudioPlayer(data: audioData, fileTypeHint: AVFileType.mp3.rawValue)
-                self.audioPlayer?.play()
-            }
-            
-            // Wait for the audio to finish playing
-            while await isAudioPlaying() {
-                try await Task.sleep(nanoseconds: 100_000_000) // Sleep for 0.1s
+            if !player.play() {
+                errorMessage = "Playback failed to start"
+            } else {
+                isPlaying = true
             }
         } catch {
-            throw TTSAudioError.audioPlaybackFailed
+            errorMessage = "Audio session error: \(error.localizedDescription)"
         }
     }
     
-    private func isAudioPlaying() async -> Bool {
-        await MainActor.run { self.audioPlayer?.isPlaying ?? false }
+    func togglePlayback() {
+        isPlaying ? pauseAudio() : playAudio()
+    }
+    
+    func pauseAudio() {
+        audioPlayer?.pause()
+        playbackTimer?.invalidate()
+        isPlaying = false
+    }
+    
+    func stopAudio() {
+        audioPlayer?.stop()
+        audioPlayer?.currentTime = 0
+        playbackTimer?.invalidate()
+        isPlaying = false
+    }
+    
+    private func setupAudioSession() {
+        do {
+            try audioSession.setCategory(.playback, mode: .default)
+            try audioSession.setActive(true)
+        } catch {
+            errorMessage = "Audio setup failed: \(error.localizedDescription)"
+        }
+    }
+    
+}
+
+extension ReadStoryViewModel: @preconcurrency AVAudioPlayerDelegate {
+    func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
+        isPlaying = false
+    }
+    
+    func audioPlayerDecodeErrorDidOccur(_ player: AVAudioPlayer, error: Error?) {
+        errorMessage = "Audio error: \(error?.localizedDescription ?? "Unknown error")"
+        isPlaying = false
+        playerReady = false
     }
 }

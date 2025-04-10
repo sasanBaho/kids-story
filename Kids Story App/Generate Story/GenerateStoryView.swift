@@ -30,19 +30,39 @@ struct GenerateStoryView: View {
                     
                     StoryLanguageSelector(storyGenerator: storyGenerator)
                     
-                    RoundedButton(
-                        title: "Create My Story!",
-                        icon: "book.pages.fill",
-                        backgroundColor: .mainDarkBlue,
-                        shadowColor: .mainGreen,
-                        textColor: .white
-                    ) {
-                        viewModel.sendStoryPromptToOpenAI(prompt: storyGenerator.prompt, storyLanguage: storyGenerator.language.displayName, storyDescription: storyGenerator.storyDescription)
-                        showStoryView = true
+                    // Loading State
+                    if viewModel.isLoading {
+                        VStack {
+                            ProgressView()
+                                .progressViewStyle(CircularProgressViewStyle(tint: .mainGreen))
+                                .scaleEffect(1.5)
+                            Text("Creating your story...")
+                                .font(.subheadline)
+                                .foregroundColor(.gray)
+                                .padding(.top, 8)
+                        }
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 20)
+                    } else {
+                        RoundedButton(
+                            title: "Create My Story!",
+                            icon: "book.pages.fill",
+                            backgroundColor: .mainDarkBlue,
+                            shadowColor: .mainGreen,
+                            textColor: .white
+                        ) {
+                            Task {
+                                await viewModel.generateStory(
+                                    prompt: storyGenerator.prompt,
+                                    storyLanguage: storyGenerator.language.displayName,
+                                    storyDescription: storyGenerator.storyDescription
+                                )
+                            }
+                        }
+                        .padding(.horizontal, 10)
+                        .padding(.top)
+                        .zIndex(100)
                     }
-                    .padding(.horizontal, 10)
-                    .padding(.top)
-                    .zIndex(100)
                     
                     Image("boy-reading-book")
                         .resizable()
@@ -59,14 +79,22 @@ struct GenerateStoryView: View {
         .alert(isPresented: $showErrorAlert) {
             Alert(title: Text("Error"), message: Text(errorMessage), dismissButton: .default(Text("OK")))
         }
-        .onReceive(viewModel.errorPublisher) { error in
-            errorMessage = error.localizedDescription
-            showErrorAlert = true
-        }
-        .sheet(isPresented: $showStoryView) {
-            ReadStoryView(storyTitle: viewModel.storyTitle, storyText: viewModel.storyText, storyId: viewModel.storyId)
+        .sheet(isPresented: $viewModel.showReadingView) {
+            if !viewModel.storyTitle.isEmpty && !viewModel.storyText.isEmpty {
+                ReadStoryView(
+                    storyText: viewModel.storyText,
+                    storyTitle: viewModel.storyTitle,
+                    voice: viewModel.selectedVoice
+                )
                 .presentationDetents([.fraction(1.0)])
                 .presentationDragIndicator(.visible)
+            }
+        }
+        .onChange(of: viewModel.errorMessage) { newValue in
+            if let error = newValue {
+                errorMessage = error
+                showErrorAlert = true
+            }
         }
         .onTapGesture {
             UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)

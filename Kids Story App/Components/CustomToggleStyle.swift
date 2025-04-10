@@ -38,6 +38,3 @@ struct CustomToggleStyle: ToggleStyle {
     }
 }
 
-#Preview {
-    ReadStoryView(storyTitle: "Title of Story", storyText: "Once upon a time ...", storyId: "")
-}

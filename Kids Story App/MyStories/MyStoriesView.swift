@@ -13,6 +13,8 @@ struct MyStoriesView: View {
     @State private var showStoryView = false
     @State private var selectedStory: StoryModel? = nil
     
+    var selectedVoice: OpenAITTS.VoiceType = .nova
+    
     var body: some View {
         NavigationStack {
             ScrollView {
@@ -62,7 +64,7 @@ struct MyStoriesView: View {
         }
         // Show the sheet when a story is selected
         .sheet(item: $selectedStory) { story in
-            ReadStoryView(storyTitle: story.title, storyText: story.text, storyId: story.storyId)
+            ReadStoryView(storyText: story.text, storyTitle: story.title, voice: selectedVoice)
                 .presentationDetents([.fraction(1.0)])
                 .presentationDragIndicator(.visible)
         }

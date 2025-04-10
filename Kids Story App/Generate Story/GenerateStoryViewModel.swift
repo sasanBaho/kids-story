@@ -6,7 +6,6 @@
 //
 
 import Foundation
-import Combine
 import FirebaseFirestore
 import FirebaseAuth
 
@@ -25,6 +24,7 @@ struct StoryModel: Codable, Identifiable {
     }
 }
 
+@MainActor
 class GenerateStoryViewModel: ObservableObject {
     @Published var storyTitle: String = ""
     @Published var storyText: String = ""
@@ -32,77 +32,106 @@ class GenerateStoryViewModel: ObservableObject {
     @Published var storyLanguage: String = ""
     @Published var storyId: String = ""
     @Published var isLoading: Bool = false
-    let errorPublisher = PassthroughSubject<Error, Never>()
+    @Published var errorMessage: String?
+    @Published var generatedStory: String?
+    @Published var showReadingView: Bool = false
+    @Published var selectedVoice: OpenAITTS.VoiceType = .nova
     
-    private let apiService = APIService()
+    private let deepSeekService = DeepSeekService()
     private let db = Firestore.firestore()
-
-    func sendStoryPromptToOpenAI(prompt: String, storyLanguage: String, storyDescription: String) {
-        storyTitle = ""
-        storyText = ""
-        isLoading = true
-
-        Task {
-            do {
-                let messages = [ChatRequest.Message(role: "user", content: prompt)]
-                let response = try await apiService.sendMessage(messages: messages)
-                
-                if let content = response.choices.first?.message.content {
-                    await MainActor.run {
-                        isLoading = false
-                        extractTitleAndStory(from: content)
-                    }
-                    try await saveStoryToFirestore(storyText: storyText, storyTitle: storyTitle, storyLanguage: storyLanguage, storyDescription: storyDescription)
-                } else {
-                    await MainActor.run {
-                        isLoading = false
-                    }
-                }
-            } catch {
-                await MainActor.run {
-                    isLoading = false
-                    errorPublisher.send(error)
-                }
-            }
+    
+    func generateStory(prompt: String, storyLanguage: String, storyDescription: String) async {
+        guard !prompt.isEmpty else {
+            errorMessage = "Please enter a story idea"
+            return
         }
+        
+        isLoading = true
+        errorMessage = nil
+        
+        do {
+            // 1. Generate the story
+            generatedStory = try await deepSeekService.generateStory(prompt: prompt)
+            
+            // 2. Extract title and story content
+            if let story = generatedStory {
+                extractTitleAndStory(from: story)
+            }
+            
+            // 3. Save to Firestore
+            try await saveStoryToFirestore(
+                storyText: storyText,
+                storyTitle: storyTitle,
+                storyLanguage: storyLanguage,
+                storyDescription: storyDescription
+            )
+            
+            // 4. Show reading view
+            showReadingView = true
+            
+        } catch {
+            errorMessage = error.localizedDescription
+        }
+        
+        isLoading = false
     }
 
     private func extractTitleAndStory(from response: String) {
         let lines = response.components(separatedBy: "\n")
-        if let titleLine = lines.first(where: { $0.starts(with: "Title:") }) {
-            storyTitle = titleLine.replacingOccurrences(of: "Title:", with: "").trimmingCharacters(in: .whitespacesAndNewlines)
+        
+        // Find the title line (case insensitive)
+        if let titleLine = lines.first(where: { $0.lowercased().starts(with: "title:") }) {
+            // Remove "Title:" prefix and trim whitespace
+            storyTitle = titleLine
+                .replacingOccurrences(of: "Title:", with: "")
+                .replacingOccurrences(of: "title:", with: "")
+                .trimmingCharacters(in: .whitespacesAndNewlines)
+        } else {
+            // Fallback: Use first line as title if no title found
+            storyTitle = lines.first?.trimmingCharacters(in: .whitespacesAndNewlines) ?? "Untitled Story"
         }
-        storyText = lines.dropFirst().joined(separator: "\n").trimmingCharacters(in: .whitespacesAndNewlines)
+        
+        // The rest is the story content
+        storyText = lines
+            .dropFirst()
+            .joined(separator: "\n")
+            .trimmingCharacters(in: .whitespacesAndNewlines)
     }
     
-    // MARK: - Save Story
-    func saveStoryToFirestore(storyText: String, storyTitle: String, storyLanguage: String, storyDescription: String) async throws {
-        guard let userId = Auth.auth().currentUser?.uid else { return }
-        let storyRef = db.collection("stories").document()
-        let story = StoryModel(
-                storyId: storyRef.documentID,
-                userId: userId,
-                created_date: Timestamp(),
-                likes: 0,
-                description: storyDescription,
-                language: storyLanguage,
-                title: storyTitle,
-                text: storyText
-            )
-            
-            // Convert StoryModel to a dictionary
-            let storyData: [String: Any] = [
-                "storyId": story.storyId,
-                "userId": story.userId,
-                "created_date": story.created_date,
-                "likes": story.likes,
-                "description": story.description,
-                "language": story.language,
-                "title": story.title,
-                "text": story.text
-            ]
+    private func saveStoryToFirestore(
+        storyText: String,
+        storyTitle: String,
+        storyLanguage: String,
+        storyDescription: String
+    ) async throws {
+        guard let userId = Auth.auth().currentUser?.uid else {
+            throw NSError(domain: "Auth", code: 0, userInfo: [NSLocalizedDescriptionKey: "User not authenticated"])
+        }
         
-        try await storyRef.setData(storyData)
+        let storyRef = db.collection("stories").document()
+        storyId = storyRef.documentID
+        
+        let story = StoryModel(
+            storyId: storyId,
+            userId: userId,
+            created_date: Timestamp(),
+            likes: 0,
+            description: storyDescription,
+            language: storyLanguage,
+            title: storyTitle,  // Now properly extracted
+            text: storyText
+        )
+        
+        try await storyRef.setData([
+            "storyId": story.storyId,
+            "userId": story.userId,
+            "created_date": story.created_date,
+            "likes": story.likes,
+            "description": story.description,
+            "language": story.language,
+            "title": story.title,
+            "text": story.text
+        ])
         
         // Link story to user
         try await db.collection("users").document(userId).updateData([

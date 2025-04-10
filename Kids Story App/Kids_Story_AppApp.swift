@@ -24,7 +24,6 @@ struct Kids_Story_AppApp: App {
 
     var body: some Scene {
         WindowGroup {
-            //ContentView()
             TabViewBuilder()
         }
     }

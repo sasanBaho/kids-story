@@ -79,24 +79,30 @@ class GenerateStoryViewModel: ObservableObject {
     private func extractTitleAndStory(from response: String) {
         let lines = response.components(separatedBy: "\n")
         
-        // Find the title line (case insensitive)
-        if let titleLine = lines.first(where: { $0.lowercased().starts(with: "title:") }) {
-            // Remove "Title:" prefix and trim whitespace
-            storyTitle = titleLine
-                .replacingOccurrences(of: "Title:", with: "")
-                .replacingOccurrences(of: "title:", with: "")
-                .trimmingCharacters(in: .whitespacesAndNewlines)
+        if let titleLine = lines.first(where: { $0.lowercased().contains("title:") }) {
+            if let range = titleLine.range(of: "title:", options: .caseInsensitive) {
+                var afterTitle = titleLine[range.upperBound...]
+                    .trimmingCharacters(in: .whitespacesAndNewlines)
+                
+                // Remove surrounding asterisks (e.g., "**", "*")
+                afterTitle = afterTitle.trimmingCharacters(in: CharacterSet(charactersIn: "* "))
+                
+                storyTitle = afterTitle
+            } else {
+                storyTitle = "Untitled Story"
+            }
         } else {
-            // Fallback: Use first line as title if no title found
             storyTitle = lines.first?.trimmingCharacters(in: .whitespacesAndNewlines) ?? "Untitled Story"
         }
-        
-        // The rest is the story content
-        storyText = lines
-            .dropFirst()
+
+        // Drop the title line from the story body
+        let bodyLines = lines.drop { $0.lowercased().contains("title:") }
+        storyText = bodyLines
             .joined(separator: "\n")
             .trimmingCharacters(in: .whitespacesAndNewlines)
     }
+
+
     
     private func saveStoryToFirestore(
         storyText: String,

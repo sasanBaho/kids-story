@@ -34,7 +34,7 @@ class OpenAITTS {
             "input": text,
             "voice": voice.rawValue,
             "response_format": "mp3",
-            "speed": 1,
+            "speed": 0.8,
             "quality": "low"
         ]
         

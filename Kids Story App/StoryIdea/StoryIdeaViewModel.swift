@@ -6,6 +6,7 @@
 //
 
 import FirebaseFirestore
+import SwiftUICore
 
 struct StoryCategory: Identifiable {
     var id: String // category name
@@ -18,6 +19,9 @@ class StoryIdeaViewModel: ObservableObject {
     @Published var errorMessage: String?
     
     private let db = Firestore.firestore()
+    let cardColors: [Color] = [.blue, .green, .purple, .orange, .pink, .teal, .indigo, .gray, .orange]
+    let randomCardWidths: [CGFloat] = [1.1, 1.5, 1.2, 1.08, 1.4, 1.1, 1.2, 1.5]
+    let icon: [String] = ["adventure", "biography", "country", "custom", "friendship", "motivation", "hardwork", "creativity"]
     
     
     func fetchStoryCategories() {

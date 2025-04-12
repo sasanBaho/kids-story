@@ -10,71 +10,69 @@ import FirebaseCore
 
 struct StoryCardView: View {
     let story: StoryModel
+    var cardColor: Color = .indigo
     
     var body: some View {
-        ZStack (alignment: .bottom) {
-            VStack {
-                ZStack{
-                    RoundedRectangle(cornerRadius: 10)
-                        .fill(.mainDarkBlue)
-                        .frame(maxWidth: .infinity, maxHeight: 50, alignment: .bottom)
+        
+        VStack(spacing: 0) {
+            VStack(alignment: .leading, spacing: 0) {
+                VStack(alignment: .leading, spacing: 10) {
+                    HStack {
+                        VStack (alignment: .leading){
+                            Text("\(story.description)")
+                                .font(.ArialRoundedBold(size: 15))
+                                .multilineTextAlignment(.leading)
+                                .lineLimit(2)
+                            
+                            Text(story.title)
+                                .font(.ArialRoundedBold(size: 18))
+                                .foregroundColor(.gray)
+                        }
+                        .padding(.leading)
+
+                        Spacer()
                         
+                        Image(systemName: "play.square")
+                            .font(.system(size: 20))
+                            .opacity(0.4)
+                            .padding(.trailing, 10)
+                    }
+                    .padding(.vertical, 10)
                     
-                    HStack (alignment: .bottom){
+                }
+                
+                HStack {
+                    
+                    HStack(spacing: 5) {
                         Text(story.language)
                             .font(.ArialRoundedBold(size: 14))
-                            .foregroundColor(.mainLightGreen)
-                        
+                            .padding(.leading)
                         Spacer()
                         
                         Text(story.created_date.dateValue(), style: .date)
                             .font(.ArialRounded(size: 12))
-                            .foregroundColor(.mainLightBlue)
+                            .padding(.trailing, 10)
                     }
-                    .offset(y: 10)
-                    .padding(.horizontal)
-                }
-            }
-            .frame(alignment: .bottom)
-            .offset(y: 26)
-            
-            VStack(alignment: .leading, spacing: 8) {
-                
-                HStack {
-
-                    VStack (alignment: .leading) {
-            
-                        Text("\(story.description)")
-                                .font(.ArialRoundedBold(size: 15))
-                                .foregroundColor(.mainGreen)
-                        
-                        Text(story.title)
-                            .font(.ArialRoundedBold(size: 18))
-                            .foregroundColor(.mainDarkBlue)
-                    }
+                    .foregroundColor(cardColor)
+                    .font(.ArialRounded(size: 14))
+                    .padding(.vertical, 10)
                     
                     Spacer()
-                    
-                    Image(systemName: "play.square.fill")
-                        .font(.system(size: 40))
-                        .opacity(0.2)
-                        
                 }
+                .background(cardColor.opacity(0.1))
+                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                
             }
-            .padding()
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(Color.mainLightBlue)
-            .clipShape(
-                RoundedRectangle(
-                    cornerRadius: 10
-                )
+            .background(
+                RoundedRectangle(cornerRadius: 10)
+                    .fill(Color.white)
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: 10)
+                    .stroke(cardColor, lineWidth: 2)
             )
         }
-        .padding()
+        .padding(.horizontal)
+        
     }
-}
-
-
-#Preview {
-    StoryCardView(story: StoryModel(storyId: "12321", userId: "54654", created_date: Timestamp(date: Date()), likes: 2, description: "A boy who love to play football", language: "English", title: "Kevin, The best Player", text: "Once upon a time in a small town, there were a boy name Kevin who loved to play football"))
 }

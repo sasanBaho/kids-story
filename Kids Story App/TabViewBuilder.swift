@@ -63,11 +63,11 @@ struct TabButton: View {
         VStack {
             Image(systemName: image)
                 .font(.system(size: 24))
-                .foregroundColor(selectedTab == index ? .indigo : .indigo.opacity(0.4))
+                .foregroundColor(selectedTab == index ? .mainDarkGreen : .black.opacity(0.4))
             
             Text(title)
-                .font(.caption2)
-                .foregroundColor(selectedTab == index ? .indigo : .indigo.opacity(0.4))
+                .font(.ArialRoundedBold(size: 10))
+                .foregroundColor(selectedTab == index ? .mainDarkGreen : .black.opacity(0.4))
         }
         .padding(.horizontal, 10)
         .padding(.top, 5)

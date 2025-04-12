@@ -12,6 +12,7 @@ struct StoryIdeaCard: View {
     var cardWidth: CGFloat
     var cardColor: Color
     var isExpanded: Bool
+    var icon: String
     var onToggleExpand: () -> Void
 
     @State private var showAllItems = false
@@ -21,22 +22,44 @@ struct StoryIdeaCard: View {
         VStack(alignment: .leading, spacing: 10) {
             
             // Title ABOVE the card
-            Text(category.id.capitalized.replacingOccurrences(of: "_", with: " & ") + ":")
-                .font(.ArialRoundedBold(size: 18))
-                .padding(.leading, 15)
+            HStack (alignment: .bottom){
+                Image(icon)
+                    .resizable()
+                    .scaledToFill()
+                    .frame(width: 40)
+                
+                Text(category.id.capitalized.replacingOccurrences(of: "_", with: " & ") + ":")
+                    .font(.ArialRoundedBold(size: 18))
+                
+                Spacer()
+            }
+            .padding(.leading, 15)
 
             VStack(spacing: 0) {
-                VStack(spacing: 0) {
+                VStack(alignment: .leading, spacing: 0) {
                     ForEach(itemsToShow, id: \.self) { idea in
                         VStack(alignment: .leading, spacing: 0) {
-                            Text(idea)
-                                .font(.ArialRounded(size: 16))
-                                .multilineTextAlignment(.leading)
-                                .lineLimit(2)
-                                .padding(.vertical, 10)
-                                .padding(.horizontal)
-
-                            Divider()
+                            HStack {
+                                Text(idea)
+                                    .font(.ArialRounded(size: 16))
+                                    .multilineTextAlignment(.leading)
+                                    .lineLimit(2)
+                                    .padding(.vertical, 10)
+                                    .padding(.horizontal)
+                                
+                                Spacer()
+                                
+                                Image(systemName: "play.square")
+                                    .font(.system(size: 20))
+                                    .opacity(0.4)
+                                    .padding(.trailing, 10)
+                            }
+                            
+                            
+                            if idea != itemsToShow.last {
+                                Divider()
+                            }
+                            
                         }
                     }
                     if category.ideas.count > maxItems {

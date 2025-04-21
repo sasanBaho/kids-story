@@ -14,6 +14,8 @@ class MyStoriesViewModel: ObservableObject {
     @Published var filteredStories: [StoryModel] = []
     @Published var selectedLanguage: String = "All"
     @Published var isLoading: Bool = false
+    @Published var isSignedIn: Bool = false
+    @Published var hasFetchedStories: Bool = false
     
     private let db = Firestore.firestore()
 
@@ -51,6 +53,7 @@ class MyStoriesViewModel: ObservableObject {
                     self.stories = fetchedStories
                     self.selectedLanguage = "All"
                     self.filterStoriesByLanguage()
+                    self.hasFetchedStories = true
                 }
             }
         } catch {
@@ -74,8 +77,18 @@ class MyStoriesViewModel: ObservableObject {
     }
     
     func signInAnonymous() async throws {
+        if Auth.auth().currentUser != nil {
+            await MainActor.run {
+                isSignedIn = true
+            }
+            return
+        }
+        
         let authDataResult = try await AuthenticationManager.shared.signInAnonymous()
         try await UserManager.shared.createNewUser(auth: authDataResult)
+        await MainActor.run {
+            isSignedIn = true
+        }
     }
 }
 

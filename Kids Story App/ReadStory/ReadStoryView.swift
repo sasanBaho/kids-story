@@ -14,12 +14,21 @@ struct ReadStoryView: View {
     
     let storyTitle: String
     let storyText: String
+    let storyLanguage: String
+    let storyDescription: String
 
     let voice: OpenAITTS.VoiceType
     
-    init(storyText: String, storyTitle: String, voice: OpenAITTS.VoiceType) {
+    init(storyText: String,
+         storyTitle: String,
+         storyLanguage: String,
+         storyDescription: String,
+         voice: OpenAITTS.VoiceType)
+    {
         self.storyText = storyText
         self.storyTitle = storyTitle
+        self.storyLanguage = storyLanguage
+        self.storyDescription = storyDescription
         self.voice = voice
         self._viewModel = StateObject(
             wrappedValue: ReadStoryViewModel(storyText: storyText, storyTitle: storyTitle, voice: voice)
@@ -161,7 +170,26 @@ struct ReadStoryView: View {
                     
                     Spacer()
                     
-                    Button(action: { }) {
+                    Button(action: {
+                        // 3. Save to Firestore
+                        Task {
+                            do {
+                                try await viewModel.saveStoryToFirestore(
+                                    storyText: storyText,
+                                    storyTitle: storyTitle,
+                                    storyLanguage: storyLanguage,
+                                    storyDescription: storyDescription
+                                )
+                                
+                                // Optional: Notify other views that a new story was added
+                               // NotificationCenter.default.post(name: .newStoryAdded, object: nil)
+                                
+                            } catch {
+                                print("Error saving story: \(error.localizedDescription)")
+                                // Optional: Show alert or toast to user
+                            }
+                        }
+                    }) {
                         Image(systemName:"bookmark")
                             .font(.system(size: 24))
                             .foregroundColor(.white)

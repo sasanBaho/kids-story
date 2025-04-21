@@ -84,6 +84,8 @@ struct GenerateStoryView: View {
                 ReadStoryView(
                     storyText: viewModel.storyText,
                     storyTitle: viewModel.storyTitle,
+                    storyLanguage: viewModel.storyLanguage,
+                    storyDescription: viewModel.storyDescription,
                     voice: viewModel.selectedVoice
                 )
                 .presentationDetents([.fraction(1.0)])

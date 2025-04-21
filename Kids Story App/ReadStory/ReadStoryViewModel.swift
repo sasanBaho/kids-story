@@ -27,16 +27,18 @@ class ReadStoryViewModel: NSObject, ObservableObject {
     @Published var isLoading = true
     @Published var errorMessage: String?
     @Published var voice: OpenAITTS.VoiceType
-    @Published var playerReady: Bool = false // New property to expose player state
+    @Published var playerReady: Bool = false
     
     // MARK: - Private Properties
     private let storyText: String
     private let storyTitle: String
     private let openAITTS = OpenAITTS()
-    var audioPlayer: AVAudioPlayer?
+    private let db = Firestore.firestore()
     private var audioSession = AVAudioSession.sharedInstance()
     private var playbackTimer: Timer?
     private var audioData: Data?
+    
+    var audioPlayer: AVAudioPlayer?
     
     init(storyText: String, storyTitle: String, voice: OpenAITTS.VoiceType) {
         self.storyText = storyText
@@ -121,6 +123,45 @@ class ReadStoryViewModel: NSObject, ObservableObject {
         } catch {
             errorMessage = "Audio setup failed: \(error.localizedDescription)"
         }
+    }
+    
+    func saveStoryToFirestore(
+        storyText: String,
+        storyTitle: String,
+        storyLanguage: String,
+        storyDescription: String
+    ) async throws {
+        guard let userId = Auth.auth().currentUser?.uid else {
+            throw NSError(domain: "Auth", code: 0, userInfo: [NSLocalizedDescriptionKey: "User not authenticated"])
+        }
+        
+        let storyRef = db.collection("stories").document()
+        let storyId = storyRef.documentID
+        
+        let story = StoryModel(
+            storyId: storyId,
+            userId: userId,
+            created_date: Timestamp(),
+            description: storyDescription,
+            language: storyLanguage,
+            title: storyTitle,  // Now properly extracted
+            text: storyText
+        )
+        
+        try await storyRef.setData([
+            "storyId": story.storyId,
+            "userId": story.userId,
+            "created_date": story.created_date,
+            "description": story.description,
+            "language": story.language,
+            "title": story.title,
+            "text": story.text
+        ])
+        
+        // Link story to user
+        try await db.collection("users").document(userId).updateData([
+            "storiesId": FieldValue.arrayUnion([story.storyId])
+        ])
     }
     
 }

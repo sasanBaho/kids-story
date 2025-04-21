@@ -10,6 +10,7 @@ import SwiftUI
 struct TabViewBuilder: View {
     
     @State private var selectedTab = 0
+    @StateObject private var myStoriesViewModel = MyStoriesViewModel()
     
     var body: some View {
         VStack(spacing: 0) {
@@ -18,7 +19,7 @@ struct TabViewBuilder: View {
                 case 0:
                     StoryIdeaView()
                 case 1:
-                    MyStoriesView(selectedTab: $selectedTab)
+                    MyStoriesView(viewModel: myStoriesViewModel, selectedTab: $selectedTab)
                 case 2:
                     GenerateStoryView()
                 case 3:

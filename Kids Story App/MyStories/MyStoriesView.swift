@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct MyStoriesView: View {
-    @StateObject private var viewModel = MyStoriesViewModel()
+    @ObservedObject var viewModel: MyStoriesViewModel
     @Binding var selectedTab: Int
     @State private var showStoryView = false
     @State private var selectedStory: StoryModel? = nil
@@ -49,22 +49,32 @@ struct MyStoriesView: View {
                     }
                 }
             }
+            .refreshable {
+                await viewModel.fetchUserStories()
+            }
             .navigationTitle("My Stories")
             .navigationBarTitleDisplayMode(.automatic)
             .navigationBarItems(trailing: languagePicker)
             .onAppear {
                 Task {
-                    try await viewModel.signInAnonymous()
-                    await viewModel.fetchUserStories()
+                    if !viewModel.isSignedIn {
+                        try? await viewModel.signInAnonymous()
+                    }
+
+                    if !viewModel.hasFetchedStories {
+                        viewModel.isLoading = true
+                        await viewModel.fetchUserStories()
+                    }
                 }
             }
+
         }
         .onChange(of: viewModel.selectedLanguage) { _ in
             viewModel.filterStoriesByLanguage()
         }
         // Show the sheet when a story is selected
         .sheet(item: $selectedStory) { story in
-            ReadStoryView(storyText: story.text, storyTitle: story.title, voice: selectedVoice)
+            ReadStoryView(storyText: story.text, storyTitle: story.title, storyLanguage: story.language, storyDescription: story.description, voice: selectedVoice)
                 .presentationDetents([.fraction(1.0)])
                 .presentationDragIndicator(.visible)
         }
@@ -82,8 +92,4 @@ struct MyStoriesView: View {
         }
         
     }
-}
-
-#Preview {
-    MyStoriesView(selectedTab: .constant(0))
 }

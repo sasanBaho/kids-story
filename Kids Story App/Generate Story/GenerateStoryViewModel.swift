@@ -13,7 +13,6 @@ struct StoryModel: Codable, Identifiable {
     let storyId: String
     let userId: String
     let created_date: Timestamp
-    let likes: Int
     let description: String
     let language: String
     var title: String
@@ -28,9 +27,7 @@ struct StoryModel: Codable, Identifiable {
 class GenerateStoryViewModel: ObservableObject {
     @Published var storyTitle: String = ""
     @Published var storyText: String = ""
-    @Published var storyDescription: String = ""
     @Published var storyLanguage: String = ""
-    @Published var storyId: String = ""
     @Published var isLoading: Bool = false
     @Published var errorMessage: String?
     @Published var generatedStory: String?
@@ -38,9 +35,8 @@ class GenerateStoryViewModel: ObservableObject {
     @Published var selectedVoice: OpenAITTS.VoiceType = .nova
     
     private let deepSeekService = DeepSeekService()
-    private let db = Firestore.firestore()
     
-    func generateStory(prompt: String, storyLanguage: String, storyDescription: String) async {
+    func generateStory(prompt: String, storyLanguage: String) async {
         guard !prompt.isEmpty else {
             errorMessage = "Please enter a story idea"
             return
@@ -58,15 +54,7 @@ class GenerateStoryViewModel: ObservableObject {
                 extractTitleAndStory(from: story)
             }
             
-            // 3. Save to Firestore
-            try await saveStoryToFirestore(
-                storyText: storyText,
-                storyTitle: storyTitle,
-                storyLanguage: storyLanguage,
-                storyDescription: storyDescription
-            )
-            
-            // 4. Show reading view
+            // 3. Show reading view
             showReadingView = true
             
         } catch {
@@ -100,48 +88,5 @@ class GenerateStoryViewModel: ObservableObject {
         storyText = bodyLines
             .joined(separator: "\n")
             .trimmingCharacters(in: .whitespacesAndNewlines)
-    }
-
-
-    
-    private func saveStoryToFirestore(
-        storyText: String,
-        storyTitle: String,
-        storyLanguage: String,
-        storyDescription: String
-    ) async throws {
-        guard let userId = Auth.auth().currentUser?.uid else {
-            throw NSError(domain: "Auth", code: 0, userInfo: [NSLocalizedDescriptionKey: "User not authenticated"])
-        }
-        
-        let storyRef = db.collection("stories").document()
-        storyId = storyRef.documentID
-        
-        let story = StoryModel(
-            storyId: storyId,
-            userId: userId,
-            created_date: Timestamp(),
-            likes: 0,
-            description: storyDescription,
-            language: storyLanguage,
-            title: storyTitle,  // Now properly extracted
-            text: storyText
-        )
-        
-        try await storyRef.setData([
-            "storyId": story.storyId,
-            "userId": story.userId,
-            "created_date": story.created_date,
-            "likes": story.likes,
-            "description": story.description,
-            "language": story.language,
-            "title": story.title,
-            "text": story.text
-        ])
-        
-        // Link story to user
-        try await db.collection("users").document(userId).updateData([
-            "storiesId": FieldValue.arrayUnion([story.storyId])
-        ])
     }
 }

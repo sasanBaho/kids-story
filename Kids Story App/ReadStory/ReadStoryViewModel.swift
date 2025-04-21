@@ -144,7 +144,7 @@ class ReadStoryViewModel: NSObject, ObservableObject {
             created_date: Timestamp(),
             description: storyDescription,
             language: storyLanguage,
-            title: storyTitle,  // Now properly extracted
+            title: storyTitle,
             text: storyText
         )
         

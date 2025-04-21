@@ -54,8 +54,7 @@ struct GenerateStoryView: View {
                             Task {
                                 await viewModel.generateStory(
                                     prompt: storyGenerator.prompt,
-                                    storyLanguage: storyGenerator.language.displayName,
-                                    storyDescription: storyGenerator.storyDescription
+                                    storyLanguage: storyGenerator.language.displayName
                                 )
                             }
                         }
@@ -84,8 +83,8 @@ struct GenerateStoryView: View {
                 ReadStoryView(
                     storyText: viewModel.storyText,
                     storyTitle: viewModel.storyTitle,
-                    storyLanguage: viewModel.storyLanguage,
-                    storyDescription: viewModel.storyDescription,
+                    storyLanguage: storyGenerator.language.displayName,
+                    storyDescription: storyGenerator.storyDescription,
                     voice: viewModel.selectedVoice
                 )
                 .presentationDetents([.fraction(1.0)])

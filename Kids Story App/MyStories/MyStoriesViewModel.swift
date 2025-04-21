@@ -18,6 +18,19 @@ class MyStoriesViewModel: ObservableObject {
     @Published var hasFetchedStories: Bool = false
     
     private let db = Firestore.firestore()
+    
+    init() {
+        NotificationCenter.default.addObserver(self, selector: #selector(handleNewStory), name: .newStoryAdded, object: nil)
+    }
+
+    @objc private func handleNewStory() {
+        Task {
+            await MainActor.run {
+                self.isLoading = true
+            }
+            await fetchUserStories()
+        }
+    }
 
     func fetchUserStories() async {
         guard let userId = Auth.auth().currentUser?.uid else { return }
@@ -36,7 +49,6 @@ class MyStoriesViewModel: ObservableObject {
                             storyId: data["storyId"] as? String ?? "",
                             userId: data["userId"] as? String ?? "",
                             created_date: data["created_date"] as? Timestamp ?? Timestamp(),
-                            likes: data["likes"] as? Int ?? 0,
                             description: data["description"] as? String ?? "",
                             language: data["language"] as? String ?? "",
                             title: data["title"] as? String ?? "", 

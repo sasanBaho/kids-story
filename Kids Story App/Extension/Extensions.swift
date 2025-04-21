@@ -16,3 +16,7 @@ extension Font {
         return .custom("Arial Rounded MT", size: size)
     }
 }
+
+extension Notification.Name {
+    static let newStoryAdded = Notification.Name("newStoryAdded")
+}

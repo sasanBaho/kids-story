@@ -13,7 +13,7 @@ struct MyStoriesView: View {
     @State private var showStoryView = false
     @State private var selectedStory: StoryModel? = nil
     
-    var selectedVoice: OpenAITTS.VoiceType = .nova
+    var selectedVoice: OpenAITTS.VoiceType = .alloy
     
     var body: some View {
         NavigationStack {

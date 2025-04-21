@@ -64,12 +64,12 @@ struct StoryCardView: View {
                 
             }
             .background(
-                RoundedRectangle(cornerRadius: 10)
+                RoundedRectangle(cornerRadius: 20)
                     .fill(Color.white)
             )
             .overlay(
-                RoundedRectangle(cornerRadius: 10)
-                    .stroke(cardColor, lineWidth: 2)
+                RoundedRectangle(cornerRadius: 20)
+                    .stroke(cardColor, lineWidth: 1)
             )
         }
         .padding(.horizontal)

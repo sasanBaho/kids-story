@@ -182,7 +182,7 @@ struct ReadStoryView: View {
                                 )
                                 
                                 // Optional: Notify other views that a new story was added
-                               // NotificationCenter.default.post(name: .newStoryAdded, object: nil)
+                                NotificationCenter.default.post(name: .newStoryAdded, object: nil)
                                 
                             } catch {
                                 print("Error saving story: \(error.localizedDescription)")

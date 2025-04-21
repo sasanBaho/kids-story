@@ -9,7 +9,7 @@ import SwiftUI
 
 struct TabViewBuilder: View {
     
-    @State private var selectedTab = 0
+    @State private var selectedTab = 1
     @StateObject private var myStoriesViewModel = MyStoriesViewModel()
     
     var body: some View {

@@ -14,6 +14,7 @@ struct StoryIdeaCard: View {
     var isExpanded: Bool
     var icon: String
     var onToggleExpand: () -> Void
+    var onTap: (String, String) -> Void
 
     @State private var showAllItems = false
     private let maxItems = 2
@@ -61,6 +62,10 @@ struct StoryIdeaCard: View {
                             }
                             
                         }
+                        .contentShape(Rectangle())
+                        .onTapGesture {
+                            onTap(category.id, idea)
+                        }
                     }
                     if category.ideas.count > maxItems {
                         HStack {
@@ -94,7 +99,7 @@ struct StoryIdeaCard: View {
                 )
                 .overlay(
                     RoundedRectangle(cornerRadius: 20)
-                        .stroke(cardColor, lineWidth: 2)
+                        .stroke(cardColor, lineWidth: 1)
                 )
             }
             .frame(width: UIScreen.main.bounds.width / cardWidth)

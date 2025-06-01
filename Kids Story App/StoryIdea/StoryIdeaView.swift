@@ -12,10 +12,11 @@ import SwiftUI
 struct StoryIdeaView: View {
     @StateObject private var viewModel = StoryIdeaViewModel()
     @State private var expandedCategory: String? = nil
-
+    @State private var navigateToGenerateStory: Bool = false
+    @State private var selectedPrompt: String = ""
+    
     var body: some View {
-        NavigationView {
-
+        NavigationStack {
                 ScrollView {
                     VStack(alignment: .leading) {
                         ForEach(Array(viewModel.storyIdeaCategories.enumerated()), id: \.1.id) { index, category in
@@ -31,6 +32,10 @@ struct StoryIdeaView: View {
                                     } else {
                                         expandedCategory = category.id
                                     }
+                                },
+                                onTap: { categoryName, storyPrompt in
+                                    selectedPrompt = storyPrompt
+                                    navigateToGenerateStory = true
                                 }
                             )
                             .padding(.bottom, index == viewModel.storyIdeaCategories.count - 1 ? 0 : 10)
@@ -41,13 +46,12 @@ struct StoryIdeaView: View {
                     .padding()
                 }
                 .navigationTitle("Story ideas")
+                .navigationDestination(isPresented: $navigateToGenerateStory) {
+                    GenerateStoryView(initialPrompt: selectedPrompt)
+                }
         }
         .onAppear {
             viewModel.fetchStoryCategories()
         }
     }
-}
-
-#Preview {
-    StoryIdeaView()
 }

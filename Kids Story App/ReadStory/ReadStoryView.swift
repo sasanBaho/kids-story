@@ -11,27 +11,33 @@ import AVFAudio
 struct ReadStoryView: View {
     @Environment(\.dismiss) var dismiss
     @StateObject private var viewModel: ReadStoryViewModel
+    @State private var isBookmark: Bool?
     
+    let storyId: String
     let storyTitle: String
     let storyText: String
     let storyLanguage: String
     let storyDescription: String
-
+    
     let voice: OpenAITTS.VoiceType
     
-    init(storyText: String,
+    init(storyId: String,
+         storyText: String,
          storyTitle: String,
          storyLanguage: String,
          storyDescription: String,
+         isBookmark: Bool,
          voice: OpenAITTS.VoiceType)
     {
+        self.storyId = storyId
         self.storyText = storyText
         self.storyTitle = storyTitle
         self.storyLanguage = storyLanguage
         self.storyDescription = storyDescription
+        self.isBookmark = isBookmark
         self.voice = voice
         self._viewModel = StateObject(
-            wrappedValue: ReadStoryViewModel(storyText: storyText, storyTitle: storyTitle, voice: voice)
+            wrappedValue: ReadStoryViewModel(storyId: storyId, storyText: storyText, storyTitle: storyTitle, voice: voice)
         )
     }
     
@@ -173,24 +179,34 @@ struct ReadStoryView: View {
                     Button(action: {
                         // 3. Save to Firestore
                         Task {
-                            do {
-                                try await viewModel.saveStoryToFirestore(
-                                    storyText: storyText,
-                                    storyTitle: storyTitle,
-                                    storyLanguage: storyLanguage,
-                                    storyDescription: storyDescription
-                                )
-                                
-                                // Optional: Notify other views that a new story was added
-                                NotificationCenter.default.post(name: .newStoryAdded, object: nil)
-                                
-                            } catch {
-                                print("Error saving story: \(error.localizedDescription)")
-                                // Optional: Show alert or toast to user
+                            if isBookmark == true {
+                                do {
+                                    try await viewModel.deleteStoryFromFirestore(storyId)
+                                } catch {
+                                    print("Failed to delete story: \(error.localizedDescription)")
+                                }
+                                isBookmark = false
+                            } else {
+                                do {
+                                    try await viewModel.saveStoryToFirestore(
+                                        storyText: storyText,
+                                        storyTitle: storyTitle,
+                                        storyLanguage: storyLanguage,
+                                        storyDescription: storyDescription
+                                    )
+                                    isBookmark = true
+                                    
+                                    
+                                } catch {
+                                    print("Error saving story: \(error.localizedDescription)")
+                                    // Optional: Show alert or toast to user
+                                }
                             }
+                            // Optional: Notify other views that a new story was added
+                            NotificationCenter.default.post(name: .newStoryAdded, object: nil)
                         }
                     }) {
-                        Image(systemName:"bookmark")
+                        Image(systemName: isBookmark ?? false ? "bookmark.fill" : "bookmark")
                             .font(.system(size: 24))
                             .foregroundColor(.white)
                     }
@@ -207,12 +223,11 @@ struct ReadStoryView: View {
         }
         .onAppear {
             if !viewModel.playerReady && viewModel.audioPlayer == nil {
-                           viewModel.prepareAudio()
-                       }
+                //viewModel.prepareAudio()
+            }
         }
         .onDisappear {
             viewModel.stopAudio()
         }
     }
 }
-

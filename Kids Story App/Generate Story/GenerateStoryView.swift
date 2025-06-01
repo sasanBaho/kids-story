@@ -7,12 +7,21 @@
 import SwiftUI
 
 struct GenerateStoryView: View {
+    var initialPrompt: String
+    
     @State private var showErrorAlert = false
     @State private var errorMessage = ""
     @State private var showStoryView = false
     
     @StateObject var viewModel = GenerateStoryViewModel()
     @StateObject private var storyGenerator = StoryGenerator()
+    
+    init(initialPrompt: String) {
+        self.initialPrompt = initialPrompt
+        let generator = StoryGenerator()
+        generator.storyDescription = initialPrompt
+        _storyGenerator = StateObject(wrappedValue: generator)
+    }
     
     var body: some View {
         VStack {
@@ -81,10 +90,12 @@ struct GenerateStoryView: View {
         .sheet(isPresented: $viewModel.showReadingView) {
             if !viewModel.storyTitle.isEmpty && !viewModel.storyText.isEmpty {
                 ReadStoryView(
+                    storyId: "",
                     storyText: viewModel.storyText,
                     storyTitle: viewModel.storyTitle,
                     storyLanguage: storyGenerator.language.displayName,
                     storyDescription: storyGenerator.storyDescription,
+                    isBookmark: false,
                     voice: viewModel.selectedVoice
                 )
                 .presentationDetents([.fraction(1.0)])
@@ -101,8 +112,4 @@ struct GenerateStoryView: View {
             UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
         }
     }
-}
-
-#Preview {
-    GenerateStoryView()
 }

@@ -73,6 +73,33 @@ class MyStoriesViewModel: ObservableObject {
         }
     }
     
+    func deleteStory(_ story: StoryModel) {
+        guard let userId = Auth.auth().currentUser?.uid else { return }
+
+        Task {
+            do {
+                // 1. Delete the story document from the "stories" collection
+                try await db.collection("stories").document(story.storyId).delete()
+                
+                // 2. Remove the storyId from the user's "storiesId" array
+                try await db.collection("users").document(userId).updateData([
+                    "storiesId": FieldValue.arrayRemove([story.storyId])
+                ])
+                
+                // 3. Remove the story locally
+                await MainActor.run {
+                    if let index = stories.firstIndex(where: { $0.storyId == story.storyId }) {
+                        stories.remove(at: index)
+                    }
+                    filterStoriesByLanguage()
+                }
+                                
+            } catch {
+                print("Error deleting story: \(error.localizedDescription)")
+            }
+        }
+    }
+    
     // Function to filter stories by selected language
     func filterStoriesByLanguage() {
         if selectedLanguage == "All" {

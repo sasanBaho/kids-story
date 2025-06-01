@@ -17,7 +17,7 @@ struct MyStoriesView: View {
     
     var body: some View {
         NavigationStack {
-            ScrollView {
+            VStack {
                 if viewModel.isLoading {
                     ProgressView("Loading stories...")
                         .font(.title2)
@@ -37,16 +37,24 @@ struct MyStoriesView: View {
                             .padding()
                     }
                 } else {
-                    LazyVStack {
+                    List {
                         ForEach(viewModel.filteredStories, id: \.storyId) { story in
                             StoryCardView(story: story)
-                                .padding(.vertical, 7)
                                 .onTapGesture {
                                     selectedStory = story
                                     showStoryView = true
                                 }
+                                .swipeActions(edge: .trailing) {
+                                    Button(role: .destructive) {
+                                        viewModel.deleteStory(story)
+                                    } label: {
+                                        Label("Delete", systemImage: "trash")
+                                    }
+                                }
+                                .listRowSeparator(.hidden)
                         }
                     }
+                    .listStyle(.plain)
                 }
             }
             .refreshable {
@@ -60,21 +68,21 @@ struct MyStoriesView: View {
                     if !viewModel.isSignedIn {
                         try? await viewModel.signInAnonymous()
                     }
-
+                    
                     if !viewModel.hasFetchedStories {
                         viewModel.isLoading = true
                         await viewModel.fetchUserStories()
                     }
                 }
             }
-
+            
         }
         .onChange(of: viewModel.selectedLanguage) { _ in
             viewModel.filterStoriesByLanguage()
         }
         // Show the sheet when a story is selected
         .sheet(item: $selectedStory) { story in
-            ReadStoryView(storyText: story.text, storyTitle: story.title, storyLanguage: story.language, storyDescription: story.description, voice: selectedVoice)
+            ReadStoryView(storyId: story.id, storyText: story.text, storyTitle: story.title, storyLanguage: story.language, storyDescription: story.description, isBookmark: true, voice: selectedVoice)
                 .presentationDetents([.fraction(1.0)])
                 .presentationDragIndicator(.visible)
         }

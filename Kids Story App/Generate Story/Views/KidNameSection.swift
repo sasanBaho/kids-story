@@ -45,7 +45,3 @@ struct KidNameSection: View {
         }
     }
 }
-
-#Preview {
-    GenerateStoryView()
-}

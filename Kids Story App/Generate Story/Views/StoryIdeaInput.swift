@@ -48,7 +48,3 @@ struct StoryIdeaInput: View {
         }
     }
 }
-
-#Preview {
-    GenerateStoryView()
-}

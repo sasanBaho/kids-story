@@ -21,7 +21,7 @@ struct TabViewBuilder: View {
                 case 1:
                     MyStoriesView(viewModel: myStoriesViewModel, selectedTab: $selectedTab)
                 case 2:
-                    GenerateStoryView()
+                    GenerateStoryView(initialPrompt: "")
                 case 3:
                     Text("Setting")
                 default:
@@ -32,7 +32,7 @@ struct TabViewBuilder: View {
             
             // Custom TabBar
             HStack {
-                TabButton(image: "append.page.fill", title: "Story idea", index: 0, selectedTab: $selectedTab)
+                TabButton(image: "list.bullet.rectangle.portrait.fill", title: "Story idea", index: 0, selectedTab: $selectedTab)
                 Spacer()
                 TabButton(image: "books.vertical.fill", title: "My Stories", index: 1, selectedTab: $selectedTab)
                 Spacer()

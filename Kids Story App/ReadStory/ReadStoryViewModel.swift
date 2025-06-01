@@ -39,8 +39,10 @@ class ReadStoryViewModel: NSObject, ObservableObject {
     private var audioData: Data?
     
     var audioPlayer: AVAudioPlayer?
+    var storyId: String
     
-    init(storyText: String, storyTitle: String, voice: OpenAITTS.VoiceType) {
+    init(storyId: String, storyText: String, storyTitle: String, voice: OpenAITTS.VoiceType) {
+        self.storyId = storyId
         self.storyText = storyText
         self.storyTitle = storyTitle
         self.voice = voice
@@ -136,7 +138,7 @@ class ReadStoryViewModel: NSObject, ObservableObject {
         }
         
         let storyRef = db.collection("stories").document()
-        let storyId = storyRef.documentID
+        storyId = storyRef.documentID
         
         let story = StoryModel(
             storyId: storyId,
@@ -161,6 +163,20 @@ class ReadStoryViewModel: NSObject, ObservableObject {
         // Link story to user
         try await db.collection("users").document(userId).updateData([
             "storiesId": FieldValue.arrayUnion([story.storyId])
+        ])
+    }
+    
+    func deleteStoryFromFirestore(_ storyId: String) async throws {
+        guard let userId = Auth.auth().currentUser?.uid else {
+            throw NSError(domain: "Auth", code: 0, userInfo: [NSLocalizedDescriptionKey: "User not authenticated"])
+        }
+
+        // 1. Delete story from "stories" collection
+        try await db.collection("stories").document(storyId).delete()
+
+        // 2. Remove story ID from user's storiesId array
+        try await db.collection("users").document(userId).updateData([
+            "storiesId": FieldValue.arrayRemove([storyId])
         ])
     }
     

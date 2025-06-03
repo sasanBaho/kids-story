@@ -63,6 +63,10 @@ class GenerateStoryViewModel: ObservableObject {
         
         isLoading = false
     }
+    
+    func dismissKeyboard() {
+        UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+    }
 
     private func extractTitleAndStory(from response: String) {
         let lines = response.components(separatedBy: "\n")

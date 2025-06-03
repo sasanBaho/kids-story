@@ -90,7 +90,7 @@ class StoryGenerator: ObservableObject {
         didSet { UserDefaults.standard.set(language.rawValue, forKey: "language") }
     }
     
-    var storyDescription: String = ""
+    @Published var storyDescription: String = ""
 
     init() {
         self.kidsName = UserDefaults.standard.string(forKey: "kidsName") ?? ""

@@ -14,7 +14,7 @@ struct AgeSelectionSection: View {
         HStack {
             Text("Your kid’s age:")
                 .font(.ArialRoundedBold(size: 16))
-                .foregroundColor(.mainDarkBlue)
+                .foregroundColor(.mainDarkGrey)
                 .frame(minWidth:115, alignment: .leading)
             
             Spacer()
@@ -26,9 +26,9 @@ struct AgeSelectionSection: View {
                     .font(.ArialRoundedBold(size: 16))
                     .padding(6)
                     .frame(maxWidth: .infinity)
-                    .background(isSelected ? Color.mainGreen : Color.mainGreen.opacity(0.3))
-                    .foregroundStyle(Color.black.opacity(0.8))
-                    .cornerRadius(8)
+                    .background(isSelected ? Color.mainPurple : Color.mainLightGrey)
+                    .foregroundStyle(Color.white)
+                    .cornerRadius(18)
                     .onTapGesture {
                         storyGenerator.kidsAge = age
                     }

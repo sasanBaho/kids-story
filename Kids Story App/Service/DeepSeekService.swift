@@ -7,8 +7,8 @@
 import Foundation
 
 class DeepSeekService {
-    private let apiKey = "sk-6171f014249e4ee997b3fc5c07a99a89" // Replace with your actual API key
-    private let baseURL = "https://api.deepseek.com/v1" // Verify the actual API endpoint
+    private let apiKey = "sk-6171f014249e4ee997b3fc5c07a99a89"
+    private let baseURL = "https://api.deepseek.com/v1"
     
     func generateStory(prompt: String) async throws -> String {
         let url = URL(string: "\(baseURL)/chat/completions")!
@@ -19,7 +19,7 @@ class DeepSeekService {
         request.setValue("Bearer \(apiKey)", forHTTPHeaderField: "Authorization")
         
         let requestBody: [String: Any] = [
-            "model": "deepseek-chat", // Verify the correct model name
+            "model": "deepseek-chat",
             "messages": [
                 ["role": "user", "content": prompt]
             ],

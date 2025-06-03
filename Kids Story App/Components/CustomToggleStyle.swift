@@ -18,16 +18,16 @@ struct CustomToggleStyle: ToggleStyle {
             HStack(alignment: .center) {
                 text
                     .font(.ArialRoundedBold(size: 14))
-                    .foregroundColor(.black.opacity(0.8))
+                    .foregroundColor(.mainDarkGrey)
                     .multilineTextAlignment(.leading)
                     .frame(maxWidth: .infinity, alignment: .leading)
                 
                 RoundedRectangle(cornerRadius: 12)
-                    .fill(isOn ? .mainDarkBlue : .gray.opacity(0.6))
+                    .fill(isOn ? .mainPurple : .mainDarkGrey)
                     .frame(width: 40, height: 25)
                     .overlay(
                         Circle()
-                            .fill(Color.mainGreen)
+                            .fill(Color.mainLightGrey)
                             .padding(3)
                             .offset(x: isOn ? 7 : -7)
                             .animation(.easeInOut(duration: 0.2), value: isOn)

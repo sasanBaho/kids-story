@@ -13,37 +13,38 @@ struct StoryIdeaInput: View {
     
     var body: some View {
         VStack(alignment: .leading) {
-            Text("Tell us an idea for the story!")
+            Text("Idea of the story!")
                 .font(.ArialRoundedBold(size: 16))
-                .foregroundColor(.mainDarkBlue)
-                .padding(.horizontal)
+                .foregroundColor(.mainDarkGrey)
+                .padding(.leading, 22)
             
             ZStack(alignment: .topLeading) {
                 TextEditor(text: $storyGenerator.storyDescription)
                     .foregroundColor(.black.opacity(0.8))
                     .font(.ArialRoundedBold(size: 16))
                     .frame(height: 100)
-                    .cornerRadius(7)
+                    .cornerRadius(12)
                     .autocorrectionDisabled(true)
                     .focused($isTextEditorFocused)
                     .background(Color.white)
                     .overlay(
-                        RoundedRectangle(cornerRadius: 8)
-                            .stroke(Color.mainDarkBlue, lineWidth: 1)
+                        RoundedRectangle(cornerRadius: 12)
+                            .stroke(Color.mainPurple, lineWidth: 1)
                     )
-                    .padding(.horizontal)
-                
-                if storyGenerator.storyDescription.isEmpty {
+
+                // Placeholder text
+                if storyGenerator.storyDescription.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
                     Text("e.g., A brave girl exploring a magical forest")
                         .font(.ArialRoundedBold(size: 14))
                         .foregroundColor(.gray.opacity(0.4))
                         .padding(.top, 5)
-                        .padding(.leading, 22)
+                        .padding(.leading, 5)
                         .onTapGesture {
                             isTextEditorFocused = true
                         }
                 }
             }
+            .padding(.horizontal)
             .padding(.bottom)
         }
     }

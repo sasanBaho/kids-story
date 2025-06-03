@@ -12,9 +12,13 @@ struct GenerateStoryView: View {
     @State private var showErrorAlert = false
     @State private var errorMessage = ""
     @State private var showStoryView = false
+    @State private var showKidInfoPopup = false
+    @State private var showConfirmRandomStoryAlert = false
     
     @StateObject var viewModel = GenerateStoryViewModel()
     @StateObject private var storyGenerator = StoryGenerator()
+    
+    @AppStorage("hasLaunchedBefore") private var hasLaunchedBefore = false
     
     init(initialPrompt: String) {
         self.initialPrompt = initialPrompt
@@ -24,68 +28,106 @@ struct GenerateStoryView: View {
     }
     
     var body: some View {
-        VStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 20) {
-                    Spacer()
-                    
-                    KidNameSection(storyGenerator: storyGenerator)
-                    
-                    AgeSelectionSection(storyGenerator: storyGenerator)
-                    
-                    StoryIdeaInput(storyGenerator: storyGenerator)
-                    
-                    StoryTimeSelector(storyGenerator: storyGenerator)
-                    
-                    StoryLanguageSelector(storyGenerator: storyGenerator)
-                    
-                    // Loading State
-                    if viewModel.isLoading {
-                        VStack {
-                            ProgressView()
-                                .progressViewStyle(CircularProgressViewStyle(tint: .mainGreen))
-                                .scaleEffect(1.5)
-                            Text("Creating your story...")
-                                .font(.subheadline)
-                                .foregroundColor(.gray)
-                                .padding(.top, 8)
-                        }
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 20)
-                    } else {
-                        RoundedButton(
-                            title: "Create My Story!",
-                            icon: "book.pages.fill",
-                            backgroundColor: .mainDarkBlue,
-                            shadowColor: .mainGreen,
-                            textColor: .white
-                        ) {
+        ZStack {
+            // 1. Background tap area
+            Color.clear
+                .contentShape(Rectangle()) // Makes the whole area tappable
+                .onTapGesture {
+                    viewModel.dismissKeyboard()
+                }
+            VStack(alignment: .leading, spacing: 20) {
+                
+                StoryIdeaInput(storyGenerator: storyGenerator)
+                
+                StoryTimeSelector(storyGenerator: storyGenerator)
+                
+                StoryLanguageSelector(storyGenerator: storyGenerator)
+                
+                // Loading State
+                if viewModel.isLoading {
+                    VStack {
+                        ProgressView()
+                            .scaleEffect(1.5)
+                        Text("Creating your story...")
+                            .font(.subheadline)
+                            .foregroundColor(.gray)
+                            .padding(.top, 8)
+                    }
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 20)
+                } else {
+                    RoundedButton(
+                        title: "Create My Story!",
+                        icon: "book.pages.fill",
+                        backgroundColor: .mainPurple,
+                        textColor: .white
+                    ) {
+                        if storyGenerator.storyDescription.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                            showConfirmRandomStoryAlert = true
+                        } else {
                             Task {
                                 await viewModel.generateStory(
                                     prompt: storyGenerator.prompt,
                                     storyLanguage: storyGenerator.language.displayName
                                 )
                             }
+                            viewModel.dismissKeyboard()
                         }
-                        .padding(.horizontal, 10)
-                        .padding(.top)
-                        .zIndex(100)
                     }
+                    .padding(.horizontal)
+                    .padding(.top)
+                    .zIndex(100)
                     
-                    Image("boy-reading-book")
-                        .resizable()
-                        .scaledToFill()
-                        .rotationEffect(Angle(degrees: -10))
-                        .offset(x: -40, y: -10)
-                        .frame(width: 220)
+                    Button(action: {
+                        showKidInfoPopup = true
+                    }) {
+                        Text("Update your kids info")
+                            .font(.ArialRoundedBold(size: 16))
+                            .foregroundColor(.mainPurple)
+                            .underline()
+                            .padding()
+                    }
+                    .frame(maxWidth: .infinity)
                 }
-                .padding(.horizontal, 20)
-                .padding(.bottom, 20)
+            }
+            .padding(.horizontal, 20)
+            .padding(.bottom, 20)
+            .blur(radius: showConfirmRandomStoryAlert ? 3 : 0)
+            .disabled(showConfirmRandomStoryAlert)
+            
+            // Overlay Alert
+            if showConfirmRandomStoryAlert {
+                Color.black.opacity(0.4).ignoresSafeArea() // dim background
+                
+                ConfirmRandomStoryAlert(
+                    onCancel: {
+                        showConfirmRandomStoryAlert = false
+                    },
+                    onContinue: {
+                        showConfirmRandomStoryAlert = false
+                        Task {
+                            await viewModel.generateStory(
+                                prompt: storyGenerator.prompt,
+                                storyLanguage: storyGenerator.language.displayName
+                            )
+                        }
+                        viewModel.dismissKeyboard()
+                    }
+                )
+                .transition(.scale.combined(with: .opacity))
+                .zIndex(10)
             }
         }
-        .background(.mainLightBlue)
+        .animation(.easeInOut, value: showConfirmRandomStoryAlert)
+        .navigationBarTitleDisplayMode(.inline)
         .alert(isPresented: $showErrorAlert) {
             Alert(title: Text("Error"), message: Text(errorMessage), dismissButton: .default(Text("OK")))
+        }
+        .onAppear {
+            if !hasLaunchedBefore {
+                hasLaunchedBefore = true
+                showKidInfoPopup = true
+            }
         }
         .sheet(isPresented: $viewModel.showReadingView) {
             if !viewModel.storyTitle.isEmpty && !viewModel.storyText.isEmpty {
@@ -108,8 +150,11 @@ struct GenerateStoryView: View {
                 showErrorAlert = true
             }
         }
-        .onTapGesture {
-            UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+        .sheet(isPresented: $showKidInfoPopup) {
+            KidInfoPopupView(storyGenerator: storyGenerator, isPresented: $showKidInfoPopup)
+                .presentationDetents([.fraction(0.3)])
+                .presentationDragIndicator(.visible)
         }
+        
     }
 }

@@ -23,15 +23,28 @@ struct MyStoriesView: View {
                         .font(.title2)
                         .padding()
                 } else if viewModel.filteredStories.isEmpty {
-                    Text("No stories available")
+                    Text("You don't have any saved story.")
                         .font(.title2)
                         .foregroundColor(.gray)
                         .padding()
                     
                     Button(action: {
-                        selectedTab = 2
+                        withAnimation {
+                            selectedTab = 2
+                        }
                     }) {
                         Text("Create your own story")
+                            .foregroundColor(.blue)
+                            .underline()
+                            .padding()
+                    }
+                    
+                    Button(action: {
+                        withAnimation {
+                            selectedTab = 0
+                        }
+                    }) {
+                        Text("Get some story ideas")
                             .foregroundColor(.blue)
                             .underline()
                             .padding()

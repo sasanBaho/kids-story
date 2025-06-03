@@ -9,7 +9,7 @@ import SwiftUI
 
 struct TabViewBuilder: View {
     
-    @State private var selectedTab = 1
+    @State private var selectedTab = 0
     @StateObject private var myStoriesViewModel = MyStoriesViewModel()
     
     var body: some View {
@@ -17,11 +17,11 @@ struct TabViewBuilder: View {
             ZStack {
                 switch selectedTab {
                 case 0:
-                    StoryIdeaView()
+                    GenerateStoryView(initialPrompt: "")
                 case 1:
                     MyStoriesView(viewModel: myStoriesViewModel, selectedTab: $selectedTab)
                 case 2:
-                    GenerateStoryView(initialPrompt: "")
+                    StoryIdeaView()
                 case 3:
                     Text("Setting")
                 default:
@@ -32,11 +32,11 @@ struct TabViewBuilder: View {
             
             // Custom TabBar
             HStack {
-                TabButton(image: "list.bullet.rectangle.portrait.fill", title: "Story idea", index: 0, selectedTab: $selectedTab)
+                TabButton(image: "book.pages.fill", title: "Create Story", index: 0, selectedTab: $selectedTab)
                 Spacer()
                 TabButton(image: "books.vertical.fill", title: "My Stories", index: 1, selectedTab: $selectedTab)
                 Spacer()
-                TabButton(image: "book.pages.fill", title: "Create Story", index: 2, selectedTab: $selectedTab)
+                TabButton(image: "list.bullet.rectangle.portrait.fill", title: "Story idea", index: 2, selectedTab: $selectedTab)
                 Spacer()
                 TabButton(image: "gearshape.fill", title: "Setting", index: 3, selectedTab: $selectedTab)
             }
@@ -45,7 +45,7 @@ struct TabViewBuilder: View {
             .padding(.horizontal)
             .background(Color.white)
             .overlay(
-                Divider().frame(height: 1).background(Color.gray),
+                Divider().frame(height: 1).background(.mainLightGrey),
                 alignment: .top
             )
         }
@@ -64,11 +64,11 @@ struct TabButton: View {
         VStack {
             Image(systemName: image)
                 .font(.system(size: 24))
-                .foregroundColor(selectedTab == index ? .mainDarkGreen : .black.opacity(0.4))
+                .foregroundColor(selectedTab == index ? .mainPurple : .mainLightGrey)
             
             Text(title)
                 .font(.ArialRoundedBold(size: 10))
-                .foregroundColor(selectedTab == index ? .mainDarkGreen : .black.opacity(0.4))
+                .foregroundColor(selectedTab == index ? .mainPurple : .mainLightGrey)
         }
         .padding(.horizontal, 10)
         .padding(.top, 5)

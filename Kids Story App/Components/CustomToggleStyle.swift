@@ -23,7 +23,7 @@ struct CustomToggleStyle: ToggleStyle {
                     .frame(maxWidth: .infinity, alignment: .leading)
                 
                 RoundedRectangle(cornerRadius: 12)
-                    .fill(isOn ? .mainPurple : .mainDarkGrey)
+                    .fill(isOn ? .mainDarkBlue : .mainDarkGrey)
                     .frame(width: 40, height: 25)
                     .overlay(
                         Circle()

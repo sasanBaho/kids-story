@@ -21,7 +21,7 @@ struct KidInfoPopupView: View {
                 }) {
                     Image(systemName: "xmark.circle.fill")
                         .font(.title2)
-                        .foregroundColor(.mainPurple)
+                        .foregroundColor(.mainDarkBlue)
                 }
             }
 
@@ -34,6 +34,5 @@ struct KidInfoPopupView: View {
         .padding()
         .background(Color.white)
         .cornerRadius(20)
-        .shadow(radius: 10)
     }
 }

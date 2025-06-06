@@ -26,7 +26,7 @@ struct AgeSelectionSection: View {
                     .font(.ArialRoundedBold(size: 16))
                     .padding(6)
                     .frame(maxWidth: .infinity)
-                    .background(isSelected ? Color.mainPurple : Color.mainLightGrey)
+                    .background(isSelected ? Color.mainDarkBlue : Color.mainLightGrey)
                     .foregroundStyle(Color.white)
                     .cornerRadius(18)
                     .onTapGesture {

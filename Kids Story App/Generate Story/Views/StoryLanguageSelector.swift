@@ -31,15 +31,15 @@ struct StoryLanguageSelector: View {
                 HStack {
                     Text(storyGenerator.language.displayName)
                         .font(.ArialRoundedBold(size: 16))
-                        .foregroundColor(.mainPurple)
+                        .foregroundColor(.mainDarkBlue)
                     Image(systemName: "chevron.down")
-                        .foregroundColor(.mainPurple)
+                        .foregroundColor(.mainDarkBlue)
                         .font(.ArialRoundedBold(size: 20))
                 }
                 .cornerRadius(8)
             }
         }
-        .padding(.vertical, 15)
+        .padding(.vertical, 10)
         .padding(.horizontal)
     }
 }

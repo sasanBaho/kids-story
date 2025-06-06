@@ -14,7 +14,7 @@ struct StoryIdeaInput: View {
     var body: some View {
         VStack(alignment: .leading) {
             Text("Idea of the story!")
-                .font(.ArialRoundedBold(size: 16))
+                .font(.ArialRoundedBold(size: 22))
                 .foregroundColor(.mainDarkGrey)
                 .padding(.leading, 22)
             
@@ -25,11 +25,12 @@ struct StoryIdeaInput: View {
                     .frame(height: 100)
                     .cornerRadius(12)
                     .autocorrectionDisabled(true)
+                    .padding(.leading, 5)
                     .focused($isTextEditorFocused)
                     .background(Color.white)
                     .overlay(
                         RoundedRectangle(cornerRadius: 12)
-                            .stroke(Color.mainPurple, lineWidth: 1)
+                            .stroke(Color.mainDarkBlue, lineWidth: 1.5)
                     )
 
                 // Placeholder text
@@ -37,8 +38,8 @@ struct StoryIdeaInput: View {
                     Text("e.g., A brave girl exploring a magical forest")
                         .font(.ArialRoundedBold(size: 14))
                         .foregroundColor(.gray.opacity(0.4))
-                        .padding(.top, 5)
-                        .padding(.leading, 5)
+                        .padding(.top, 8)
+                        .padding(.leading, 8)
                         .onTapGesture {
                             isTextEditorFocused = true
                         }

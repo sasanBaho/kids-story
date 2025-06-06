@@ -10,7 +10,7 @@ import FirebaseCore
 
 struct StoryCardView: View {
     let story: StoryModel
-    var cardColor: Color = .indigo
+    var cardColor: Color = .mainDarkBlue
     
     var body: some View {
         
@@ -18,24 +18,25 @@ struct StoryCardView: View {
             VStack(alignment: .leading, spacing: 0) {
                 VStack(alignment: .leading, spacing: 10) {
                     HStack {
-                        VStack (alignment: .leading){
+                        VStack (alignment: .leading, spacing: 5) {
                             Text("\(story.description)")
                                 .font(.ArialRoundedBold(size: 15))
                                 .multilineTextAlignment(.leading)
+                                .foregroundColor(.mainDarkBlue)
                                 .lineLimit(2)
                             
                             Text(story.title)
-                                .font(.ArialRoundedBold(size: 18))
+                                .font(.ArialRoundedBold(size: 16))
                                 .foregroundColor(.gray)
                         }
                         .padding(.leading)
-
+                        
                         Spacer()
                         
                         Image(systemName: "play.square")
                             .font(.system(size: 20))
-                            .opacity(0.4)
                             .padding(.trailing, 10)
+                            .foregroundStyle(Color.mainDarkBlue)
                     }
                     .padding(.vertical, 10)
                     
@@ -44,35 +45,31 @@ struct StoryCardView: View {
                 HStack {
                     
                     HStack(spacing: 5) {
+                        Image("language-icon")
+                            .resizable()
+                            .scaledToFit()
+                            .frame(width: 20, height: 20) // Adjust size as needed
+                            .opacity(0.6)
+                            .padding(.leading)
+                        
                         Text(story.language)
                             .font(.ArialRoundedBold(size: 14))
-                            .padding(.leading)
-                        Spacer()
-                        
-                        Text(story.created_date.dateValue(), style: .date)
-                            .font(.ArialRounded(size: 12))
-                            .padding(.trailing, 10)
                     }
-                    .foregroundColor(cardColor)
-                    .font(.ArialRounded(size: 14))
-                    .padding(.vertical, 10)
                     
                     Spacer()
+                    
+                    Text(story.created_date.dateValue(), style: .date)
+                        .font(.ArialRounded(size: 12))
+                        .padding(.trailing, 10)
                 }
-                .background(cardColor.opacity(0.1))
-                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                .foregroundColor(.black.opacity(0.7))
+                .font(.ArialRounded(size: 14))
+                .padding(.top, 5)
                 
             }
-            .background(
-                RoundedRectangle(cornerRadius: 20)
-                    .fill(Color.white)
-            )
-            .overlay(
-                RoundedRectangle(cornerRadius: 20)
-                    .stroke(cardColor, lineWidth: 1)
-            )
+
         }
-        .padding(.horizontal)
+        .padding(.horizontal, 10)
         
     }
 }

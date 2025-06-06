@@ -35,7 +35,7 @@ struct ConfirmRandomStoryAlert: View {
                     Text("Continue")
                         .frame(maxWidth: .infinity)
                         .padding()
-                        .background(Color.mainPurple)
+                        .background(Color.mainDarkBlue)
                         .foregroundColor(.white)
                         .cornerRadius(10)
                 }

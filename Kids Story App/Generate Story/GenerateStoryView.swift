@@ -31,12 +31,14 @@ struct GenerateStoryView: View {
         ZStack {
             // 1. Background tap area
             Color.clear
-                .contentShape(Rectangle()) // Makes the whole area tappable
+            // Makes the whole area tappable
+                .contentShape(Rectangle())
                 .onTapGesture {
                     viewModel.dismissKeyboard()
                 }
+            
             VStack(alignment: .leading, spacing: 20) {
-                
+                Spacer()
                 StoryIdeaInput(storyGenerator: storyGenerator)
                 
                 StoryTimeSelector(storyGenerator: storyGenerator)
@@ -59,7 +61,7 @@ struct GenerateStoryView: View {
                     RoundedButton(
                         title: "Create My Story!",
                         icon: "book.pages.fill",
-                        backgroundColor: .mainPurple,
+                        backgroundColor: .mainDarkBlue,
                         textColor: .white
                     ) {
                         if storyGenerator.storyDescription.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
@@ -75,23 +77,28 @@ struct GenerateStoryView: View {
                         }
                     }
                     .padding(.horizontal)
-                    .padding(.top)
-                    .zIndex(100)
+                    .padding(.top, 10)
                     
                     Button(action: {
                         showKidInfoPopup = true
                     }) {
                         Text("Update your kids info")
                             .font(.ArialRoundedBold(size: 16))
-                            .foregroundColor(.mainPurple)
+                            .foregroundColor(.mainDarkBlue)
                             .underline()
                             .padding()
                     }
                     .frame(maxWidth: .infinity)
-                }
+                    
+                    Image("boy-reading")
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 250, height: 250)
+                        .rotationEffect(.degrees(-15))
+                        .offset(y: -20)
+                    }
             }
             .padding(.horizontal, 20)
-            .padding(.bottom, 20)
             .blur(radius: showConfirmRandomStoryAlert ? 3 : 0)
             .disabled(showConfirmRandomStoryAlert)
             
@@ -119,6 +126,7 @@ struct GenerateStoryView: View {
             }
         }
         .animation(.easeInOut, value: showConfirmRandomStoryAlert)
+        .navigationTitle("Generate Story")
         .navigationBarTitleDisplayMode(.inline)
         .alert(isPresented: $showErrorAlert) {
             Alert(title: Text("Error"), message: Text(errorMessage), dismissButton: .default(Text("OK")))

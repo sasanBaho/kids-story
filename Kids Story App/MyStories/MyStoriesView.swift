@@ -51,7 +51,7 @@ struct MyStoriesView: View {
                     }
                 } else {
                     List {
-                        ForEach(viewModel.filteredStories, id: \.storyId) { story in
+                        ForEach(Array(viewModel.filteredStories.enumerated()), id: \.element.storyId) { index, story in
                             StoryCardView(story: story)
                                 .onTapGesture {
                                     selectedStory = story
@@ -65,9 +65,16 @@ struct MyStoriesView: View {
                                     }
                                 }
                                 .listRowSeparator(.hidden)
+
+                            // Show divider only if not the last item
+                            if index < viewModel.filteredStories.count - 1 {
+                                Divider()
+                                    .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 0))
+                            }
                         }
                     }
                     .listStyle(.plain)
+
                 }
             }
             .refreshable {
@@ -102,15 +109,30 @@ struct MyStoriesView: View {
     }
     
     private var languagePicker: some View {
-        HStack {
-            Picker("", selection: $viewModel.selectedLanguage) {
-                ForEach(viewModel.getAvailableLanguages(), id: \.self) { language in
-                    Text(language).tag(language)
+        Menu {
+            // The menu content: a list of languages
+            ForEach(viewModel.getAvailableLanguages(), id: \.self) { language in
+                Button {
+                    viewModel.selectedLanguage = language
+                } label: {
+                    Text(language)
                 }
             }
-            .pickerStyle(MenuPickerStyle())
-            .frame(width: 120)
+        } label: {
+            // The label shown in the navigation bar (globe icon)
+            HStack {
+                Image("language-icon")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 28, height: 28) // Adjust size as needed
+                    .opacity(0.6)
+                
+                Image(systemName: "chevron.down")
+                    .foregroundStyle(Color.black)
+                    .frame(width: 20, height: 20)
+                    .opacity(0.6)
+            }
         }
-        
     }
+
 }

@@ -10,44 +10,34 @@ import AVFAudio
 
 struct ReadStoryView: View {
     @Environment(\.dismiss) var dismiss
-    @StateObject private var viewModel: ReadStoryViewModel
+    
+    @ObservedObject var viewModel: GenerateStoryViewModel
+    @StateObject private var audioVM: ReadStoryViewModel
+    
     @State private var isBookmark: Bool?
     @State private var storyId: String = ""
-    @Binding var isLoading: Bool
     
-    let storyTitle: String
-    let storyText: String
-    let storyLanguage: String
     let storyDescription: String
-    
-    let voice: OpenAITTS.VoiceType
-    
-    init(storyId: String,
-         storyText: String,
-         storyTitle: String,
-         storyLanguage: String,
-         storyDescription: String,
-         isBookmark: Bool,
-         voice: OpenAITTS.VoiceType,
-         isLoading: Binding<Bool>)
-    {
-        self.storyId = storyId
-        self.storyText = storyText
-        self.storyTitle = storyTitle
-        self.storyLanguage = storyLanguage
+        
+    init(viewModel: GenerateStoryViewModel,
+         storyDescription: String) {
+        self.viewModel = viewModel
         self.storyDescription = storyDescription
-        self.isBookmark = isBookmark
-        self.voice = voice
-        self._isLoading = isLoading
-        self._viewModel = StateObject(
-            wrappedValue: ReadStoryViewModel(storyId: storyId, storyText: storyText, storyTitle: storyTitle, voice: voice)
+        // initialize audioVM with the title/text that will be populated
+        _audioVM = StateObject(
+            wrappedValue: ReadStoryViewModel(
+                storyId: "",
+                storyText: viewModel.storyText,
+                storyTitle: viewModel.storyTitle,
+                voice: viewModel.selectedVoice
+            )
         )
     }
     
     var fontSizeSelector: some View {
         HStack {
             Text("A").font(.system(size: 16)).foregroundColor(.black.opacity(0.7))
-            Slider(value: $viewModel.fontSize, in: 16...24, step: 4).tint(.mainYellow).frame(width: 70)
+            Slider(value: $audioVM.fontSize, in: 16...24, step: 4).tint(.mainYellow).frame(width: 70)
             Text("A").font(.system(size: 24)).foregroundColor(.black.opacity(0.7))
         }
         .frame(maxWidth: 120)
@@ -60,7 +50,7 @@ struct ReadStoryView: View {
                 Spacer()
                 CloseButton(action: {
                     dismiss()
-                    viewModel.stopAudio()
+                    audioVM.stopAudio()
                 })
                 .padding()
             }
@@ -80,10 +70,10 @@ struct ReadStoryView: View {
                         .font(.system(size: 20))
                         .padding(.trailing, 15)
                     
-                    Toggle(isOn: $viewModel.isDarkMode) {
+                    Toggle(isOn: $audioVM.isDarkMode) {
                         Text("")
                     }
-                    .toggleStyle(CustomToggleStyle(isOn: $viewModel.isDarkMode, text: Text("")))
+                    .toggleStyle(CustomToggleStyle(isOn: $audioVM.isDarkMode, text: Text("")))
                     .frame(maxWidth: 0, alignment: .center)
                     
                     Text(Image(systemName: "lightswitch.off.fill"))
@@ -98,7 +88,7 @@ struct ReadStoryView: View {
             VStack(alignment: .leading) {
                 
                 // STORY TITLE
-                Text(storyTitle)
+                Text(viewModel.storyTitle)
                     .font(.ArialRoundedBold(size: 24))
                     .foregroundStyle(Color.mainDarkBlue)
                     .fontWeight(.bold)
@@ -107,24 +97,24 @@ struct ReadStoryView: View {
                 
                 // STORY TEXT
                 ScrollView {
-                    if isLoading {
+                    if viewModel.isLoading {
                         // show spinner until the network call finishes
                         ProgressView()
                             .progressViewStyle(.circular)
                             .frame(maxWidth: .infinity, minHeight: 200)
                     } else {
-                        Text(storyText)
-                            .font(.ArialRounded(size: viewModel.fontSize))
-                            .foregroundStyle(!viewModel.isDarkMode ? .black : .white)
+                        Text(viewModel.storyText)
+                            .font(.ArialRounded(size: audioVM.fontSize))
+                            .foregroundStyle(!audioVM.isDarkMode ? .black : .white)
                             .padding()
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .overlay(
                     RoundedRectangle(cornerRadius: 10)
-                        .stroke(!viewModel.isDarkMode ? Color.black : Color.clear, lineWidth: 1)
+                        .stroke(!audioVM.isDarkMode ? Color.black : Color.clear, lineWidth: 1)
                 )
-                .background(!viewModel.isDarkMode ? .clear : .black.opacity(0.8))
+                .background(!audioVM.isDarkMode ? .clear : .black.opacity(0.8))
                 .cornerRadius(10)
                 .padding(.horizontal)
 
@@ -142,7 +132,7 @@ struct ReadStoryView: View {
                     Menu {
                         ForEach(OpenAITTS.VoiceType.allCases, id: \.self) { voice in
                             Button(voice.displayName) {
-                                viewModel.voice = voice
+                                audioVM.voice = voice
                             }
                         }
                     } label: {
@@ -154,7 +144,7 @@ struct ReadStoryView: View {
                     .padding(.trailing, 5)
                     
                     // STOP BUTTON
-                    Button(action: { viewModel.stopAudio() }) {
+                    Button(action: { audioVM.stopAudio() }) {
                         Image(systemName: "stop.circle")
                             .font(.system(size: 28))
                             .foregroundStyle(.white)
@@ -164,11 +154,11 @@ struct ReadStoryView: View {
                     
                     // PLAY BUTTON
                     Button(action: {
-                        if viewModel.playerReady {
-                            viewModel.togglePlayback()
+                        if audioVM.playerReady {
+                            audioVM.togglePlayback()
                         }
                     }) {
-                        Image(systemName: viewModel.isPlaying ? "pause.circle.fill" : "play.circle.fill")
+                        Image(systemName: audioVM.isPlaying ? "pause.circle.fill" : "play.circle.fill")
                             .font(.system(size: 60))
                             .foregroundStyle(.mainLightGreen)
                         
@@ -190,17 +180,17 @@ struct ReadStoryView: View {
                                     return
                                 }
                                 do {
-                                    try await viewModel.deleteStoryFromFirestore(storyId)
+                                    try await audioVM.deleteStoryFromFirestore(storyId)
                                     isBookmark = false
                                 } catch {
                                     print("Failed to delete story: \(error.localizedDescription)")
                                 }
                             } else {
                                 do {
-                                    let newId = try await viewModel.saveStoryToFirestore(
-                                        storyText: storyText,
-                                        storyTitle: storyTitle,
-                                        storyLanguage: storyLanguage,
+                                    let newId = try await audioVM.saveStoryToFirestore(
+                                        storyText: viewModel.storyText,
+                                        storyTitle: viewModel.storyTitle,
+                                        storyLanguage: viewModel.storyLanguage,
                                         storyDescription: storyDescription
                                     )
                                     storyId = newId
@@ -225,12 +215,12 @@ struct ReadStoryView: View {
             .offset(x: 0, y: -35)
         }
         .onAppear {
-            if !viewModel.playerReady && viewModel.audioPlayer == nil {
-                //viewModel.prepareAudio()
+            if !audioVM.playerReady && !viewModel.isLoading {
+                audioVM.prepareAudio()
             }
         }
         .onDisappear {
-            viewModel.stopAudio()
+            audioVM.stopAudio()
         }
     }
 }

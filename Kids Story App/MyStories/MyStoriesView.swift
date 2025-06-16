@@ -78,9 +78,20 @@ struct MyStoriesView: View {
         }
         // Show the sheet when a story is selected
         .sheet(item: $selectedStory) { story in
-            ReadStoryView(storyId: story.id, storyText: story.text, storyTitle: story.title, storyLanguage: story.language, storyDescription: story.description, isBookmark: true, voice: selectedVoice, isLoading: .constant(false))
-                .presentationDetents([.fraction(1.0)])
-                .presentationDragIndicator(.visible)
+            ReadStoryView(
+                viewModel: {
+                    let vm = GenerateStoryViewModel()
+                    vm.storyTitle     = story.title
+                    vm.storyText      = story.text
+                    vm.storyLanguage  = story.language
+                    vm.selectedVoice  = selectedVoice
+                    vm.isLoading      = false        // already loaded
+                    return vm
+                }(),
+                storyDescription: story.description
+            )
+            .presentationDetents([.fraction(1.0)])
+            .presentationDragIndicator(.visible)
         }
     }
     

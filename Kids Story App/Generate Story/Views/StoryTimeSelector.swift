@@ -34,6 +34,5 @@ struct StoryTimeSelector: View {
                     }
             }
         }
-        .padding(.horizontal)
     }
 }

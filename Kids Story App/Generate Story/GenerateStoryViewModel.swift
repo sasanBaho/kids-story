@@ -44,6 +44,7 @@ class GenerateStoryViewModel: ObservableObject {
         
         isLoading = true
         errorMessage = nil
+        showReadingView = true
         
         do {
             // 1. Generate the story
@@ -53,10 +54,7 @@ class GenerateStoryViewModel: ObservableObject {
             if let story = generatedStory {
                 extractTitleAndStory(from: story)
             }
-            
-            // 3. Show reading view
-            showReadingView = true
-            
+
         } catch {
             errorMessage = error.localizedDescription
         }

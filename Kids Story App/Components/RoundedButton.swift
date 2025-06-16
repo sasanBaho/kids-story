@@ -9,32 +9,47 @@ import SwiftUI
 
 struct RoundedButton: View {
     var title: String
-    var icon: String
+    var icon: String? = nil
     var backgroundColor: Color
+    var borderColor: Color? = nil
+    var borderWidth: CGFloat = 2
     var textColor: Color
+    var titleSize: CGFloat? = nil
     var action: () -> Void
-
+    
     var body: some View {
         ZStack(alignment: .topLeading) {
             Button(action: action) {
                 ZStack(alignment: .topLeading) {
+                    
                     RoundedRectangle(cornerRadius: 18)
                         .fill(backgroundColor)
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 18)
+                                .stroke(borderColor ?? .clear, lineWidth: borderWidth)
+                        )
                         .frame(maxWidth: .infinity, maxHeight: 40)
+                    
                     HStack (alignment: .center) {
+                        
                         Text(title)
-                            .font(.ArialRoundedBold(size: 18))
+                            .font(.ArialRoundedBold(size: titleSize ?? 18))
                             .foregroundColor(textColor)
                             .frame(minHeight: 40)
+                            .padding(.horizontal)
                         
-                        Image(systemName: icon)
-                            .foregroundColor(textColor)
-                            .font(.system(size: 18))
+                        if let icon {
+                            Image(systemName: icon)
+                                .foregroundColor(textColor)
+                                .font(.system(size: 16))
+                        }
                     }
                     .frame(maxWidth: .infinity)
                     
                 }
             }
+            .padding(.horizontal)
+            .padding(.top, 10)
         }
     }
 }

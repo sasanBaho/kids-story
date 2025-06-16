@@ -9,45 +9,33 @@ import SwiftUI
 
 struct ConfirmRandomStoryAlert: View {
     var onCancel: () -> Void
-    var onContinue: () -> Void
+    var onGetIdeas: () -> Void
 
     var body: some View {
         VStack(spacing: 24) {
-            Text("Generate a Random Story?")
-                .font(.title3.bold())
-                .multilineTextAlignment(.center)
-
-            Text("You haven’t entered a story idea. Would you like to continue with a random topic?")
+            Text("You haven’t entered a story idea!\nNeed inspiration? Explore our story ideas!")
+                .font(.ArialRounded(size: 16))
+                .lineSpacing(5)
                 .multilineTextAlignment(.center)
                 .font(.body)
                 .padding(.horizontal)
 
-            HStack(spacing: 16) {
-                Button(action: onCancel) {
-                    Text("Cancel")
-                        .frame(maxWidth: .infinity)
-                        .padding()
-                        .background(Color.gray.opacity(0.2))
-                        .cornerRadius(10)
+            HStack(spacing: 0) {
+                RoundedButton(title: "Cancel", backgroundColor: .mainDarkBlue, textColor: .white, titleSize: 14) {
+                    onCancel()
                 }
-
-                Button(action: onContinue) {
-                    Text("Continue")
-                        .frame(maxWidth: .infinity)
-                        .padding()
-                        .background(Color.mainDarkBlue)
-                        .foregroundColor(.white)
-                        .cornerRadius(10)
+                
+                RoundedButton(title: "Get Ideas", backgroundColor: .mainYellow, textColor: .white, titleSize: 14) {
+                    onGetIdeas()
                 }
             }
-            .padding(.horizontal)
         }
         .padding()
         .frame(maxWidth: 300)
         .background(
-            RoundedRectangle(cornerRadius: 20)
+            RoundedRectangle(cornerRadius: 4)
                 .fill(Color.white)
-                .shadow(radius: 10)
+                .shadow(radius: 5)
         )
     }
 }

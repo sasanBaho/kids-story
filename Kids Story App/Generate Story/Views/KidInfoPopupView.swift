@@ -16,13 +16,9 @@ struct KidInfoPopupView: View {
             // Close Button at top right
             HStack {
                 Spacer()
-                Button(action: {
+                CloseButton(action: {
                     isPresented = false
-                }) {
-                    Image(systemName: "xmark.circle.fill")
-                        .font(.title2)
-                        .foregroundColor(.mainDarkBlue)
-                }
+                })
             }
 
             // Content

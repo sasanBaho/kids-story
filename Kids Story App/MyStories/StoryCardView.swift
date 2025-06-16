@@ -69,7 +69,7 @@ struct StoryCardView: View {
             }
 
         }
-        .padding(.horizontal, 10)
+        //.padding(.horizontal, 10)
         
     }
 }

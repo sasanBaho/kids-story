@@ -24,7 +24,7 @@ class ReadStoryViewModel: NSObject, ObservableObject {
     @Published var isBookmarked = false
     @Published var generatedStory: String = ""
     @Published var isPlaying = false
-    @Published var isLoading = true
+    @Published var isAudioLoading = true
     @Published var errorMessage: String?
     @Published var voice: OpenAITTS.VoiceType
     @Published var playerReady: Bool = false
@@ -57,7 +57,7 @@ class ReadStoryViewModel: NSObject, ObservableObject {
     func prepareAudio() {
         guard audioData == nil else { return } // Don't reload if we already have audio
         
-        isLoading = true
+        isAudioLoading = true
         errorMessage = nil
         
         Task {
@@ -79,7 +79,7 @@ class ReadStoryViewModel: NSObject, ObservableObject {
                 playerReady = false
             }
             
-            isLoading = false
+            isAudioLoading = false
         }
     }
     
@@ -132,14 +132,14 @@ class ReadStoryViewModel: NSObject, ObservableObject {
         storyTitle: String,
         storyLanguage: String,
         storyDescription: String
-    ) async throws {
+    ) async throws -> String {
         guard let userId = Auth.auth().currentUser?.uid else {
             throw NSError(domain: "Auth", code: 0, userInfo: [NSLocalizedDescriptionKey: "User not authenticated"])
         }
         
         let storyRef = db.collection("stories").document()
-        storyId = storyRef.documentID
-        
+        let storyId = storyRef.documentID
+
         let story = StoryModel(
             storyId: storyId,
             userId: userId,
@@ -160,11 +160,13 @@ class ReadStoryViewModel: NSObject, ObservableObject {
             "text": story.text
         ])
         
-        // Link story to user
         try await db.collection("users").document(userId).updateData([
             "storiesId": FieldValue.arrayUnion([story.storyId])
         ])
+        
+        return storyId
     }
+
     
     func deleteStoryFromFirestore(_ storyId: String) async throws {
         guard let userId = Auth.auth().currentUser?.uid else {

@@ -7,16 +7,22 @@
 
 import SwiftUI
 
-import SwiftUI
-
 struct StoryIdeaView: View {
     @StateObject private var viewModel = StoryIdeaViewModel()
     @State private var expandedCategory: String? = nil
     @State private var navigateToGenerateStory: Bool = false
-    @State private var selectedPrompt: String = ""
+    
+    @Binding private var selectedPrompt: String
+    @Binding var selectedTab: Int
+    
+    init(selectedTab: Binding<Int>, selectedPrompt: Binding<String>) {
+        self._selectedTab = selectedTab
+        self._selectedPrompt = selectedPrompt
+    }
     
     var body: some View {
         NavigationStack {
+            VStack (spacing: 0) {
                 ScrollView {
                     VStack(alignment: .leading) {
                         ForEach(Array(viewModel.storyIdeaCategories.enumerated()), id: \.1.id) { index, category in
@@ -35,7 +41,7 @@ struct StoryIdeaView: View {
                                 },
                                 onTap: { categoryName, storyPrompt in
                                     selectedPrompt = storyPrompt
-                                    navigateToGenerateStory = true
+                                    selectedTab = 0
                                 }
                             )
                             .padding(.bottom, index == viewModel.storyIdeaCategories.count - 1 ? 0 : 10)
@@ -43,15 +49,22 @@ struct StoryIdeaView: View {
                             Divider()
                         }
                     }
+                    .ignoresSafeArea()
                     .padding()
                 }
-                .navigationTitle("Story ideas")
-                .navigationDestination(isPresented: $navigateToGenerateStory) {
-                    GenerateStoryView(initialPrompt: selectedPrompt)
-                }
+            }
+            .navigationTitle("Story ideas")
+            .navigationBarBackButtonHidden()
+            .navigationDestination(isPresented: $navigateToGenerateStory) {
+                GenerateStoryView(initialPrompt: selectedPrompt, selectedTab: $selectedTab)
+            }
         }
-        .onAppear {
+        .task {
             viewModel.fetchStoryCategories()
         }
     }
+}
+ 
+#Preview {
+    StoryIdeaView(selectedTab: .constant(1), selectedPrompt: .constant("Victor hugo"))
 }

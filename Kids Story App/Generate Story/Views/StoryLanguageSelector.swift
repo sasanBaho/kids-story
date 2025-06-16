@@ -40,6 +40,5 @@ struct StoryLanguageSelector: View {
             }
         }
         .padding(.vertical, 10)
-        .padding(.horizontal)
     }
 }

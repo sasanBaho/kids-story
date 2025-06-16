@@ -13,24 +13,36 @@ struct StoryIdeaInput: View {
     
     var body: some View {
         VStack(alignment: .leading) {
-            Text("Idea of the story!")
-                .font(.ArialRoundedBold(size: 22))
-                .foregroundColor(.mainDarkGrey)
-                .padding(.leading, 22)
+            HStack (alignment: .bottom){
+                
+                Text("Story idea!")
+                    .font(.ArialRoundedBold(size: 22))
+                    .fontWidth(.condensed)
+                    .fontWeight(.regular)
+                    .foregroundColor(.mainDarkGrey)
+                    .padding(.leading, 5)
+                
+                Spacer()
+                
+                Image("story-idea")
+                    .resizable()
+                    .scaledToFill()
+                    .frame(width: 50, height: 50)
+                    .padding(.trailing, 10)
+            }
             
             ZStack(alignment: .topLeading) {
                 TextEditor(text: $storyGenerator.storyDescription)
                     .foregroundColor(.black.opacity(0.8))
                     .font(.ArialRoundedBold(size: 16))
-                    .frame(height: 100)
+                    .frame(height: 120)
                     .cornerRadius(12)
                     .autocorrectionDisabled(true)
                     .padding(.leading, 5)
                     .focused($isTextEditorFocused)
-                    .background(Color.white)
                     .overlay(
                         RoundedRectangle(cornerRadius: 12)
-                            .stroke(Color.mainDarkBlue, lineWidth: 1.5)
+                            .stroke(Color.mainDarkGrey, lineWidth: 1.5)
                     )
 
                 // Placeholder text
@@ -45,7 +57,6 @@ struct StoryIdeaInput: View {
                         }
                 }
             }
-            .padding(.horizontal)
             .padding(.bottom)
         }
     }

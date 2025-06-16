@@ -23,32 +23,9 @@ struct MyStoriesView: View {
                         .font(.title2)
                         .padding()
                 } else if viewModel.filteredStories.isEmpty {
-                    Text("You don't have any saved story.")
-                        .font(.title2)
-                        .foregroundColor(.gray)
-                        .padding()
                     
-                    Button(action: {
-                        withAnimation {
-                            selectedTab = 2
-                        }
-                    }) {
-                        Text("Create your own story")
-                            .foregroundColor(.blue)
-                            .underline()
-                            .padding()
-                    }
+                    NoStoryView(selectedTab: $selectedTab)
                     
-                    Button(action: {
-                        withAnimation {
-                            selectedTab = 0
-                        }
-                    }) {
-                        Text("Get some story ideas")
-                            .foregroundColor(.blue)
-                            .underline()
-                            .padding()
-                    }
                 } else {
                     List {
                         ForEach(Array(viewModel.filteredStories.enumerated()), id: \.element.storyId) { index, story in
@@ -69,30 +46,29 @@ struct MyStoriesView: View {
                             // Show divider only if not the last item
                             if index < viewModel.filteredStories.count - 1 {
                                 Divider()
-                                    .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 0))
+                                    .padding(.vertical, 0)
+                                    .listRowInsets(EdgeInsets())
                             }
                         }
                     }
                     .listStyle(.plain)
-
+                    .environment(\.defaultMinListRowHeight, 0)
                 }
+                Spacer()
             }
             .refreshable {
                 await viewModel.fetchUserStories()
             }
             .navigationTitle("My Stories")
-            .navigationBarTitleDisplayMode(.automatic)
             .navigationBarItems(trailing: languagePicker)
-            .onAppear {
-                Task {
-                    if !viewModel.isSignedIn {
-                        try? await viewModel.signInAnonymous()
-                    }
-                    
-                    if !viewModel.hasFetchedStories {
-                        viewModel.isLoading = true
-                        await viewModel.fetchUserStories()
-                    }
+            .task {
+                if !viewModel.isSignedIn {
+                    try? await viewModel.signInAnonymous()
+                }
+                
+                if !viewModel.hasFetchedStories {
+                    viewModel.isLoading = true
+                    await viewModel.fetchUserStories()
                 }
             }
             
@@ -102,7 +78,7 @@ struct MyStoriesView: View {
         }
         // Show the sheet when a story is selected
         .sheet(item: $selectedStory) { story in
-            ReadStoryView(storyId: story.id, storyText: story.text, storyTitle: story.title, storyLanguage: story.language, storyDescription: story.description, isBookmark: true, voice: selectedVoice)
+            ReadStoryView(storyId: story.id, storyText: story.text, storyTitle: story.title, storyLanguage: story.language, storyDescription: story.description, isBookmark: true, voice: selectedVoice, isLoading: .constant(false))
                 .presentationDetents([.fraction(1.0)])
                 .presentationDragIndicator(.visible)
         }
@@ -135,4 +111,8 @@ struct MyStoriesView: View {
         }
     }
 
+}
+
+#Preview {
+    MyStoriesView(viewModel: MyStoriesViewModel(), selectedTab: .constant(1))
 }

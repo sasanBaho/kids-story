@@ -10,6 +10,7 @@ import SwiftUI
 struct TabViewBuilder: View {
     
     @State private var selectedTab = 0
+    @State private var selectedPrompt = ""
     @StateObject private var myStoriesViewModel = MyStoriesViewModel()
     
     var body: some View {
@@ -17,15 +18,16 @@ struct TabViewBuilder: View {
             ZStack {
                 switch selectedTab {
                 case 0:
-                    GenerateStoryView(initialPrompt: "")
+                    GenerateStoryView(initialPrompt: selectedPrompt, selectedTab: $selectedTab)
+
                 case 1:
                     MyStoriesView(viewModel: myStoriesViewModel, selectedTab: $selectedTab)
                 case 2:
-                    StoryIdeaView()
+                    StoryIdeaView(selectedTab: $selectedTab, selectedPrompt: $selectedPrompt)
                 case 3:
-                    Text("Setting")
+                    SettingView()
                 default:
-                    StoryIdeaView()
+                    StoryIdeaView(selectedTab: $selectedTab, selectedPrompt: $selectedPrompt)
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -45,11 +47,12 @@ struct TabViewBuilder: View {
             .padding(.horizontal)
             .background(Color.white)
             .overlay(
-                Divider().frame(height: 1).background(.mainLightGrey),
+                Divider().frame(height: 1).background(.mainDarkGrey),
                 alignment: .top
             )
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .ignoresSafeArea(.keyboard, edges: .bottom)
         
     }
 }
@@ -64,11 +67,11 @@ struct TabButton: View {
         VStack {
             Image(systemName: image)
                 .font(.system(size: 24))
-                .foregroundColor(selectedTab == index ? .mainDarkBlue : .mainLightGrey)
+                .foregroundColor(selectedTab == index ? .mainDarkBlue : .mainLightGrey.opacity(0.5))
             
             Text(title)
                 .font(.ArialRoundedBold(size: 10))
-                .foregroundColor(selectedTab == index ? .mainDarkBlue : .mainLightGrey)
+                .foregroundColor(selectedTab == index ? .mainDarkBlue : .mainLightGrey.opacity(0.5))
         }
         .padding(.horizontal, 10)
         .padding(.top, 5)

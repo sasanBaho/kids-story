@@ -12,8 +12,9 @@ struct ReadStoryView: View {
     @Environment(\.dismiss) var dismiss
     @StateObject private var viewModel: ReadStoryViewModel
     @State private var isBookmark: Bool?
+    @State private var storyId: String = ""
+    @Binding var isLoading: Bool
     
-    let storyId: String
     let storyTitle: String
     let storyText: String
     let storyLanguage: String
@@ -27,7 +28,8 @@ struct ReadStoryView: View {
          storyLanguage: String,
          storyDescription: String,
          isBookmark: Bool,
-         voice: OpenAITTS.VoiceType)
+         voice: OpenAITTS.VoiceType,
+         isLoading: Binding<Bool>)
     {
         self.storyId = storyId
         self.storyText = storyText
@@ -36,6 +38,7 @@ struct ReadStoryView: View {
         self.storyDescription = storyDescription
         self.isBookmark = isBookmark
         self.voice = voice
+        self._isLoading = isLoading
         self._viewModel = StateObject(
             wrappedValue: ReadStoryViewModel(storyId: storyId, storyText: storyText, storyTitle: storyTitle, voice: voice)
         )
@@ -44,7 +47,7 @@ struct ReadStoryView: View {
     var fontSizeSelector: some View {
         HStack {
             Text("A").font(.system(size: 16)).foregroundColor(.black.opacity(0.7))
-            Slider(value: $viewModel.fontSize, in: 16...24, step: 4).tint(.mainGreen).frame(width: 70)
+            Slider(value: $viewModel.fontSize, in: 16...24, step: 4).tint(.mainYellow).frame(width: 70)
             Text("A").font(.system(size: 24)).foregroundColor(.black.opacity(0.7))
         }
         .frame(maxWidth: 120)
@@ -55,24 +58,22 @@ struct ReadStoryView: View {
             // Close Button
             HStack {
                 Spacer()
-                Button(action: {
+                CloseButton(action: {
                     dismiss()
                     viewModel.stopAudio()
-                }) {
-                    Image(systemName: "xmark.circle.fill")
-                        .font(.system(size: 24))
-                        .foregroundColor(.black.opacity(0.8))
-                        .padding()
-                }
+                })
+                .padding()
             }
             
             // Top controls: Font Size & Dark Mode
             HStack {
+                // Font size selector
                 fontSizeSelector
                     .foregroundStyle(.gray)
                 
                 Spacer()
                 
+                // Light / Dark mood selector
                 HStack {
                     Text(Image(systemName: "lightswitch.off"))
                         .foregroundStyle(.black.opacity(0.8))
@@ -98,7 +99,7 @@ struct ReadStoryView: View {
                 
                 // STORY TITLE
                 Text(storyTitle)
-                    .font(.ArialRoundedBold(size: 22))
+                    .font(.ArialRoundedBold(size: 24))
                     .foregroundStyle(Color.mainDarkBlue)
                     .fontWeight(.bold)
                     .padding(.top, 10)
@@ -106,10 +107,17 @@ struct ReadStoryView: View {
                 
                 // STORY TEXT
                 ScrollView {
-                    Text(storyText)
-                        .font(.ArialRounded(size: viewModel.fontSize))
-                        .foregroundStyle(!viewModel.isDarkMode ? .black : .white)
-                        .padding()
+                    if isLoading {
+                        // show spinner until the network call finishes
+                        ProgressView()
+                            .progressViewStyle(.circular)
+                            .frame(maxWidth: .infinity, minHeight: 200)
+                    } else {
+                        Text(storyText)
+                            .font(.ArialRounded(size: viewModel.fontSize))
+                            .foregroundStyle(!viewModel.isDarkMode ? .black : .white)
+                            .padding()
+                    }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .overlay(
@@ -119,6 +127,7 @@ struct ReadStoryView: View {
                 .background(!viewModel.isDarkMode ? .clear : .black.opacity(0.8))
                 .cornerRadius(10)
                 .padding(.horizontal)
+
             }
             
             // Bottom Controls
@@ -128,13 +137,8 @@ struct ReadStoryView: View {
                     .frame(maxWidth: .infinity, maxHeight: 40)
                 
                 HStack {
-                    Button(action: { }) {
-                        Image(systemName: "arrowshape.turn.up.right.fill")
-                            .foregroundColor(.white)
-                            .font(.system(size: 25))
-                    }
-                    .padding(.horizontal, 10)
                     
+                    // Voice selector button
                     Menu {
                         ForEach(OpenAITTS.VoiceType.allCases, id: \.self) { voice in
                             Button(voice.displayName) {
@@ -142,11 +146,19 @@ struct ReadStoryView: View {
                             }
                         }
                     } label: {
-                        Image(systemName: "speaker.wave.2.circle.fill")
+                        Image(systemName: "speaker.wave.2.circle")
                             .font(.system(size: 28))
                             .foregroundColor(.white)
                     }
-                    .padding(.horizontal, 10)
+                    .padding(.leading, 15)
+                    .padding(.trailing, 5)
+                    
+                    // STOP BUTTON
+                    Button(action: { viewModel.stopAudio() }) {
+                        Image(systemName: "stop.circle")
+                            .font(.system(size: 28))
+                            .foregroundStyle(.white)
+                    }
                     
                     Spacer()
                     
@@ -156,67 +168,58 @@ struct ReadStoryView: View {
                             viewModel.togglePlayback()
                         }
                     }) {
-                        if viewModel.isLoading {
-                            ProgressView()
-                                .progressViewStyle(CircularProgressViewStyle(tint: .white))
-                        } else {
-                            Image(systemName: viewModel.isPlaying ? "pause.circle.fill" : "play.circle.fill")
-                                .font(.system(size: 60))
-                                .foregroundStyle(viewModel.playerReady ? .mainGreen : .gray)
-                        }
-                    }
-                    .disabled(!viewModel.playerReady)
-                    
-                    // STOP BUTTON
-                    Button(action: { viewModel.stopAudio() }) {
-                        Image(systemName: "stop.circle.fill")
+                        Image(systemName: viewModel.isPlaying ? "pause.circle.fill" : "play.circle.fill")
                             .font(.system(size: 60))
-                            .foregroundStyle(.mainGreen)
+                            .foregroundStyle(.mainLightGreen)
+                        
                     }
                     
                     Spacer()
                     
+                    Button(action: { }) {
+                        Image(systemName: "arrowshape.turn.up.right.circle")
+                            .foregroundColor(.white)
+                            .font(.system(size: 28))
+                    }
+                    
                     Button(action: {
-                        // 3. Save to Firestore
                         Task {
-                            if isBookmark == true {
+                            if isBookmark ?? false {
+                                guard !storyId.isEmpty else {
+                                    print("No storyId to delete")
+                                    return
+                                }
                                 do {
                                     try await viewModel.deleteStoryFromFirestore(storyId)
+                                    isBookmark = false
                                 } catch {
                                     print("Failed to delete story: \(error.localizedDescription)")
                                 }
-                                isBookmark = false
                             } else {
                                 do {
-                                    try await viewModel.saveStoryToFirestore(
+                                    let newId = try await viewModel.saveStoryToFirestore(
                                         storyText: storyText,
                                         storyTitle: storyTitle,
                                         storyLanguage: storyLanguage,
                                         storyDescription: storyDescription
                                     )
+                                    storyId = newId
                                     isBookmark = true
-                                    
-                                    
                                 } catch {
                                     print("Error saving story: \(error.localizedDescription)")
-                                    // Optional: Show alert or toast to user
                                 }
                             }
-                            // Optional: Notify other views that a new story was added
                             NotificationCenter.default.post(name: .newStoryAdded, object: nil)
                         }
-                    }) {
-                        Image(systemName: isBookmark ?? false ? "bookmark.fill" : "bookmark")
-                            .font(.system(size: 24))
+                    })
+ {
+                        Image(systemName: isBookmark ?? false ? "bookmark.circle.fill" : "bookmark.circle")
+                            .font(.system(size: 28))
                             .foregroundColor(.white)
                     }
-                    .padding(.horizontal, 10)
+                    .padding(.trailing, 15)
+                    .padding(.leading, 5)
                 }
-                
-                // Status text
-                Text(viewModel.playerReady ? "Ready to play" : "Preparing audio...")
-                    .font(.caption)
-                    .foregroundColor(.gray)
             }
             .padding(.horizontal)
             .offset(x: 0, y: -35)

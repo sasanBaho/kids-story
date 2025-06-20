@@ -10,23 +10,26 @@ import SwiftUI
 import SwiftUI
 
 struct SettingView: View {
-    @State private var isStopMusicAtEnd = true
-    @State private var selectedMusic = "Calm Waves"
-    let musicOptions = ["Calm Waves", "Lullaby", "Night Forest", "No Music"]
 
     var body: some View {
         NavigationStack {
             VStack {
                 Form {
                     // MARK: - Subscription
-                    Section(header: Text("Account")) {
+                    Section(header:
+                                Text("Account")
+                        .foregroundStyle(.mainDarkBlue)
+                    ) {
                         NavigationLink("Subscribe") {
                             // Navigate to SubscribeView()
                         }
                     }
                     
                     // MARK: - App Info
-                    Section(header: Text("Information")) {
+                    Section(header:
+                                Text("Information")
+                        .foregroundStyle(.mainDarkBlue)
+                    ) {
                         NavigationLink("Terms and Conditions") {
                             // Navigate to TermsView()
                         }
@@ -37,26 +40,12 @@ struct SettingView: View {
                             // Navigate to RulesView()
                         }
                         Link("Community Website", destination: URL(string: "https://yourcommunitysite.com")!)
+                            .foregroundStyle(.black)
                     }
                     
-                    // MARK: - Story Playback
-                    Section(header: Text("Story Playback")) {
-                        Picker("Background Music", selection: $selectedMusic) {
-                            ForEach(musicOptions, id: \.self) { music in
-                                Text(music)
-                            }
-                        }
-                        
-                        Toggle("Stop Music When Story Ends", isOn: $isStopMusicAtEnd)
-                    }
                 }
             }
             .navigationTitle("Setting")
         }
     }
-}
-
-
-#Preview {
-    SettingView()
 }

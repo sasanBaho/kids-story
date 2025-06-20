@@ -17,26 +17,35 @@ enum TTSAudioError: Error {
     case invalidResponse
 }
 
+enum BGMusicType: String, CaseIterable {
+    case Amberlight, Lovely, Reverie, Shindao
+    var displayName: String { rawValue.capitalized }
+}
+
 @MainActor
 class ReadStoryViewModel: NSObject, ObservableObject {
+    @Published var voice: OpenAITTS.VoiceType
+    @Published var bgMusic: BGMusicType = .Amberlight
+    @Published var generatedStory = ""
+    @Published var errorMessage: String?
     @Published var fontSize: CGFloat = 18
     @Published var isDarkMode = false
     @Published var isBookmarked = false
-    @Published var generatedStory: String = ""
     @Published var isPlaying = false
-    @Published var isAudioLoading = true
-    @Published var errorMessage: String?
-    @Published var voice: OpenAITTS.VoiceType
-    @Published var playerReady: Bool = false
+    @Published var isAudioLoading = false
+    @Published var isPlayingBGM = false
+    @Published var isLoadingBGM = false
     
     // MARK: - Private Properties
-    private let storyText: String
-    private let storyTitle: String
     private let openAITTS = OpenAITTS()
     private let db = Firestore.firestore()
     private var audioSession = AVAudioSession.sharedInstance()
+    private let storyText: String
+    private let storyTitle: String
     private var playbackTimer: Timer?
+    private var playerReady = false
     private var audioData: Data?
+    private var bgmPlayer: AVAudioPlayer?
     
     var audioPlayer: AVAudioPlayer?
     var storyId: String
@@ -52,35 +61,6 @@ class ReadStoryViewModel: NSObject, ObservableObject {
     
     deinit {
         playbackTimer?.invalidate()
-    }
-    
-    func prepareAudio() {
-        guard audioData == nil else { return } // Don't reload if we already have audio
-        
-        isAudioLoading = true
-        errorMessage = nil
-        
-        Task {
-            do {
-                // Preload audio data
-                audioData = try await openAITTS.generateSpeech(
-                    from: storyTitle + " " + storyText,
-                    voice: voice
-                )
-                
-                // Create player with preloaded data
-                audioPlayer = try AVAudioPlayer(data: audioData!, fileTypeHint: AVFileType.mp3.rawValue)
-                audioPlayer?.prepareToPlay()
-                audioPlayer?.delegate = self
-                playerReady = true
-                
-            } catch {
-                errorMessage = error.localizedDescription
-                playerReady = false
-            }
-            
-            isAudioLoading = false
-        }
     }
     
     func playAudio() {
@@ -102,8 +82,56 @@ class ReadStoryViewModel: NSObject, ObservableObject {
     }
     
     func togglePlayback() {
-        isPlaying ? pauseAudio() : playAudio()
+        playBackgroundMusic()
+        
+        // If already playing, stop both story audio & BGM
+        if isPlaying {
+            pauseAudio()
+            stopBackgroundMusic()
+            return
+        }
+
+        // If TTS is already loaded, just start playback & BGM
+        if playerReady {
+            playAudio()
+            return
+        }
+        
+        // Otherwise, kick off loading + playback
+        isAudioLoading = true
+        
+        Task {
+            do {
+                // Generate speech data
+                audioData = try await openAITTS.generateSpeech(
+                    from: storyTitle + " " + storyText,
+                    voice: voice
+                )
+
+                // Create & prepare the audio player
+                audioPlayer = try AVAudioPlayer(
+                    data: audioData!,
+                    fileTypeHint: AVFileType.mp3.rawValue
+                )
+                audioPlayer?.delegate = self
+                audioPlayer?.prepareToPlay()
+
+                // Mark as ready & stop spinner
+                playerReady = true
+                isAudioLoading = false
+
+                // Now actually play
+                playAudio()
+                playBackgroundMusic()
+            } catch {
+                // On error, reset flags so user can retry
+                errorMessage = error.localizedDescription
+                playerReady = false
+                isAudioLoading = false
+            }
+        }
     }
+
     
     func pauseAudio() {
         audioPlayer?.pause()
@@ -125,6 +153,37 @@ class ReadStoryViewModel: NSObject, ObservableObject {
         } catch {
             errorMessage = "Audio setup failed: \(error.localizedDescription)"
         }
+    }
+    
+    func playBackgroundMusic() {
+        guard bgmPlayer == nil else {
+            bgmPlayer?.play()
+            isPlayingBGM = true
+            return
+        }
+        
+        isLoadingBGM = true
+        do {
+            let url = Bundle.main.url(forResource: bgMusic.rawValue, withExtension: "mp3")
+            guard let audioURL = url else {
+                throw TTSAudioError.invalidURL
+            }
+            bgmPlayer = try AVAudioPlayer(contentsOf: audioURL)
+            bgmPlayer?.numberOfLoops = -1 // loop forever
+            bgmPlayer?.volume = 0.1
+            bgmPlayer?.prepareToPlay()
+            bgmPlayer?.play()
+            isPlayingBGM = true
+        } catch {
+            errorMessage = "BGM error: \(error.localizedDescription)"
+        }
+        isLoadingBGM = false
+    }
+
+    func stopBackgroundMusic() {
+        bgmPlayer?.stop()
+        isPlayingBGM = false
+        bgmPlayer = nil
     }
     
     func saveStoryToFirestore(
@@ -181,7 +240,7 @@ class ReadStoryViewModel: NSObject, ObservableObject {
             "storiesId": FieldValue.arrayRemove([storyId])
         ])
     }
-    
+
 }
 
 extension ReadStoryViewModel: @preconcurrency AVAudioPlayerDelegate {

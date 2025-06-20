@@ -130,38 +130,58 @@ struct ReadStoryView: View {
                     
                     // Voice selector button
                     Menu {
-                        ForEach(OpenAITTS.VoiceType.allCases, id: \.self) { voice in
-                            Button(voice.displayName) {
-                                audioVM.voice = voice
+                        ForEach(BGMusicType.allCases, id: \.self) { music in
+                            Button {
+                                audioVM.bgMusic = music
+                                audioVM.stopBackgroundMusic()
+                                audioVM.playBackgroundMusic()
+                            } label: {
+                                HStack {
+                                    Text(music.displayName)
+                                    Spacer()
+                                    if audioVM.bgMusic == music {
+                                        Image(systemName: "checkmark")
+                                    }
+                                }
                             }
                         }
                     } label: {
-                        Image(systemName: "speaker.wave.2.circle")
+                        Image(systemName: "music.note")
                             .font(.system(size: 28))
                             .foregroundColor(.white)
                     }
                     .padding(.leading, 15)
                     .padding(.trailing, 5)
                     
-                    // STOP BUTTON
-                    Button(action: { audioVM.stopAudio() }) {
-                        Image(systemName: "stop.circle")
+                    // Background music play/stop button
+                    Button(action: {
+                        if audioVM.isPlayingBGM {
+                            audioVM.stopBackgroundMusic()
+                        } else {
+                            audioVM.playBackgroundMusic()
+                        }
+                    }) {
+                        Image(systemName: audioVM.isPlayingBGM ? "speaker.wave.2.fill" : "speaker.slash.fill")
                             .font(.system(size: 28))
-                            .foregroundStyle(.white)
+                            .foregroundColor(.white)
                     }
                     
                     Spacer()
                     
                     // PLAY BUTTON
-                    Button(action: {
-                        if audioVM.playerReady {
-                            audioVM.togglePlayback()
+                    Button {
+                        audioVM.togglePlayback()
+                    } label: {
+                        if audioVM.isAudioLoading {
+                            ProgressView()
+                                .progressViewStyle(CircularProgressViewStyle(tint: .white))
+                        } else {
+                            Image(systemName: audioVM.isPlaying
+                                  ? "pause.circle.fill"
+                                  : "play.circle.fill")
+                                .font(.system(size: 60))
+                                .foregroundStyle(.mainLightGreen)
                         }
-                    }) {
-                        Image(systemName: audioVM.isPlaying ? "pause.circle.fill" : "play.circle.fill")
-                            .font(.system(size: 60))
-                            .foregroundStyle(.mainLightGreen)
-                        
                     }
                     
                     Spacer()
@@ -213,11 +233,6 @@ struct ReadStoryView: View {
             }
             .padding(.horizontal)
             .offset(x: 0, y: -35)
-        }
-        .onAppear {
-            if !audioVM.playerReady && !viewModel.isLoading {
-                audioVM.prepareAudio()
-            }
         }
         .onDisappear {
             audioVM.stopAudio()

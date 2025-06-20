@@ -13,7 +13,7 @@ struct MyStoriesView: View {
     @State private var showStoryView = false
     @State private var selectedStory: StoryModel? = nil
     
-    var selectedVoice: OpenAITTS.VoiceType = .alloy
+    var selectedVoice: OpenAITTS.VoiceType = .echo
     
     var body: some View {
         NavigationStack {
@@ -85,7 +85,7 @@ struct MyStoriesView: View {
                     vm.storyText      = story.text
                     vm.storyLanguage  = story.language
                     vm.selectedVoice  = selectedVoice
-                    vm.isLoading      = false        // already loaded
+                    vm.isLoading      = false
                     return vm
                 }(),
                 storyDescription: story.description

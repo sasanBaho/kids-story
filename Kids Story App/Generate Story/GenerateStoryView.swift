@@ -80,9 +80,9 @@ struct GenerateStoryView: View {
                         RoundedButton(
                             title: "Get story ideas!",
                             backgroundColor: .clear,
-                            borderColor: .mainYellow,
+                            borderColor: .mainDarkGrey,
                             borderWidth: 2,
-                            textColor: .mainYellow
+                            textColor: .mainDarkGrey
                         ) {
                             selectedTab = 2
                         }

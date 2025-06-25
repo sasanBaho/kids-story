@@ -31,8 +31,9 @@ class ReadStoryViewModel: NSObject, ObservableObject {
     @Published var generatedStory = ""
     @Published var errorMessage: String?
     @Published var fontSize: CGFloat = 18
-    @Published var isDarkMode = false
+    @Published var isLightMode = true
     @Published var isBookmarked = false
+    @Published var savedStoryId: String?
     @Published var isPlaying = false
     @Published var isAudioLoading = false
     @Published var isPlayingBGM = false

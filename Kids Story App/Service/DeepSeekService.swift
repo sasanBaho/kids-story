@@ -7,7 +7,15 @@
 import Foundation
 
 class DeepSeekService {
-    private let apiKey = "sk-6171f014249e4ee997b3fc5c07a99a89"
+    private let apiKey: String = {
+        guard let key = Bundle.main.object(
+          forInfoDictionaryKey: "DeepSeekApiKey"
+        ) as? String, !key.isEmpty else {
+          fatalError("Missing DeepSeekApiKey in Info.plist")
+        }
+        return key
+      }()
+
     private let baseURL = "https://api.deepseek.com/v1"
     
     func generateStory(prompt: String) async throws -> String {

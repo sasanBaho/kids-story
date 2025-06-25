@@ -7,7 +7,15 @@
 import Foundation
 
 class OpenAITTS {
-    private let apiKey = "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"
+    private let apiKey: String = {
+        guard let key = Bundle.main.object(
+          forInfoDictionaryKey: "OpenAIApiKey"
+        ) as? String, !key.isEmpty else {
+          fatalError("Missing OpenAIApiKey in Info.plist")
+        }
+        return key
+      }()
+
     private let baseURL = "https://api.openai.com/v1/audio/speech"
     
     // Not giveing option to the users to use these VoiceTypes for version 1

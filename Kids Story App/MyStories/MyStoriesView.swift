@@ -89,7 +89,9 @@ struct MyStoriesView: View {
                     return vm
                 }(),
                 storyDescription: story.description,
-                storyLanguage: story.language
+                storyLanguage: story.language,
+                isBookmarked: true,
+                storyId: story.storyId
             )
             .presentationDetents([.fraction(1.0)])
             .presentationDragIndicator(.visible)

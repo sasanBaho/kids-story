@@ -15,11 +15,15 @@
 		BEB303842E0757D700CDD41E /* RevenueCat in Frameworks */ = {isa = PBXBuildFile; productRef = BEB303832E0757D700CDD41E /* RevenueCat */; };
 		BEB303862E0757D700CDD41E /* RevenueCatUI in Frameworks */ = {isa = PBXBuildFile; productRef = BEB303852E0757D700CDD41E /* RevenueCatUI */; };
 		BEB303892E075A5700CDD41E /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = BEB303882E075A5700CDD41E /* StoreKit.framework */; };
+		BEF385BF2E0C983500BA083C /* Secrets.xcconfig in Resources */ = {isa = PBXBuildFile; fileRef = BEF385BD2E0C983500BA083C /* Secrets.xcconfig */; };
+		BEF385C12E0C992A00BA083C /* Secrets.xcconfig in Resources */ = {isa = PBXBuildFile; fileRef = BEF385C02E0C992A00BA083C /* Secrets.xcconfig */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		BEB303882E075A5700CDD41E /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
 		BECB5E952D6FE7CF0070C018 /* Kids Story App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Kids Story App.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		BEF385BD2E0C983500BA083C /* Secrets.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Secrets.xcconfig; sourceTree = "<group>"; };
+		BEF385C02E0C992A00BA083C /* Secrets.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Secrets.xcconfig; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -60,9 +64,11 @@
 		BECB5E8C2D6FE7CF0070C018 = {
 			isa = PBXGroup;
 			children = (
+				BEF385BD2E0C983500BA083C /* Secrets.xcconfig */,
 				BECB5E972D6FE7CF0070C018 /* Kids Story App */,
 				BEB303872E075A5700CDD41E /* Frameworks */,
 				BECB5E962D6FE7CF0070C018 /* Products */,
+				BEF385C02E0C992A00BA083C /* Secrets.xcconfig */,
 			);
 			sourceTree = "<group>";
 		};
@@ -149,6 +155,8 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				BEF385BF2E0C983500BA083C /* Secrets.xcconfig in Resources */,
+				BEF385C12E0C992A00BA083C /* Secrets.xcconfig in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -167,6 +175,7 @@
 /* Begin XCBuildConfiguration section */
 		BECB5EA12D6FE7D10070C018 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = BEF385BD2E0C983500BA083C /* Secrets.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
@@ -225,6 +234,7 @@
 				SDKROOT = iphoneos;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				Secrets = "";
 			};
 			name = Debug;
 		};
@@ -280,12 +290,14 @@
 				MTL_FAST_MATH = YES;
 				SDKROOT = iphoneos;
 				SWIFT_COMPILATION_MODE = wholemodule;
+				Secrets = "";
 				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;
 		};
 		BECB5EA42D6FE7D10070C018 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = BEF385BD2E0C983500BA083C /* Secrets.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;

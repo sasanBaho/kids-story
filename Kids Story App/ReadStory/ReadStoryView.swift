@@ -1,5 +1,5 @@
 //
-//  ReadStoryView2.swift
+//  ReadStoryView.swift
 //  Kids Story App
 //
 //  Created by Sasan Baho on 2025-03-09.
@@ -14,24 +14,24 @@ struct ReadStoryView: View {
     @ObservedObject var viewModel: GenerateStoryViewModel
     @StateObject private var audioVM: ReadStoryViewModel
     
-    @State private var isBookmark: Bool?
-    @State private var storyId: String = ""
-    
     let storyDescription: String
     let storyLanguage: String
+    @State private var isBookmarked: Bool?
+    @State private var storyId: String = ""
         
     init(viewModel: GenerateStoryViewModel,
          storyDescription: String,
-         storyLanguage: String) {
+         storyLanguage: String,
+         isBookmarked: Bool,
+         storyId: String
+    ) {
         self.viewModel = viewModel
         self.storyDescription = storyDescription
         self.storyLanguage = storyLanguage
+        self.storyId = storyId
         // initialize audioVM with the title/text that will be populated
-        _audioVM = StateObject(
-            wrappedValue: ReadStoryViewModel(
-                storyVM: viewModel
-            )
-        )
+        _isBookmarked   = State(initialValue: isBookmarked)
+        _audioVM = StateObject(wrappedValue: ReadStoryViewModel(storyVM: viewModel))
     }
     
     var fontSizeSelector: some View {
@@ -65,23 +65,23 @@ struct ReadStoryView: View {
                 
                 // Light / Dark mood selector
                 HStack {
-                    Text(Image(systemName: "lightswitch.off"))
-                        .foregroundStyle(.black.opacity(0.8))
-                        .font(.system(size: 20))
+                    Text(Image(systemName: "moon.fill"))
+                        .foregroundStyle(.black.opacity(0.86))
+                        .font(.system(size: 16))
                         .padding(.trailing, 15)
                     
-                    Toggle(isOn: $audioVM.isDarkMode) {
+                    Toggle(isOn: $audioVM.isLightMode) {
                         Text("")
                     }
-                    .toggleStyle(CustomToggleStyle(isOn: $audioVM.isDarkMode, text: Text("")))
+                    .toggleStyle(CustomToggleStyle(isOn: $audioVM.isLightMode, text: Text("")))
                     .frame(maxWidth: 0, alignment: .center)
                     
-                    Text(Image(systemName: "lightswitch.off.fill"))
+                    Text(Image(systemName: "sun.max"))
                         .foregroundStyle(.black.opacity(0.8))
                         .font(.system(size: 20))
                         .padding(.leading, 20)
                 }
-                .frame(maxWidth: 90)
+                .frame(maxWidth: 100)
             }
             .padding(.horizontal)
             
@@ -105,16 +105,16 @@ struct ReadStoryView: View {
                     } else {
                         Text(viewModel.storyText)
                             .font(.ArialRounded(size: audioVM.fontSize))
-                            .foregroundStyle(!audioVM.isDarkMode ? .black : .white)
+                            .foregroundStyle(audioVM.isLightMode ? .black : .white)
                             .padding()
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .overlay(
                     RoundedRectangle(cornerRadius: 10)
-                        .stroke(!audioVM.isDarkMode ? Color.black : Color.clear, lineWidth: 1)
+                        .stroke(audioVM.isLightMode ? Color.black : Color.clear, lineWidth: 1)
                 )
-                .background(!audioVM.isDarkMode ? .clear : .black.opacity(0.8))
+                .background(audioVM.isLightMode ? .clear : .black.opacity(0.8))
                 .cornerRadius(10)
                 .padding(.horizontal)
                 
@@ -186,21 +186,24 @@ struct ReadStoryView: View {
                     
                     Spacer()
                     
+                    // SHARE BUTTON
                     Button(action: { }) {
-                        Image(systemName: "arrowshape.turn.up.right.circle")
+                        Image(systemName: "arrowshape.turn.up.right")
                             .foregroundColor(.white)
                             .font(.system(size: 28))
                     }
                     
+                    // BOOKMARK BUTTON
                     Button(action: {
                         Task {
-                            if isBookmark ?? false {
+                            if isBookmarked ?? false {
                                 guard !storyId.isEmpty else {
+                                    print("No storyId to delete")
                                     return
                                 }
                                 do {
                                     try await audioVM.deleteStoryFromFirestore(storyId)
-                                    isBookmark = false
+                                    isBookmarked = false
                                 } catch {
                                     print("Failed to delete story: \(error.localizedDescription)")
                                 }
@@ -213,7 +216,7 @@ struct ReadStoryView: View {
                                         storyDescription: storyDescription
                                     )
                                     storyId = newId
-                                    isBookmark = true
+                                    isBookmarked = true
                                 } catch {
                                     print("Error saving story: \(error.localizedDescription)")
                                 }
@@ -222,8 +225,8 @@ struct ReadStoryView: View {
                         }
                     })
                     {
-                        Image(systemName: isBookmark ?? false ? "bookmark.circle.fill" : "bookmark.circle")
-                            .font(.system(size: 28))
+                        Image(systemName: isBookmarked ?? false ? "bookmark.fill" : "bookmark")
+                            .font(.system(size: 25))
                             .foregroundColor(.white)
                     }
                     .padding(.trailing, 15)

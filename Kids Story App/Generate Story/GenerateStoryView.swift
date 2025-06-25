@@ -141,7 +141,10 @@ struct GenerateStoryView: View {
             .sheet(isPresented: $viewModel.showReadingView) {
                 ReadStoryView(viewModel: viewModel,
                               storyDescription: storyGenerator.storyDescription,
-                              storyLanguage: storyGenerator.language.displayName)
+                              storyLanguage: storyGenerator.language.displayName,
+                              isBookmarked: false,
+                              storyId: ""
+                )
                 .presentationDetents([.fraction(1.0)])
                 .presentationDragIndicator(.visible)
             }

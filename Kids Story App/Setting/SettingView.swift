@@ -18,7 +18,7 @@ struct SettingView: View {
                     // MARK: - Subscription
                     Section(header:
                                 Text("Account")
-                        .foregroundStyle(.mainDarkBlue)
+                        .foregroundStyle(.mainPurple)
                     ) {
                         NavigationLink("Subscribe") {
                             // Navigate to SubscribeView()
@@ -28,7 +28,7 @@ struct SettingView: View {
                     // MARK: - App Info
                     Section(header:
                                 Text("Information")
-                        .foregroundStyle(.mainDarkBlue)
+                        .foregroundStyle(.mainPurple)
                     ) {
                         NavigationLink("Terms and Conditions") {
                             // Navigate to TermsView()

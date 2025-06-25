@@ -11,7 +11,7 @@ struct CloseButton: View {
     var action: () -> Void
     var icon: String = "xmark.circle.fill"
     var size: CGFloat = 24
-    var color: Color = .mainDarkBlue
+    var color: Color = .mainPurple
 
     var body: some View {
         Button(action: action) {

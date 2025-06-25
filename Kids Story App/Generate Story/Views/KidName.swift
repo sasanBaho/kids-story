@@ -20,7 +20,7 @@ struct KidName: View {
             
             Text(storyGenerator.kidsName)
                 .font(.ArialRoundedBold(size: 16))
-                .foregroundColor(.mainDarkBlue)
+                .foregroundColor(.mainPurple)
                 .underline()
         }
     }

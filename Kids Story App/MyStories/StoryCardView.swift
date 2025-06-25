@@ -10,7 +10,7 @@ import FirebaseCore
 
 struct StoryCardView: View {
     let story: StoryModel
-    var cardColor: Color = .mainDarkBlue
+    var cardColor: Color = .mainPurple
     
     var body: some View {
         
@@ -22,7 +22,7 @@ struct StoryCardView: View {
                             Text("\(story.description)")
                                 .font(.ArialRoundedBold(size: 15))
                                 .multilineTextAlignment(.leading)
-                                .foregroundColor(.mainDarkBlue)
+                                .foregroundColor(.mainPurple)
                                 .lineLimit(2)
                             
                             Text(story.title)
@@ -36,7 +36,7 @@ struct StoryCardView: View {
                         Image(systemName: "play.square")
                             .font(.system(size: 20))
                             .padding(.trailing, 10)
-                            .foregroundStyle(Color.mainDarkBlue)
+                            .foregroundStyle(Color.mainPurple)
                     }
                     .padding(.vertical, 10)
                     
@@ -68,8 +68,6 @@ struct StoryCardView: View {
                 
             }
 
-        }
-        //.padding(.horizontal, 10)
-        
+        }        
     }
 }

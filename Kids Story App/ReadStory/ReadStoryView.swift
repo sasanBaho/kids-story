@@ -18,18 +18,18 @@ struct ReadStoryView: View {
     @State private var storyId: String = ""
     
     let storyDescription: String
+    let storyLanguage: String
         
     init(viewModel: GenerateStoryViewModel,
-         storyDescription: String) {
+         storyDescription: String,
+         storyLanguage: String) {
         self.viewModel = viewModel
         self.storyDescription = storyDescription
+        self.storyLanguage = storyLanguage
         // initialize audioVM with the title/text that will be populated
         _audioVM = StateObject(
             wrappedValue: ReadStoryViewModel(
-                storyId: "",
-                storyText: viewModel.storyText,
-                storyTitle: viewModel.storyTitle,
-                voice: viewModel.selectedVoice
+                storyVM: viewModel
             )
         )
     }
@@ -90,7 +90,7 @@ struct ReadStoryView: View {
                 // STORY TITLE
                 Text(viewModel.storyTitle)
                     .font(.ArialRoundedBold(size: 24))
-                    .foregroundStyle(Color.mainDarkBlue)
+                    .foregroundStyle(Color.mainPurple)
                     .fontWeight(.bold)
                     .padding(.top, 10)
                     .padding(.horizontal, 30)
@@ -123,7 +123,7 @@ struct ReadStoryView: View {
             // Bottom Controls
             ZStack {
                 RoundedRectangle(cornerRadius: 10)
-                    .fill(.mainDarkBlue)
+                    .fill(.mainPurple)
                     .frame(maxWidth: .infinity, maxHeight: 40)
                 
                 HStack {
@@ -196,7 +196,6 @@ struct ReadStoryView: View {
                         Task {
                             if isBookmark ?? false {
                                 guard !storyId.isEmpty else {
-                                    print("No storyId to delete")
                                     return
                                 }
                                 do {
@@ -210,7 +209,7 @@ struct ReadStoryView: View {
                                     let newId = try await audioVM.saveStoryToFirestore(
                                         storyText: viewModel.storyText,
                                         storyTitle: viewModel.storyTitle,
-                                        storyLanguage: viewModel.storyLanguage,
+                                        storyLanguage: storyLanguage,
                                         storyDescription: storyDescription
                                     )
                                     storyId = newId

@@ -7,28 +7,31 @@
 
 import SwiftUI
 
-struct StoryIdeaInput: View {
+struct StoryIdeaInput: View {    
     @ObservedObject var storyGenerator: StoryGenerator
     @FocusState private var isTextEditorFocused: Bool
+    
+    @State private var animate = false
     
     var body: some View {
         VStack(alignment: .leading) {
             HStack (alignment: .bottom){
                 
                 Text("Story idea!")
-                    .font(.ArialRoundedBold(size: 22))
+                    .font(.ArialRoundedBold(size: 20))
                     .fontWidth(.condensed)
                     .fontWeight(.regular)
-                    .foregroundColor(.mainDarkGrey)
-                    .padding(.leading, 5)
+                    .padding(.top, 5)
+                    .foregroundColor(.mainBlue)
+                    .padding(.leading, animate ? 5 : -5)
+                    .opacity(animate ? 1 : 0.2)
+                    .onAppear {
+                        withAnimation(.easeOut(duration: 1)) {
+                            animate = true
+                        }
+                    }
                 
                 Spacer()
-                
-                Image("story-idea")
-                    .resizable()
-                    .scaledToFill()
-                    .frame(width: 50, height: 50)
-                    .padding(.trailing, 10)
             }
             
             ZStack(alignment: .topLeading) {
@@ -39,11 +42,13 @@ struct StoryIdeaInput: View {
                     .cornerRadius(12)
                     .autocorrectionDisabled(true)
                     .padding(.leading, 5)
+                    .padding(.bottom, 10)
                     .focused($isTextEditorFocused)
                     .overlay(
                         RoundedRectangle(cornerRadius: 12)
                             .stroke(Color.mainDarkGrey, lineWidth: 1.5)
                     )
+                    .opacity(animate ? 1 : 0)
 
                 // Placeholder text
                 if storyGenerator.storyDescription.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {

@@ -46,6 +46,8 @@ struct GenerateStoryView: View {
                     
                     VStack(alignment: .leading, spacing: 20) {
                         
+                        Spacer()
+                        
                         StoryIdeaInput(storyGenerator: storyGenerator)
                         
                         StoryTimeSelector(storyGenerator: storyGenerator)
@@ -61,7 +63,7 @@ struct GenerateStoryView: View {
                         
                         RoundedButton(
                             title: "Create my story!",
-                            backgroundColor: .mainDarkBlue,
+                            backgroundColor: .mainBlue,
                             textColor: .white
                         ) {
                             if storyGenerator.storyDescription.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
@@ -93,7 +95,7 @@ struct GenerateStoryView: View {
                             }) {
                                 Text("Enter your kids info")
                                     .font(.ArialRoundedBold(size: 16))
-                                    .foregroundColor(.mainDarkBlue)
+                                    .foregroundColor(.mainBlue)
                                     .underline()
                                     .padding()
                             }
@@ -125,7 +127,6 @@ struct GenerateStoryView: View {
                 }
             }
             .animation(.easeInOut, value: showConfirmRandomStoryAlert)
-            .navigationTitle("Create story! ")
             .navigationBarBackButtonHidden()
             .navigationBarTitleDisplayMode(.automatic)
             .alert(isPresented: $showErrorAlert) {
@@ -139,7 +140,8 @@ struct GenerateStoryView: View {
             }
             .sheet(isPresented: $viewModel.showReadingView) {
                 ReadStoryView(viewModel: viewModel,
-                              storyDescription: storyGenerator.storyDescription)
+                              storyDescription: storyGenerator.storyDescription,
+                              storyLanguage: storyGenerator.language.displayName)
                 .presentationDetents([.fraction(1.0)])
                 .presentationDragIndicator(.visible)
             }
@@ -156,7 +158,4 @@ struct GenerateStoryView: View {
             }
         }
     }
-}
-#Preview {
-    GenerateStoryView(initialPrompt: "", selectedTab: .constant(0))
 }

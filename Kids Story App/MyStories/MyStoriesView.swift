@@ -13,7 +13,7 @@ struct MyStoriesView: View {
     @State private var showStoryView = false
     @State private var selectedStory: StoryModel? = nil
     
-    var selectedVoice: OpenAITTS.VoiceType = .echo
+    var selectedVoice: OpenAITTS.VoiceType = .shimmer
     
     var body: some View {
         NavigationStack {
@@ -88,7 +88,8 @@ struct MyStoriesView: View {
                     vm.isLoading      = false
                     return vm
                 }(),
-                storyDescription: story.description
+                storyDescription: story.description,
+                storyLanguage: story.language
             )
             .presentationDetents([.fraction(1.0)])
             .presentationDragIndicator(.visible)

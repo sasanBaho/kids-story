@@ -12,9 +12,13 @@
 		BEAA100B2D84A77300174FBC /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = BEAA100A2D84A77300174FBC /* FirebaseCore */; };
 		BEAA100D2D84A77300174FBC /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = BEAA100C2D84A77300174FBC /* FirebaseFirestore */; };
 		BEAA100F2D84A77300174FBC /* FirebaseFirestoreCombine-Community in Frameworks */ = {isa = PBXBuildFile; productRef = BEAA100E2D84A77300174FBC /* FirebaseFirestoreCombine-Community */; };
+		BEB303842E0757D700CDD41E /* RevenueCat in Frameworks */ = {isa = PBXBuildFile; productRef = BEB303832E0757D700CDD41E /* RevenueCat */; };
+		BEB303862E0757D700CDD41E /* RevenueCatUI in Frameworks */ = {isa = PBXBuildFile; productRef = BEB303852E0757D700CDD41E /* RevenueCatUI */; };
+		BEB303892E075A5700CDD41E /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = BEB303882E075A5700CDD41E /* StoreKit.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		BEB303882E075A5700CDD41E /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
 		BECB5E952D6FE7CF0070C018 /* Kids Story App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Kids Story App.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -33,6 +37,9 @@
 			files = (
 				BEAA10072D84A77300174FBC /* FirebaseAuth in Frameworks */,
 				BEAA100D2D84A77300174FBC /* FirebaseFirestore in Frameworks */,
+				BEB303862E0757D700CDD41E /* RevenueCatUI in Frameworks */,
+				BEB303892E075A5700CDD41E /* StoreKit.framework in Frameworks */,
+				BEB303842E0757D700CDD41E /* RevenueCat in Frameworks */,
 				BEAA100B2D84A77300174FBC /* FirebaseCore in Frameworks */,
 				BEAA100F2D84A77300174FBC /* FirebaseFirestoreCombine-Community in Frameworks */,
 				BEAA10092D84A77300174FBC /* FirebaseAuthCombine-Community in Frameworks */,
@@ -42,10 +49,19 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		BEB303872E075A5700CDD41E /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				BEB303882E075A5700CDD41E /* StoreKit.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 		BECB5E8C2D6FE7CF0070C018 = {
 			isa = PBXGroup;
 			children = (
 				BECB5E972D6FE7CF0070C018 /* Kids Story App */,
+				BEB303872E075A5700CDD41E /* Frameworks */,
 				BECB5E962D6FE7CF0070C018 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -83,6 +99,8 @@
 				BEAA100A2D84A77300174FBC /* FirebaseCore */,
 				BEAA100C2D84A77300174FBC /* FirebaseFirestore */,
 				BEAA100E2D84A77300174FBC /* FirebaseFirestoreCombine-Community */,
+				BEB303832E0757D700CDD41E /* RevenueCat */,
+				BEB303852E0757D700CDD41E /* RevenueCatUI */,
 			);
 			productName = "Kids Story App";
 			productReference = BECB5E952D6FE7CF0070C018 /* Kids Story App.app */;
@@ -114,6 +132,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				BEAA10052D84A77300174FBC /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+				BEB303822E0757D700CDD41E /* XCRemoteSwiftPackageReference "purchases-ios-spm" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = BECB5E962D6FE7CF0070C018 /* Products */;
@@ -277,6 +296,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Kids-Story-App-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Kids Story";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.books";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -309,6 +329,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Kids-Story-App-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Kids Story";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.books";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -361,6 +382,14 @@
 				minimumVersion = 11.9.0;
 			};
 		};
+		BEB303822E0757D700CDD41E /* XCRemoteSwiftPackageReference "purchases-ios-spm" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/RevenueCat/purchases-ios-spm.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.29.0;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -388,6 +417,16 @@
 			isa = XCSwiftPackageProductDependency;
 			package = BEAA10052D84A77300174FBC /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
 			productName = "FirebaseFirestoreCombine-Community";
+		};
+		BEB303832E0757D700CDD41E /* RevenueCat */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = BEB303822E0757D700CDD41E /* XCRemoteSwiftPackageReference "purchases-ios-spm" */;
+			productName = RevenueCat;
+		};
+		BEB303852E0757D700CDD41E /* RevenueCatUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = BEB303822E0757D700CDD41E /* XCRemoteSwiftPackageReference "purchases-ios-spm" */;
+			productName = RevenueCatUI;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

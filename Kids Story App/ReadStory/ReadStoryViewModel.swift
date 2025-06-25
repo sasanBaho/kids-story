@@ -24,7 +24,9 @@ enum BGMusicType: String, CaseIterable {
 
 @MainActor
 class ReadStoryViewModel: NSObject, ObservableObject {
-    @Published var voice: OpenAITTS.VoiceType
+    // MARK: Dependencies
+    private unowned let storyVM: GenerateStoryViewModel
+    
     @Published var bgMusic: BGMusicType = .Amberlight
     @Published var generatedStory = ""
     @Published var errorMessage: String?
@@ -38,25 +40,19 @@ class ReadStoryViewModel: NSObject, ObservableObject {
     
     // MARK: - Private Properties
     private let openAITTS = OpenAITTS()
+    private var audioPlayer: AVAudioPlayer?
     private let db = Firestore.firestore()
     private var audioSession = AVAudioSession.sharedInstance()
-    private let storyText: String
-    private let storyTitle: String
-    private var playbackTimer: Timer?
-    private var playerReady = false
     private var audioData: Data?
+    private var playerReady = false
+    private var playbackTimer: Timer?
     private var bgmPlayer: AVAudioPlayer?
     
-    var audioPlayer: AVAudioPlayer?
-    var storyId: String
-    
-    init(storyId: String, storyText: String, storyTitle: String, voice: OpenAITTS.VoiceType) {
-        self.storyId = storyId
-        self.storyText = storyText
-        self.storyTitle = storyTitle
-        self.voice = voice
+    init(storyVM: GenerateStoryViewModel) {
+        self.storyVM = storyVM
         super.init()
-        setupAudioSession()
+        try? audioSession.setCategory(.playback, mode: .default)
+        try? audioSession.setActive(true)
     }
     
     deinit {
@@ -88,24 +84,26 @@ class ReadStoryViewModel: NSObject, ObservableObject {
         if isPlaying {
             pauseAudio()
             stopBackgroundMusic()
+            isPlaying = false
             return
         }
 
         // If TTS is already loaded, just start playback & BGM
         if playerReady {
             playAudio()
+            isPlaying = true
             return
         }
         
         // Otherwise, kick off loading + playback
         isAudioLoading = true
-        
         Task {
             do {
-                // Generate speech data
+                // **Fetch the latest** title & text directly
+                let fullText = storyVM.storyTitle + " " + storyVM.storyText
                 audioData = try await openAITTS.generateSpeech(
-                    from: storyTitle + " " + storyText,
-                    voice: voice
+                    from: fullText,
+                    voice: storyVM.selectedVoice
                 )
 
                 // Create & prepare the audio player
@@ -122,9 +120,8 @@ class ReadStoryViewModel: NSObject, ObservableObject {
 
                 // Now actually play
                 playAudio()
-                playBackgroundMusic()
+                isPlaying = true
             } catch {
-                // On error, reset flags so user can retry
                 errorMessage = error.localizedDescription
                 playerReady = false
                 isAudioLoading = false

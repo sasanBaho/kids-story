@@ -21,7 +21,7 @@ struct ConfirmRandomStoryAlert: View {
                 .padding(.horizontal)
 
             HStack(spacing: 0) {
-                RoundedButton(title: "Cancel", backgroundColor: .mainDarkBlue, textColor: .white, titleSize: 14) {
+                RoundedButton(title: "Cancel", backgroundColor: .mainPurple, textColor: .white, titleSize: 14) {
                     onCancel()
                 }
                 

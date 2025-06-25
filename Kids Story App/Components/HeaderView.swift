@@ -21,7 +21,7 @@ struct HeaderView: View {
             
             ZStack() {
                 Rectangle()
-                    .fill(.mainDarkBlue)
+                    .fill(.mainPurple)
                     .frame(maxWidth: .infinity, maxHeight: 80)
                     .cornerRadius(4)
                    // .ignoresSafeArea()

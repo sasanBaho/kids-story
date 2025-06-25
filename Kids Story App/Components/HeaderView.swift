@@ -13,7 +13,7 @@ struct HeaderView: View {
     var body: some View {
         VStack(spacing: 0) {
             Rectangle()
-                .fill(.mainYellow)
+                .fill(.mainLightGreen)
                 .frame(maxWidth: .infinity, maxHeight: 120)
                 //.rotationEffect(Angle(degrees: -7))
                 //.ignoresSafeArea()

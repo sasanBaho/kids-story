@@ -34,9 +34,9 @@ struct StoryCardView: View {
                         Spacer()
                         
                         Image(systemName: "play.square")
-                            .font(.system(size: 20))
+                            .font(.system(size: 40))
                             .padding(.trailing, 10)
-                            .foregroundStyle(Color.mainPurple)
+                            .foregroundStyle(Color.mainLightGreen)
                     }
                     .padding(.vertical, 10)
                     

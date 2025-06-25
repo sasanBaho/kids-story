@@ -37,7 +37,7 @@ struct ReadStoryView: View {
     var fontSizeSelector: some View {
         HStack {
             Text("A").font(.system(size: 16)).foregroundColor(.black.opacity(0.7))
-            Slider(value: $audioVM.fontSize, in: 16...24, step: 4).tint(.mainYellow).frame(width: 70)
+            Slider(value: $audioVM.fontSize, in: 16...24, step: 4).tint(.mainLightGreen).frame(width: 70)
             Text("A").font(.system(size: 24)).foregroundColor(.black.opacity(0.7))
         }
         .frame(maxWidth: 120)
@@ -124,7 +124,7 @@ struct ReadStoryView: View {
             ZStack {
                 RoundedRectangle(cornerRadius: 10)
                     .fill(.mainPurple)
-                    .frame(maxWidth: .infinity, maxHeight: 40)
+                    .frame(maxWidth: .infinity, maxHeight: 50)
                 
                 HStack {
                     
@@ -177,9 +177,9 @@ struct ReadStoryView: View {
                                 .progressViewStyle(CircularProgressViewStyle(tint: .white))
                         } else {
                             Image(systemName: audioVM.isPlaying
-                                  ? "pause.circle.fill"
-                                  : "play.circle.fill")
-                            .font(.system(size: 60))
+                                  ? "pause.rectangle"
+                                  : "play.rectangle")
+                            .font(.system(size: 40))
                             .foregroundStyle(.mainLightGreen)
                         }
                     }
@@ -243,7 +243,7 @@ struct ReadStoryView: View {
                         }
                     }
                 )
-                .tint(.mainPurple)
+                .tint(.mainLightGreen)
                 
                 HStack {
                     Text(audioVM.audioProgress.formattedTime)

@@ -117,7 +117,7 @@ struct ReadStoryView: View {
                 .background(!audioVM.isDarkMode ? .clear : .black.opacity(0.8))
                 .cornerRadius(10)
                 .padding(.horizontal)
-
+                
             }
             
             // Bottom Controls
@@ -179,8 +179,8 @@ struct ReadStoryView: View {
                             Image(systemName: audioVM.isPlaying
                                   ? "pause.circle.fill"
                                   : "play.circle.fill")
-                                .font(.system(size: 60))
-                                .foregroundStyle(.mainLightGreen)
+                            .font(.system(size: 60))
+                            .foregroundStyle(.mainLightGreen)
                         }
                     }
                     
@@ -221,7 +221,7 @@ struct ReadStoryView: View {
                             NotificationCenter.default.post(name: .newStoryAdded, object: nil)
                         }
                     })
- {
+                    {
                         Image(systemName: isBookmark ?? false ? "bookmark.circle.fill" : "bookmark.circle")
                             .font(.system(size: 28))
                             .foregroundColor(.white)
@@ -232,6 +232,33 @@ struct ReadStoryView: View {
             }
             .padding(.horizontal)
             .offset(x: 0, y: -35)
+            
+            VStack {
+                Slider(
+                    value: $audioVM.audioProgress,
+                    in: 0...audioVM.audioDuration,
+                    onEditingChanged: { editing in
+                        if !editing {
+                            audioVM.seek(to: audioVM.audioProgress)
+                        }
+                    }
+                )
+                .tint(.mainPurple)
+                
+                HStack {
+                    Text(audioVM.audioProgress.formattedTime)
+                        .font(.caption)
+                        .foregroundColor(.gray)
+                    Spacer()
+                    Text(audioVM.audioDuration.formattedTime)
+                        .font(.caption)
+                        .foregroundColor(.gray)
+                }
+                .padding(.horizontal, 5)
+            }
+            .padding(.horizontal)
+            .offset(x: 0, y: -35)
+            
         }
         .onDisappear {
             audioVM.stopAudio()

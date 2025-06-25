@@ -37,6 +37,9 @@ class ReadStoryViewModel: NSObject, ObservableObject {
     @Published var isAudioLoading = false
     @Published var isPlayingBGM = false
     @Published var isLoadingBGM = false
+    @Published var audioProgress: Double = 0.0
+    @Published var audioDuration: Double = 0.0
+    @Published var playerReady = false
     
     // MARK: - Private Properties
     private let openAITTS = OpenAITTS()
@@ -44,7 +47,7 @@ class ReadStoryViewModel: NSObject, ObservableObject {
     private let db = Firestore.firestore()
     private var audioSession = AVAudioSession.sharedInstance()
     private var audioData: Data?
-    private var playerReady = false
+    //private var playerReady = false
     private var playbackTimer: Timer?
     private var bgmPlayer: AVAudioPlayer?
     
@@ -72,6 +75,12 @@ class ReadStoryViewModel: NSObject, ObservableObject {
             } else {
                 isPlaying = true
             }
+            
+            startProgressTimer()
+            
+            audioDuration = player.duration
+            audioProgress = player.currentTime
+            
         } catch {
             errorMessage = "Audio session error: \(error.localizedDescription)"
         }
@@ -132,15 +141,16 @@ class ReadStoryViewModel: NSObject, ObservableObject {
     
     func pauseAudio() {
         audioPlayer?.pause()
-        playbackTimer?.invalidate()
+        stopProgressTimer()
         isPlaying = false
     }
-    
+
     func stopAudio() {
         audioPlayer?.stop()
         audioPlayer?.currentTime = 0
-        playbackTimer?.invalidate()
+        stopProgressTimer()
         isPlaying = false
+        audioProgress = 0
     }
     
     private func setupAudioSession() {
@@ -237,12 +247,44 @@ class ReadStoryViewModel: NSObject, ObservableObject {
             "storiesId": FieldValue.arrayRemove([storyId])
         ])
     }
+    
+    func seek(to time: Double) {
+        audioPlayer?.currentTime = time
+        audioProgress = time
+    }
+    
+    private func startProgressTimer() {
+        stopProgressTimer()
+
+        playbackTimer = Timer.scheduledTimer(withTimeInterval: 0.2, repeats: true) { [weak self] _ in
+            Task { @MainActor in
+                guard let self = self,
+                      let player = self.audioPlayer,
+                      player.isPlaying else { return }
+
+                self.audioProgress = player.currentTime
+                self.audioDuration = player.duration
+            }
+        }
+
+        RunLoop.main.add(playbackTimer!, forMode: .common)
+    }
+
+
+
+    private func stopProgressTimer() {
+        playbackTimer?.invalidate()
+        playbackTimer = nil
+    }
+
 
 }
 
 extension ReadStoryViewModel: @preconcurrency AVAudioPlayerDelegate {
     func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
         isPlaying = false
+        stopProgressTimer()
+        audioProgress = 0
     }
     
     func audioPlayerDecodeErrorDidOccur(_ player: AVAudioPlayer, error: Error?) {

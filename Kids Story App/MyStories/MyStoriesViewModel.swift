@@ -112,7 +112,7 @@ class MyStoriesViewModel: ObservableObject {
     // Get list of available languages for the picker
     func getAvailableLanguages() -> [String] {
         let languages = Set(stories.map { $0.language }).sorted()
-        return languages
+        return ["All"] + languages
     }
     
     func signInAnonymous() async throws {

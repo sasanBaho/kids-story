@@ -19,15 +19,15 @@ struct StoryCardView: View {
                 VStack(alignment: .leading, spacing: 10) {
                     HStack {
                         VStack (alignment: .leading, spacing: 5) {
+                            Text(story.title)
+                                .font(.ArialRoundedBold(size: 16))
+                                .foregroundColor(.mainPurple)
+                            
                             Text("\(story.description)")
                                 .font(.ArialRoundedBold(size: 15))
                                 .multilineTextAlignment(.leading)
-                                .foregroundColor(.mainPurple)
-                                .lineLimit(2)
-                            
-                            Text(story.title)
-                                .font(.ArialRoundedBold(size: 16))
                                 .foregroundColor(.gray)
+                                .lineLimit(2)
                         }
                         .padding(.leading)
                         
@@ -50,11 +50,15 @@ struct StoryCardView: View {
                             .scaledToFit()
                             .frame(width: 20, height: 20) // Adjust size as needed
                             .opacity(0.6)
-                            .padding(.leading)
                         
                         Text(story.language)
                             .font(.ArialRoundedBold(size: 14))
                     }
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 5)
+                    .background(.mainBlue.opacity(0.1))
+                    .cornerRadius(15)
+                    .padding(.leading, 15)
                     
                     Spacer()
                     

@@ -20,3 +20,11 @@ extension Font {
 extension Notification.Name {
     static let newStoryAdded = Notification.Name("newStoryAdded")
 }
+
+extension Double {
+    var formattedTime: String {
+        let minutes = Int(self) / 60
+        let seconds = Int(self) % 60
+        return String(format: "%d:%02d", minutes, seconds)
+    }
+}

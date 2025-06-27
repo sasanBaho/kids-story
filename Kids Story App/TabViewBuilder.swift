@@ -11,6 +11,7 @@ struct TabViewBuilder: View {
     
     @State private var selectedTab = 0
     @State private var selectedPrompt = ""
+    @State private var selectedCategory: CategoryName = .adventure
     @StateObject private var myStoriesViewModel = MyStoriesViewModel()
     
     var body: some View {
@@ -18,16 +19,16 @@ struct TabViewBuilder: View {
             ZStack {
                 switch selectedTab {
                 case 0:
-                    GenerateStoryView(initialPrompt: selectedPrompt, selectedTab: $selectedTab)
+                    GenerateStoryView(initialPrompt: selectedPrompt, selectedTab: $selectedTab, categoryName: selectedCategory)
 
                 case 1:
                     MyStoriesView(viewModel: myStoriesViewModel, selectedTab: $selectedTab)
                 case 2:
-                    StoryIdeaView(selectedTab: $selectedTab, selectedPrompt: $selectedPrompt)
+                    StoryIdeaView(selectedTab: $selectedTab, selectedPrompt: $selectedPrompt, selectedCategory: $selectedCategory)
                 case 3:
                     SettingView()
                 default:
-                    StoryIdeaView(selectedTab: $selectedTab, selectedPrompt: $selectedPrompt)
+                    GenerateStoryView(initialPrompt: selectedPrompt, selectedTab: $selectedTab, categoryName: selectedCategory)
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)

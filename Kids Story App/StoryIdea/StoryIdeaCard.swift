@@ -9,12 +9,10 @@ import SwiftUI
 
 struct StoryIdeaCard: View {
     let category: StoryCategory
-    var cardWidth: CGFloat
-    var cardColor: Color
     var isExpanded: Bool
-    var icon: String
+    var icon: String = ""
     var onToggleExpand: () -> Void
-    var onTap: (String, String) -> Void
+    var onTap: (CategoryName, String) -> Void
 
     @State private var showAllItems = false
     private let maxItems = 2
@@ -29,8 +27,9 @@ struct StoryIdeaCard: View {
                     .scaledToFill()
                     .frame(width: 40)
                 
-                Text(category.id.capitalized.replacingOccurrences(of: "_", with: " & ") + ":")
+                Text((category.name.displayName) + ":")
                     .font(.ArialRoundedBold(size: 18))
+                    .foregroundStyle(.mainPurple)
                 
                 Spacer()
             }
@@ -64,7 +63,14 @@ struct StoryIdeaCard: View {
                         }
                         .contentShape(Rectangle())
                         .onTapGesture {
-                            onTap(category.id, idea)
+                            switch category.name {
+                            case .biography:
+                                onTap(category.name, (idea + " Biography"))
+                            case .country:
+                                onTap(category.name, ("All about " + idea))
+                            default:
+                                onTap(category.name, idea)
+                            }
                         }
                     }
                     if category.ideas.count > maxItems {
@@ -83,26 +89,17 @@ struct StoryIdeaCard: View {
                                         
                                     Image(systemName: isExpanded ? "chevron.up" : "chevron.down")
                                 }
-                                .foregroundColor(cardColor)
+                                .foregroundColor(.mainPurple)
                                 .font(.ArialRounded(size: 14))
                                 .padding(.vertical, 10)
                             }
                             Spacer()
                         }
-                        .background(cardColor.opacity(0.1))
-                        .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+                        
                     }
                 }
-                .background(
-                    RoundedRectangle(cornerRadius: 20)
-                        .fill(Color.white)
-                )
-                .overlay(
-                    RoundedRectangle(cornerRadius: 20)
-                        .stroke(cardColor, lineWidth: 1)
-                )
             }
-            .frame(width: UIScreen.main.bounds.width / cardWidth)
+            .padding(.leading, 15)
             .animation(.easeInOut, value: showAllItems)
         }
         .padding(.bottom, 10)

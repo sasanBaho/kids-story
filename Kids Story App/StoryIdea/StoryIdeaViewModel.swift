@@ -8,8 +8,29 @@
 import FirebaseFirestore
 import SwiftUICore
 
+enum CategoryName: String {
+    case friendship
+    case country
+    case motivation
+    case biography
+    case adventure
+    case hardwork
+    
+    var displayName: String {
+        switch self {
+        case .friendship: return "Friendship & Kindness"
+        case .country:    return "Countries & Cities"
+        case .motivation: return "Inspiration & Motivation"
+        case .biography:  return "Biographies"
+        case .adventure:  return "Adventure & Exploration"
+        case .hardwork:   return "Perseverance & Hard Work"
+        }
+    }
+}
+
 struct StoryCategory: Identifiable {
-    var id: String // category name
+    var id: String
+    var name: CategoryName
     var ideas: [String]
 }
 
@@ -18,37 +39,42 @@ class StoryIdeaViewModel: ObservableObject {
     @Published var storyIdeaCategories: [StoryCategory] = []
     @Published var errorMessage: String?
     
-    private let db = Firestore.firestore()
-    let cardColors: [Color] = [.blue, .green, .purple, .orange, .pink, .teal, .indigo, .gray, .orange]
-    let randomCardWidths: [CGFloat] = [1.1, 1.5, 1.2, 1.08, 1.4, 1.1, 1.2, 1.5]
-    let icon: [String] = ["adventure", "biography", "country", "custom", "friendship", "motivation", "hardwork", "creativity"]
-    
+    private let db = Firestore.firestore()    
     
     func fetchStoryCategories() {
-        let docRef = db.collection("story_ideas").document("category")
-        
-        docRef.getDocument { document, error in
-            if let error = error {
-                self.errorMessage = "Error fetching: \(error.localizedDescription)"
-                return
-            }
-            
-            guard let data = document?.data() else {
-                self.errorMessage = "No data found."
-                return
-            }
-            
-            var tempCategories: [StoryCategory] = []
-            
-            for (key, value) in data {
-                if let ideas = value as? [String] {
-                    let category = StoryCategory(id: key, ideas: ideas)
-                    tempCategories.append(category)
+        db.collection("story_ideas")
+            .getDocuments { snapshot, error in
+                if let error = error {
+                    self.errorMessage = "Error: \(error.localizedDescription)"
+                    return
+                }
+                guard let docs = snapshot?.documents, !docs.isEmpty else {
+                    self.errorMessage = "No categories found."
+                    return
+                }
+                
+                let categories: [StoryCategory] = docs.compactMap { doc in
+                    let data  = doc.data()
+                    let ideas = data["ideas"] as? [String] ?? []
+                    
+                    // read the raw string from Firestore, then map it to our enum
+                    let rawName = data["name"] as? String ?? ""
+                    guard let catName = CategoryName(rawValue: rawName) else {
+                        // unknown category — skip it
+                        return nil
+                    }
+                    
+                    return StoryCategory(
+                        id: doc.documentID,
+                        name: catName,
+                        ideas: ideas
+                    )
+                }
+                
+                DispatchQueue.main.async {
+                    self.storyIdeaCategories = categories
                 }
             }
-            
-            self.storyIdeaCategories = tempCategories.sorted { $0.id < $1.id } // Optional: sort alphabetically
-        }
     }
     
 }

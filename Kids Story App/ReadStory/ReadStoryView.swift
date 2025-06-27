@@ -65,7 +65,7 @@ struct ReadStoryView: View {
                 
                 // Light / Dark mood selector
                 HStack {
-                    Text(Image(systemName: "moon.fill"))
+                    Text(Image(systemName: "moon"))
                         .foregroundStyle(.black.opacity(0.86))
                         .font(.system(size: 16))
                         .padding(.trailing, 15)

@@ -99,8 +99,23 @@ class StoryGenerator: ObservableObject {
         self.storyTime = StoryTime(rawValue: UserDefaults.standard.string(forKey: "storyTime") ?? StoryTime.ThreeToFive.rawValue) ?? .ThreeToFive
         self.language = Language(rawValue: UserDefaults.standard.string(forKey: "language") ?? Language.english.rawValue) ?? .english
     }
+    
+    func getPrompt(with categoryName: CategoryName) -> String {
+        var finalPrompt: String
+        
+        switch categoryName {
+        case .biography:
+            finalPrompt = biographyPrompt()
+        case .country:
+            finalPrompt = cityPrompt()
+        default:
+            finalPrompt = prompt
+        }
+        
+        return finalPrompt
+    }
 
-    var prompt: String {
+    private var prompt: String {
         let storyTitle = "Make title in this format: 'Title: The title of story'."
         var basePrompt = "Generate a story. \(storyTitle)"
 
@@ -121,5 +136,31 @@ class StoryGenerator: ObservableObject {
         basePrompt += "Ensure the response format is:\n\nTitle: [Story Title]\n\n[Story Content]"
         
         return basePrompt
+    }
+    
+    private func biographyPrompt() -> String {
+        let titleInstruction = "Make the title line look like:\n\nTitle: Biography of \(storyDescription)\n\n"
+            var p = "Write a clear, kid-friendly biography of \(storyDescription). \(titleInstruction)"
+
+            p += "Age range: \(kidsAge.rawValue). "
+            p += "Length: \(storyTime) paragraphs. "
+            p += "Language: \(language.rawValue). "
+            
+            p += "Include simple explanations of their early life, key achievements, and invention or success. "
+            p += "Ensure the response is exactly formatted as:\n\nTitle: [Biography Title]\n\n[Biography Text]"
+            return p
+    }
+    
+    private func cityPrompt() -> String {
+        let titleInstruction = "Make the title line look like:\n\nTitle: \(storyDescription)\n\n"
+        var p = "Write a kid-friendly guide to \(storyDescription). \(titleInstruction)"
+
+        p += "Age range: \(kidsAge.rawValue). "
+        p += "Length: \(storyTime) paragraphs. "
+        p += "Language: \(language.rawValue). "
+        
+        p += "Include top tourist spots, famous foods or festivals. "
+        p += "Ensure the response is exactly formatted as:\n\nTitle: [Guide Title]\n\n[Guide Text]"
+        return p
     }
 }

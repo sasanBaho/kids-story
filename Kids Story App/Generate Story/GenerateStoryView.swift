@@ -8,6 +8,7 @@ import SwiftUI
 
 struct GenerateStoryView: View {
     var initialPrompt: String
+    var categoryName: CategoryName
     
     @State private var showErrorAlert = false
     @State private var errorMessage = ""
@@ -23,8 +24,9 @@ struct GenerateStoryView: View {
     
     @AppStorage("hasLaunchedBefore") private var hasLaunchedBefore = false
     
-    init(initialPrompt: String, selectedTab: Binding<Int>) {
+    init(initialPrompt: String, selectedTab: Binding<Int>, categoryName: CategoryName) {
         self.initialPrompt = initialPrompt
+        self.categoryName = categoryName
         self._selectedTab = selectedTab
         
         let generator = StoryGenerator()
@@ -71,7 +73,7 @@ struct GenerateStoryView: View {
                             } else {
                                 Task {
                                     await viewModel.generateStory(
-                                        prompt: storyGenerator.prompt,
+                                        prompt: storyGenerator.getPrompt(with: categoryName),
                                         storyLanguage: storyGenerator.language.displayName
                                     )
                                 }

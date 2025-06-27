@@ -13,58 +13,55 @@ struct StoryIdeaView: View {
     @State private var navigateToGenerateStory: Bool = false
     
     @Binding private var selectedPrompt: String
+    @Binding private var selectedCategory: CategoryName
     @Binding var selectedTab: Int
     
-    init(selectedTab: Binding<Int>, selectedPrompt: Binding<String>) {
+    init(selectedTab: Binding<Int>, selectedPrompt: Binding<String>, selectedCategory: Binding<CategoryName>) {
         self._selectedTab = selectedTab
         self._selectedPrompt = selectedPrompt
+        self._selectedCategory = selectedCategory
     }
     
     var body: some View {
+        let categories = viewModel.storyIdeaCategories
+        
         NavigationStack {
-            VStack (spacing: 0) {
-                ScrollView {
-                    VStack(alignment: .leading) {
-                        ForEach(Array(viewModel.storyIdeaCategories.enumerated()), id: \.1.id) { index, category in
-                            StoryIdeaCard(
-                                category: category,
-                                cardWidth: viewModel.randomCardWidths[index],
-                                cardColor: viewModel.cardColors[index],
-                                isExpanded: expandedCategory == category.id,
-                                icon: viewModel.icon[index],
-                                onToggleExpand: {
-                                    if expandedCategory == category.id {
-                                        expandedCategory = nil
-                                    } else {
-                                        expandedCategory = category.id
-                                    }
-                                },
-                                onTap: { categoryName, storyPrompt in
-                                    selectedPrompt = storyPrompt
-                                    selectedTab = 0
-                                }
-                            )
-                            .padding(.bottom, index == viewModel.storyIdeaCategories.count - 1 ? 0 : 10)
-                            
+            ScrollView {
+                VStack(alignment: .leading, spacing: 10) {
+                    ForEach(categories.indices, id: \.self) { idx in
+                        let category = categories[idx]
+                        let isOpen   = (expandedCategory == category.id)
+                        let iconName = category.name.rawValue
+                        
+                        StoryIdeaCard(
+                            category: category,
+                            isExpanded: isOpen,
+                            icon: iconName,
+                            onToggleExpand: {
+                                expandedCategory = isOpen ? nil : category.id
+                            },
+                            onTap: { catName, prompt in
+                                selectedPrompt   = prompt
+                                selectedCategory = catName
+                                selectedTab      = 0
+                            }
+                        )
+                        .padding(.bottom, idx == categories.count - 1 ? 0 : 10)
+                        
+                        if idx < categories.count - 1 {
                             Divider()
+                                .frame(height: 1)
+                                .background(Color.mainLightGreen)
                         }
                     }
-                    .ignoresSafeArea()
-                    .padding()
                 }
+                .padding()
             }
-            .navigationTitle("Story ideas")
+            .navigationTitle("Story Ideas")
             .navigationBarBackButtonHidden()
-            .navigationDestination(isPresented: $navigateToGenerateStory) {
-                GenerateStoryView(initialPrompt: selectedPrompt, selectedTab: $selectedTab)
-            }
         }
         .task {
             viewModel.fetchStoryCategories()
         }
     }
-}
- 
-#Preview {
-    StoryIdeaView(selectedTab: .constant(1), selectedPrompt: .constant("Victor hugo"))
 }

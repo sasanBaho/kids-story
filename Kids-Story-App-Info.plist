@@ -13,5 +13,7 @@
 	</dict>
 	<key>OpenAIApiKey</key>
 	<string>$(OPENAI_API_KEY)</string>
+	<key>RevenuecatAIApiKey</key>
+	<string>$(REVENUECAT_API_KEY)</string>
 </dict>
 </plist>

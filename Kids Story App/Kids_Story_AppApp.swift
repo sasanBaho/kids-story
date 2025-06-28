@@ -8,6 +8,7 @@
 import SwiftUI
 import FirebaseCore
 import RevenueCat
+import RevenueCatUI
 
 class AppDelegate: NSObject, UIApplicationDelegate {
   func application(_ application: UIApplication,
@@ -23,8 +24,18 @@ struct Kids_Story_AppApp: App {
     // register app delegate for Firebase setup
      @UIApplicationDelegateAdaptor(AppDelegate.self) var delegate
     
+    private let apiKey: String = {
+        guard let key = Bundle.main.object(
+          forInfoDictionaryKey: "RevenuecatAIApiKey"
+        ) as? String, !key.isEmpty else {
+          fatalError("Missing RevenuecatAIApiKey in Info.plist")
+        }
+        return key
+      }()
+    
     init() {
-        Purchases.configure(withAPIKey: "your_revenuecat_public_sdk_key")
+        Purchases.logLevel = .debug
+        Purchases.configure(withAPIKey: apiKey)
     }
 
     var body: some Scene {

@@ -55,7 +55,6 @@ struct StoryIdeaCard: View {
                                     .padding(.trailing, 10)
                             }
                             
-                            
                             if idea != itemsToShow.last {
                                 Divider()
                             }

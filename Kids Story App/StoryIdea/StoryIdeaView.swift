@@ -50,7 +50,7 @@ struct StoryIdeaView: View {
                         
                         if idx < categories.count - 1 {
                             Divider()
-                                .frame(height: 1)
+                                .frame(height: 0.5)
                                 .background(Color.mainLightGreen)
                         }
                     }

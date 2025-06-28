@@ -27,7 +27,7 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		BECB5E972D6FE7CF0070C018 /* Kids Story App */ = {
+		BEC871912E0E509C00B48908 /* Kids Story App */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = "Kids Story App";
 			sourceTree = "<group>";
@@ -65,7 +65,7 @@
 			isa = PBXGroup;
 			children = (
 				BEF385BD2E0C983500BA083C /* Secrets.xcconfig */,
-				BECB5E972D6FE7CF0070C018 /* Kids Story App */,
+				BEC871912E0E509C00B48908 /* Kids Story App */,
 				BEB303872E075A5700CDD41E /* Frameworks */,
 				BECB5E962D6FE7CF0070C018 /* Products */,
 				BEF385C02E0C992A00BA083C /* Secrets.xcconfig */,
@@ -96,7 +96,7 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				BECB5E972D6FE7CF0070C018 /* Kids Story App */,
+				BEC871912E0E509C00B48908 /* Kids Story App */,
 			);
 			name = "Kids Story App";
 			packageProductDependencies = (

@@ -7,23 +7,29 @@
 
 import SwiftUI
 import AVFAudio
+import RevenueCat
+import RevenueCatUI
 
 struct ReadStoryView: View {
     @Environment(\.dismiss) var dismiss
+    @State var isPremium: Bool = false
     
     @ObservedObject var viewModel: GenerateStoryViewModel
     @StateObject private var audioVM: ReadStoryViewModel
     
-    let storyDescription: String
-    let storyLanguage: String
     @State private var isBookmarked: Bool?
     @State private var storyId: String = ""
+    @State var showPaywall = false
+    
+    let storyDescription: String
+    let storyLanguage: String
         
-    init(viewModel: GenerateStoryViewModel,
-         storyDescription: String,
-         storyLanguage: String,
-         isBookmarked: Bool,
-         storyId: String
+    init(
+        viewModel: GenerateStoryViewModel,
+        storyDescription: String,
+        storyLanguage: String,
+        isBookmarked: Bool,
+        storyId: String
     ) {
         self.viewModel = viewModel
         self.storyDescription = storyDescription
@@ -170,7 +176,12 @@ struct ReadStoryView: View {
                     
                     // PLAY BUTTON
                     Button {
-                        audioVM.togglePlayback()
+                        if isPremium {
+                            audioVM.togglePlayback()
+                        } else {
+                            showPaywall = true
+                        }
+                        
                     } label: {
                         if audioVM.isAudioLoading {
                             ProgressView()
@@ -262,6 +273,19 @@ struct ReadStoryView: View {
             .padding(.horizontal)
             .offset(x: 0, y: -35)
             
+        }
+        .task {
+            do {
+                let customerInfo = try await Purchases.shared.customerInfo()
+                isPremium = customerInfo.entitlements["premium"]?.isActive == true
+            } catch {
+                print(error.localizedDescription)
+            }
+        }
+        .sheet(isPresented: $showPaywall) {
+            PaywallView(
+                displayCloseButton: true
+            )
         }
         .onDisappear {
             audioVM.stopAudio()

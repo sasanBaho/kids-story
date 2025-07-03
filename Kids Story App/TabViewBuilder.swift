@@ -13,22 +13,23 @@ struct TabViewBuilder: View {
     @State private var selectedPrompt = ""
     @State private var selectedCategory: CategoryName = .adventure
     @StateObject private var myStoriesViewModel = MyStoriesViewModel()
+    @Binding var isSubscribed: Bool
     
     var body: some View {
         VStack(spacing: 0) {
             ZStack {
                 switch selectedTab {
                 case 0:
-                    GenerateStoryView(initialPrompt: selectedPrompt, selectedTab: $selectedTab, categoryName: selectedCategory)
+                    GenerateStoryView(initialPrompt: selectedPrompt, selectedTab: $selectedTab, categoryName: selectedCategory, isSubscribed: $isSubscribed)
 
                 case 1:
-                    MyStoriesView(viewModel: myStoriesViewModel, selectedTab: $selectedTab)
+                    MyStoriesView(viewModel: myStoriesViewModel, selectedTab: $selectedTab, isSubscribed: $isSubscribed)
                 case 2:
                     StoryIdeaView(selectedTab: $selectedTab, selectedPrompt: $selectedPrompt, selectedCategory: $selectedCategory)
                 case 3:
-                    SettingView()
+                    SettingView(isSubscribed: $isSubscribed)
                 default:
-                    GenerateStoryView(initialPrompt: selectedPrompt, selectedTab: $selectedTab, categoryName: selectedCategory)
+                    GenerateStoryView(initialPrompt: selectedPrompt, selectedTab: $selectedTab, categoryName: selectedCategory, isSubscribed: $isSubscribed)
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -48,7 +49,7 @@ struct TabViewBuilder: View {
             .padding(.horizontal)
             .background(Color.white)
             .overlay(
-                Divider().frame(height: 1).background(.mainDarkGrey),
+                Divider().frame(height: 0.5).background(.mainDarkGrey),
                 alignment: .top
             )
         }
@@ -83,5 +84,5 @@ struct TabButton: View {
 }
 
 #Preview {
-    TabViewBuilder()
+    TabViewBuilder(isSubscribed: .constant(false))
 }

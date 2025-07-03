@@ -10,10 +10,12 @@ import SwiftUI
 struct MyStoriesView: View {
     @ObservedObject var viewModel: MyStoriesViewModel
     @Binding var selectedTab: Int
+    @Binding var isSubscribed: Bool
+    
     @State private var showStoryView = false
     @State private var selectedStory: StoryModel? = nil
     
-    var selectedVoice: OpenAITTS.VoiceType = .shimmer
+    var selectedVoice: OpenAITTS.VoiceType = .nova
     
     var body: some View {
         NavigationStack {
@@ -91,7 +93,8 @@ struct MyStoriesView: View {
                 storyDescription: story.description,
                 storyLanguage: story.language,
                 isBookmarked: true,
-                storyId: story.storyId
+                storyId: story.storyId,
+                isSubscribed: $isSubscribed
             )
             .presentationDetents([.fraction(1.0)])
             .presentationDragIndicator(.visible)
@@ -125,8 +128,4 @@ struct MyStoriesView: View {
         }
     }
 
-}
-
-#Preview {
-    MyStoriesView(viewModel: MyStoriesViewModel(), selectedTab: .constant(1))
 }

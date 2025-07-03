@@ -178,7 +178,7 @@ class ReadStoryViewModel: NSObject, ObservableObject {
             }
             bgmPlayer = try AVAudioPlayer(contentsOf: audioURL)
             bgmPlayer?.numberOfLoops = -1 // loop forever
-            bgmPlayer?.volume = 0.1
+            bgmPlayer?.volume = 0.08
             bgmPlayer?.prepareToPlay()
             bgmPlayer?.play()
             isPlayingBGM = true

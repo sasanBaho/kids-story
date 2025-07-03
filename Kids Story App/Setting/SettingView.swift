@@ -6,22 +6,31 @@
 //
 
 import SwiftUI
+import RevenueCat
+import RevenueCatUI
 
 import SwiftUI
 
 struct SettingView: View {
+    
+    @Binding var isSubscribed: Bool
+    
+    @State var showPaywall = false
 
     var body: some View {
         NavigationStack {
             VStack {
                 Form {
-                    // MARK: - Subscription
-                    Section(header:
-                                Text("Account")
-                        .foregroundStyle(.mainPurple)
-                    ) {
-                        NavigationLink("Subscribe") {
-                            // Navigate to SubscribeView()
+                    
+                    if !isSubscribed {
+                        // MARK: - Subscription
+                        Section(header:
+                                    Text("Account")
+                            .foregroundStyle(.mainPurple)
+                        ) {
+                            Button ("Upgrade for unlimited audio"){
+                                showPaywall = true
+                            }
                         }
                     }
                     
@@ -46,6 +55,11 @@ struct SettingView: View {
                 }
             }
             .navigationTitle("Setting")
+        }
+        .sheet(isPresented: $showPaywall) {
+            PaywallView(
+                displayCloseButton: true
+            )
         }
     }
 }

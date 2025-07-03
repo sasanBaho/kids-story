@@ -22,7 +22,9 @@ class AppDelegate: NSObject, UIApplicationDelegate {
 @main
 struct Kids_Story_AppApp: App {
     // register app delegate for Firebase setup
-     @UIApplicationDelegateAdaptor(AppDelegate.self) var delegate
+    @UIApplicationDelegateAdaptor(AppDelegate.self) var delegate
+    
+    @StateObject private var subscriptionManager = SubscriptionManager()
     
     private let apiKey: String = {
         guard let key = Bundle.main.object(
@@ -36,11 +38,15 @@ struct Kids_Story_AppApp: App {
     init() {
         Purchases.logLevel = .debug
         Purchases.configure(withAPIKey: apiKey)
+        
+        UserDefaults.standard.register(defaults: [
+          "useKidsName": true
+        ])
     }
 
     var body: some Scene {
         WindowGroup {
-            TabViewBuilder()
+            TabViewBuilder(isSubscribed: $subscriptionManager.isSubscribed)
         }
     }
 }

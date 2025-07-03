@@ -12,14 +12,20 @@ import RevenueCatUI
 
 struct ReadStoryView: View {
     @Environment(\.dismiss) var dismiss
-    @State var isPremium: Bool = false
+    @Binding var isSubscribed: Bool
     
     @ObservedObject var viewModel: GenerateStoryViewModel
     @StateObject private var audioVM: ReadStoryViewModel
+    @StateObject private var rewardedViewModel = RewardedViewModel()
     
     @State private var isBookmarked: Bool?
     @State private var storyId: String = ""
     @State var showPaywall = false
+    @State private var hasWatchedAd = false
+    
+    var canPlay: Bool {
+      isSubscribed || hasWatchedAd
+    }
     
     let storyDescription: String
     let storyLanguage: String
@@ -29,12 +35,14 @@ struct ReadStoryView: View {
         storyDescription: String,
         storyLanguage: String,
         isBookmarked: Bool,
-        storyId: String
+        storyId: String,
+        isSubscribed: Binding<Bool>
     ) {
         self.viewModel = viewModel
         self.storyDescription = storyDescription
         self.storyLanguage = storyLanguage
         self.storyId = storyId
+        self._isSubscribed = isSubscribed
         // initialize audioVM with the title/text that will be populated
         _isBookmarked   = State(initialValue: isBookmarked)
         _audioVM = StateObject(wrappedValue: ReadStoryViewModel(storyVM: viewModel))
@@ -176,10 +184,14 @@ struct ReadStoryView: View {
                     
                     // PLAY BUTTON
                     Button {
-                        if isPremium {
+                        if canPlay {
                             audioVM.togglePlayback()
                         } else {
-                            showPaywall = true
+                            rewardedViewModel.showAd {
+                                hasWatchedAd = true
+                                audioVM.togglePlayback()
+                            }
+                            //showPaywall = true
                         }
                         
                     } label: {
@@ -274,13 +286,8 @@ struct ReadStoryView: View {
             .offset(x: 0, y: -35)
             
         }
-        .task {
-            do {
-                let customerInfo = try await Purchases.shared.customerInfo()
-                isPremium = customerInfo.entitlements["premium"]?.isActive == true
-            } catch {
-                print(error.localizedDescription)
-            }
+        .onAppear {
+            Task(priority: .high) { await rewardedViewModel.loadAd() }
         }
         .sheet(isPresented: $showPaywall) {
             PaywallView(
@@ -289,6 +296,8 @@ struct ReadStoryView: View {
         }
         .onDisappear {
             audioVM.stopAudio()
+            audioVM.stopBackgroundMusic()
+            hasWatchedAd = false
         }
     }
 }

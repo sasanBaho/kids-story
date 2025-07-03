@@ -18,16 +18,18 @@ struct GenerateStoryView: View {
     @State private var navigateToStoryIdea = false
     
     @Binding var selectedTab: Int
+    @Binding var isSubscribed: Bool
     
     @StateObject var viewModel = GenerateStoryViewModel()
     @StateObject private var storyGenerator = StoryGenerator()
     
     @AppStorage("hasLaunchedBefore") private var hasLaunchedBefore = false
     
-    init(initialPrompt: String, selectedTab: Binding<Int>, categoryName: CategoryName) {
+    init(initialPrompt: String, selectedTab: Binding<Int>, categoryName: CategoryName, isSubscribed: Binding<Bool>) {
         self.initialPrompt = initialPrompt
         self.categoryName = categoryName
         self._selectedTab = selectedTab
+        self._isSubscribed = isSubscribed
         
         let generator = StoryGenerator()
         generator.storyDescription = initialPrompt
@@ -141,11 +143,13 @@ struct GenerateStoryView: View {
                 }
             }
             .sheet(isPresented: $viewModel.showReadingView) {
-                ReadStoryView(viewModel: viewModel,
-                              storyDescription: storyGenerator.storyDescription,
-                              storyLanguage: storyGenerator.language.displayName,
-                              isBookmarked: false,
-                              storyId: ""
+                ReadStoryView(
+                    viewModel: viewModel,
+                    storyDescription: storyGenerator.storyDescription,
+                    storyLanguage: storyGenerator.language.displayName,
+                    isBookmarked: false,
+                    storyId: "",
+                    isSubscribed: $isSubscribed
                 )
                 .presentationDetents([.fraction(1.0)])
                 .presentationDragIndicator(.visible)

@@ -6,13 +6,20 @@
 //
 
 import SwiftUI
+import UIKit
 
-struct ShareSheet: View {
-    var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+struct ShareSheet: UIViewControllerRepresentable {
+    let items: [Any]
+    let excludedActivityTypes: [UIActivity.ActivityType]? = nil
+
+    func makeUIViewController(context: Context) -> UIActivityViewController {
+        let controller = UIActivityViewController(
+            activityItems: items,
+            applicationActivities: nil
+        )
+        controller.excludedActivityTypes = excludedActivityTypes
+        return controller
     }
-}
 
-#Preview {
-    ShareSheet()
+    func updateUIViewController(_ uiViewController: UIActivityViewController, context: Context) {}
 }

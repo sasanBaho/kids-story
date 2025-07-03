@@ -27,7 +27,6 @@ class ReadStoryViewModel: NSObject, ObservableObject {
     // MARK: Dependencies
     private unowned let storyVM: GenerateStoryViewModel
     
-    @Published var bgMusic: BGMusicType = .Amberlight
     @Published var generatedStory = ""
     @Published var errorMessage: String?
     @Published var fontSize: CGFloat = 18
@@ -41,6 +40,10 @@ class ReadStoryViewModel: NSObject, ObservableObject {
     @Published var audioProgress: Double = 0.0
     @Published var audioDuration: Double = 0.0
     @Published var playerReady = false
+    @Published var bgMusic: BGMusicType {
+        didSet { UserDefaults.standard.set(bgMusic.rawValue, forKey: "bgMusic") }
+    }
+    
     
     // MARK: - Private Properties
     private let openAITTS = OpenAITTS()
@@ -54,6 +57,8 @@ class ReadStoryViewModel: NSObject, ObservableObject {
     
     init(storyVM: GenerateStoryViewModel) {
         self.storyVM = storyVM
+        self.bgMusic = BGMusicType(rawValue: UserDefaults.standard.string(forKey: "bgMusic") ?? BGMusicType.Shindao.rawValue) ?? .Reverie
+
         super.init()
         try? audioSession.setCategory(.playback, mode: .default)
         try? audioSession.setActive(true)
@@ -270,8 +275,6 @@ class ReadStoryViewModel: NSObject, ObservableObject {
 
         RunLoop.main.add(playbackTimer!, forMode: .common)
     }
-
-
 
     private func stopProgressTimer() {
         playbackTimer?.invalidate()

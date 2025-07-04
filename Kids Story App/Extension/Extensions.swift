@@ -28,3 +28,12 @@ extension Double {
         return String(format: "%d:%02d", minutes, seconds)
     }
 }
+
+extension Bundle {
+    var isDevBuild: Bool {
+        if let raw = object(forInfoDictionaryKey: "ShowAdminPanel") as? String {
+            return raw.caseInsensitiveCompare("YES") == .orderedSame
+        }
+        return false
+    }
+}

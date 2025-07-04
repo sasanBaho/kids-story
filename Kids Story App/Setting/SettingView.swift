@@ -12,16 +12,17 @@ import RevenueCatUI
 import SwiftUI
 
 struct SettingView: View {
+    @AppStorage("hasSeenOnboarding") private var hasSeenOnboarding = false
     
     @Binding var isSubscribed: Bool
     
     @State var showPaywall = false
+    @State var showAdminPanel = false
 
     var body: some View {
         NavigationStack {
             VStack {
                 Form {
-                    
                     if !isSubscribed {
                         // MARK: - Subscription
                         Section(header:
@@ -55,11 +56,22 @@ struct SettingView: View {
                 }
             }
             .navigationTitle("Setting")
+            .navigationBarItems(trailing: Bundle.main.isDevBuild ? Button(action: {
+                showAdminPanel = true
+            }, label: {
+                Image(systemName: "gearshape.fill")
+                    .foregroundColor(.mainDarkGrey)
+            }) : nil
+            )
         }
         .sheet(isPresented: $showPaywall) {
             PaywallView(
                 displayCloseButton: true
             )
         }
+        .sheet(isPresented: $showAdminPanel) {
+            AdminView(isSubscribed: $isSubscribed)
+        }
     }
+
 }

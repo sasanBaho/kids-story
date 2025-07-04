@@ -19,26 +19,6 @@ struct OnboardingPage: Identifiable {
 struct OnboardingPageView: View {
     let page: OnboardingPage
     
-    @State var minGrowth = 6
-    var minGrowthProxy: Binding<Double>{
-        Binding<Double>(get: {
-            return Double(minGrowth)
-        }, set: {
-            minGrowth = Int($0.rounded())
-        })
-    }
-    
-    @State var edges = 8
-    var edgesProxy: Binding<Double>{
-        Binding<Double>(get: {
-            return Double(edges)
-        }, set: {
-            edges = Int($0.rounded())
-        })
-    }
-    
-    @State var blobVector1 = AnimatableCGPointVector.zero
-    @State var blobVector2 = AnimatableCGPointVector.zero
     var body: some View {
         VStack(spacing: 30) {
             Spacer()
@@ -47,29 +27,17 @@ struct OnboardingPageView: View {
                 .font(.ArialRoundedBold(size: 28))
                 .fontWeight(.bold)
                 .multilineTextAlignment(.center)
-                .padding()
+                .padding(.horizontal, 40)
+                .padding(.top, 40)
+                .foregroundStyle(.primary)
             
             // Shapes
             ZStack {
-                let shape1 = BlobShape(controlPoints: blobVector1)
-                let shape2 = BlobShape(controlPoints: blobVector2)
-                
-                shape1
-                    .fill(Color.yellow.opacity(0.5))
-                    .overlay( // overlay the shape with the same shape to create outline
-                        shape1
-                            .stroke(Color.yellow, lineWidth: 0)
-                    )
-                shape2
-                    .fill(Color.orange.opacity(0.5))
-                    .overlay( // overlay the shape with the same shape to create outline
-                        shape2
-                            .stroke(Color.orange, lineWidth: 0)
-                    )
+                Blobs()
                 
                 Image(page.imageName)
                     .resizable()
-                    .frame(width: 190, height: 190)
+                    .frame(width: 240, height: 240)
             }
             .aspectRatio(1, contentMode: .fit)
             
@@ -81,11 +49,6 @@ struct OnboardingPageView: View {
                 .padding(.bottom, 40)
             
             Spacer()
-        }
-        .onAppear {
-            blobVector1 = BlobShape.createPoints(minGrowth: minGrowth, edges: edges)
-            blobVector2 = BlobShape.createPoints(minGrowth: minGrowth, edges: edges)
-            
         }
     }
 }

@@ -16,7 +16,7 @@ extension CGPoint {
 
 
 struct BlobShape: Shape {
-    static let size = CGFloat(300)
+    static let size = CGFloat(340)
     
     var controlPoints: AnimatableCGPointVector
 

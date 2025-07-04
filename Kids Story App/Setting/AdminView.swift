@@ -20,7 +20,7 @@ struct AdminView: View {
                 Text("Admin Panel")
                     .font(.title3)
                     .fontWeight(.bold)
-                    .foregroundColor(.mainPurple)
+                    .foregroundStyle(.mainBlue)
                 
                 Spacer()
                 

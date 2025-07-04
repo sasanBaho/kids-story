@@ -16,25 +16,25 @@ struct OnboardingView: View {
         OnboardingPage(
             id: 0,
             imageName: "boy-reading-book1",
-            title: "Your child’s name in every adventure!",
-            subtitle: "Your child’s name in every adventure!"
+            title: "Create a personalized stories where your child is hero",
+            subtitle: "Turn everyday moments—like Kevin didn't like to share his toys with his friends but one day ... —into a magical, personalized adventure."
         ),
         OnboardingPage(
             id: 1,
-            imageName: "boy-reading-book",
-            title: "Personalize Your Stories",
-            subtitle: "Enter their name, age and favorite themes to make each tale unique."
+            imageName: "languages",
+            title: "Stories in 20+ Languages",
+            subtitle: "Perfect for bilingual families or kids discovering a new language through fun, narrated tales."
         ),
         OnboardingPage(
             id: 2,
-            imageName: "girl-reading-book",
-            title: "Discover Features",
-            subtitle: "20+ languages, fun narration voices, and background music to spark imagination."
+            imageName: "idea-categories",
+            title: "Endless Story Ideas",
+            subtitle: "Browse themed categories \nSave your child’s favorite story to listen to at bedtime!"
         )
     ]
     
     init() {
-        UIPageControl.appearance().currentPageIndicatorTintColor = .orange
+        UIPageControl.appearance().currentPageIndicatorTintColor = .mainLightGreen
         UIPageControl.appearance().pageIndicatorTintColor       = .gray
     }
 
@@ -59,7 +59,8 @@ struct OnboardingView: View {
                         hasSeenOnboarding = true
                     }
                     .padding(.trailing)
-                    .foregroundStyle(.mainDarkGrey)
+                    .foregroundStyle(.mainLightGreen)
+                    .font(.ArialRoundedBold(size: 14))
                 }
                 
                 Spacer()
@@ -72,10 +73,11 @@ struct OnboardingView: View {
                                     .font(.title2)
                             } else {
                                 Text("Get Started")
-                                    .font(.headline)
+                                    .font(.ArialRoundedBold(size: 14))
+                                    .underline()
                             }
                         }
-                        .foregroundColor(.mainDarkGrey)
+                        .foregroundStyle(.mainBlue)
                 }
 
             }

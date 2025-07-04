@@ -14,7 +14,7 @@ struct StoryTimeSelector: View {
         HStack {
             Text("Story time:")
                 .font(.ArialRoundedBold(size: 16))
-                .foregroundColor(.mainDarkGrey)
+                .foregroundStyle(.mainDarkGrey)
                 .frame(minWidth:115, alignment: .leading)
             
             Spacer()
@@ -26,7 +26,7 @@ struct StoryTimeSelector: View {
                     .font(.ArialRoundedBold(size: 16))
                     .padding(6)
                     .frame(maxWidth: .infinity)
-                    .background(isSelected ? Color.mainPurple : Color.mainLightGrey)
+                    .background(isSelected ? Color.mainBlue : Color.mainLightGrey)
                     .foregroundStyle(Color.white)
                     .cornerRadius(18)
                     .onTapGesture {

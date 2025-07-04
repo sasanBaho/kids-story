@@ -52,9 +52,9 @@ struct ReadStoryView: View {
     
     var fontSizeSelector: some View {
         HStack {
-            Text("A").font(.system(size: 16)).foregroundColor(.black.opacity(0.7))
+            Text("A").font(.system(size: 16)).foregroundStyle(.black.opacity(0.7))
             Slider(value: $audioVM.fontSize, in: 16...24, step: 4).tint(.mainLightGreen).frame(width: 70)
-            Text("A").font(.system(size: 24)).foregroundColor(.black.opacity(0.7))
+            Text("A").font(.system(size: 24)).foregroundStyle(.black.opacity(0.7))
         }
         .frame(maxWidth: 120)
     }
@@ -106,7 +106,7 @@ struct ReadStoryView: View {
                 // STORY TITLE
                 Text(viewModel.storyTitle)
                     .font(.ArialRoundedBold(size: 24))
-                    .foregroundStyle(Color.mainPurple)
+                    .foregroundStyle(Color.mainBlue)
                     .fontWeight(.bold)
                     .padding(.top, 10)
                     .padding(.horizontal, 30)
@@ -139,7 +139,7 @@ struct ReadStoryView: View {
             // Bottom Controls
             ZStack {
                 RoundedRectangle(cornerRadius: 10)
-                    .fill(.mainPurple)
+                    .fill(.mainBlue)
                     .frame(maxWidth: .infinity, maxHeight: 50)
                 
                 HStack {
@@ -164,7 +164,7 @@ struct ReadStoryView: View {
                     } label: {
                         Image(systemName: "music.note")
                             .font(.system(size: 28))
-                            .foregroundColor(.white)
+                            .foregroundStyle(.white)
                     }
                     .padding(.leading, 15)
                     .padding(.trailing, 5)
@@ -179,7 +179,7 @@ struct ReadStoryView: View {
                     }) {
                         Image(systemName: audioVM.isPlayingBGM ? "speaker.wave.2.fill" : "speaker.slash.fill")
                             .font(.system(size: 28))
-                            .foregroundColor(.white)
+                            .foregroundStyle(.white)
                     }
                     
                     Spacer()
@@ -216,7 +216,7 @@ struct ReadStoryView: View {
                         shareStory()
                     }) {
                         Image(systemName: "arrowshape.turn.up.right")
-                            .foregroundColor(.white)
+                            .foregroundStyle(.white)
                             .font(.system(size: 28))
                     }
                     
@@ -254,7 +254,7 @@ struct ReadStoryView: View {
                     {
                         Image(systemName: isBookmarked ?? false ? "bookmark.fill" : "bookmark")
                             .font(.system(size: 25))
-                            .foregroundColor(.white)
+                            .foregroundStyle(.white)
                     }
                     .padding(.trailing, 15)
                     .padding(.leading, 5)
@@ -278,11 +278,11 @@ struct ReadStoryView: View {
                 HStack {
                     Text(audioVM.audioProgress.formattedTime)
                         .font(.caption)
-                        .foregroundColor(.gray)
+                        .foregroundStyle(.gray)
                     Spacer()
                     Text(audioVM.audioDuration.formattedTime)
                         .font(.caption)
-                        .foregroundColor(.gray)
+                        .foregroundStyle(.gray)
                 }
                 .padding(.horizontal, 5)
             }

@@ -13,7 +13,7 @@ struct NoStoryView: View {
     var body: some View {
         Text("You don't have any saved story.")
             .font(.title2)
-            .foregroundColor(.gray)
+            .foregroundStyle(.gray)
             .padding()
         
         Button(action: {
@@ -22,7 +22,7 @@ struct NoStoryView: View {
             }
         }) {
             Text("Create your own story")
-                .foregroundColor(.blue)
+                .foregroundStyle(.blue)
                 .underline()
                 .padding()
         }
@@ -33,7 +33,7 @@ struct NoStoryView: View {
             }
         }) {
             Text("Get some story ideas")
-                .foregroundColor(.blue)
+                .foregroundStyle(.blue)
                 .underline()
                 .padding()
         }

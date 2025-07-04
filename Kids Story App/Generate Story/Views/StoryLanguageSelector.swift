@@ -14,7 +14,7 @@ struct StoryLanguageSelector: View {
         HStack {
             Text("Story language:")
                 .font(.ArialRoundedBold(size: 16))
-                .foregroundColor(.mainDarkGrey)
+                .foregroundStyle(.mainDarkGrey)
             
             Spacer()
             
@@ -31,9 +31,9 @@ struct StoryLanguageSelector: View {
                 HStack {
                     Text(storyGenerator.language.displayName)
                         .font(.ArialRoundedBold(size: 16))
-                        .foregroundColor(.mainPurple)
+                        .foregroundStyle(.mainBlue)
                     Image(systemName: "chevron.down")
-                        .foregroundColor(.mainPurple)
+                        .foregroundStyle(.mainBlue)
                         .font(.ArialRoundedBold(size: 20))
                 }
                 .cornerRadius(8)

@@ -86,9 +86,9 @@ struct GenerateStoryView: View {
                         RoundedButton(
                             title: "Get story ideas!",
                             backgroundColor: .clear,
-                            borderColor: .mainDarkGrey,
+                            borderColor: .mainLightGreen,
                             borderWidth: 2,
-                            textColor: .mainDarkGrey
+                            textColor: .mainLightGreen
                         ) {
                             selectedTab = 2
                         }
@@ -99,7 +99,7 @@ struct GenerateStoryView: View {
                             }) {
                                 Text("Enter your kids info")
                                     .font(.ArialRoundedBold(size: 16))
-                                    .foregroundColor(.mainBlue)
+                                    .foregroundStyle(.mainBlue)
                                     .underline()
                                     .padding()
                             }

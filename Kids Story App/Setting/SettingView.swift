@@ -27,7 +27,7 @@ struct SettingView: View {
                         // MARK: - Subscription
                         Section(header:
                                     Text("Account")
-                            .foregroundStyle(.mainPurple)
+                            .foregroundStyle(.mainBlue)
                         ) {
                             Button ("Upgrade for unlimited audio"){
                                 showPaywall = true
@@ -38,7 +38,7 @@ struct SettingView: View {
                     // MARK: - App Info
                     Section(header:
                                 Text("Information")
-                        .foregroundStyle(.mainPurple)
+                        .foregroundStyle(.mainBlue)
                     ) {
                         NavigationLink("Terms and Conditions") {
                             // Navigate to TermsView()
@@ -60,7 +60,7 @@ struct SettingView: View {
                 showAdminPanel = true
             }, label: {
                 Image(systemName: "gearshape.fill")
-                    .foregroundColor(.mainDarkGrey)
+                    .foregroundStyle(.mainDarkGrey)
             }) : nil
             )
         }

@@ -14,13 +14,13 @@ struct KidName: View {
         HStack {
             Text("Kid's name:")
                 .font(.ArialRoundedBold(size: 16))
-                .foregroundColor(.mainDarkGrey)
+                .foregroundStyle(.mainDarkGrey)
             
             Spacer()
             
             Text(storyGenerator.kidsName)
                 .font(.ArialRoundedBold(size: 16))
-                .foregroundColor(.mainPurple)
+                .foregroundStyle(.mainBlue)
                 .underline()
         }
     }

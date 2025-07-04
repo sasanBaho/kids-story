@@ -34,13 +34,13 @@ struct RoundedButton: View {
                         
                         Text(title)
                             .font(.ArialRoundedBold(size: titleSize ?? 18))
-                            .foregroundColor(textColor)
+                            .foregroundStyle(textColor)
                             .frame(minHeight: 40)
                             .padding(.horizontal)
                         
                         if let icon {
                             Image(systemName: icon)
-                                .foregroundColor(textColor)
+                                .foregroundStyle(textColor)
                                 .font(.system(size: 16))
                         }
                     }

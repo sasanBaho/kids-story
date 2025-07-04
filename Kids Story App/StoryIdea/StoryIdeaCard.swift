@@ -29,7 +29,7 @@ struct StoryIdeaCard: View {
                 
                 Text((category.name.displayName) + ":")
                     .font(.ArialRoundedBold(size: 18))
-                    .foregroundStyle(.mainPurple)
+                    .foregroundStyle(.mainBlue)
                 
                 Spacer()
             }
@@ -88,7 +88,7 @@ struct StoryIdeaCard: View {
                                         
                                     Image(systemName: isExpanded ? "chevron.up" : "chevron.down")
                                 }
-                                .foregroundColor(.mainPurple)
+                                .foregroundStyle(.mainBlue)
                                 .font(.ArialRounded(size: 14))
                                 .padding(.vertical, 10)
                             }

@@ -22,7 +22,7 @@ struct StoryIdeaInput: View {
                     .fontWidth(.condensed)
                     .fontWeight(.regular)
                     .padding(.top, 5)
-                    .foregroundColor(.mainBlue)
+                    .foregroundStyle(.mainBlue)
                     .padding(.leading, animate ? 5 : -5)
                     .opacity(animate ? 1 : 0.2)
                     .onAppear {
@@ -36,7 +36,7 @@ struct StoryIdeaInput: View {
             
             ZStack(alignment: .topLeading) {
                 TextEditor(text: $storyGenerator.storyDescription)
-                    .foregroundColor(.black.opacity(0.8))
+                    .foregroundStyle(.black.opacity(0.8))
                     .font(.ArialRoundedBold(size: 16))
                     .frame(height: 120)
                     .cornerRadius(12)
@@ -54,7 +54,7 @@ struct StoryIdeaInput: View {
                 if storyGenerator.storyDescription.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
                     Text("e.g., A brave girl exploring a magical forest")
                         .font(.ArialRoundedBold(size: 14))
-                        .foregroundColor(.gray.opacity(0.4))
+                        .foregroundStyle(.gray.opacity(0.4))
                         .padding(.top, 8)
                         .padding(.leading, 8)
                         .onTapGesture {

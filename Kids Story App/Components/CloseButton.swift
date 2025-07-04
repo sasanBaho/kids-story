@@ -11,13 +11,13 @@ struct CloseButton: View {
     var action: () -> Void
     var icon: String = "xmark.circle.fill"
     var size: CGFloat = 24
-    var color: Color = .mainPurple
+    var color: Color = .mainBlue
 
     var body: some View {
         Button(action: action) {
             Image(systemName: icon)
                 .font(.system(size: size))
-                .foregroundColor(color)
+                .foregroundStyle(color)
         }
         .buttonStyle(PlainButtonStyle()) // To avoid default button styling
     }

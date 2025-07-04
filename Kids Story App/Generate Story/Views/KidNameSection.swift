@@ -15,7 +15,7 @@ struct KidNameSection: View {
             HStack {
                 Text("Your Kid's Name:")
                     .font(.ArialRoundedBold(size: 17))
-                    .foregroundColor(.mainDarkGrey)
+                    .foregroundStyle(.mainDarkGrey)
                 
                 Spacer()
                 
@@ -23,7 +23,7 @@ struct KidNameSection: View {
                     .font(.ArialRoundedBold(size: 14))
                     .frame(height: 40)
                     .padding(.horizontal, 5)
-                    .foregroundStyle(.mainPurple)
+                    .foregroundStyle(.mainBlue)
                     .background(Color.white.opacity(0))
                     .cornerRadius(18)
                     .disabled(!storyGenerator.useKidsName)
@@ -31,7 +31,7 @@ struct KidNameSection: View {
                         Rectangle()
                             .frame(height: 1)
                             .background(.white)
-                            .border(.mainPurple)
+                            .border(.mainBlue)
                             .padding(.top, 38),
                         alignment: .bottom
                     )

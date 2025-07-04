@@ -24,6 +24,8 @@ struct Kids_Story_AppApp: App {
     // register app delegate for Firebase setup
     @UIApplicationDelegateAdaptor(AppDelegate.self) var delegate
     
+    @AppStorage("hasSeenOnboarding") private var hasSeenOnboarding: Bool = false
+    
     @StateObject private var subscriptionManager = SubscriptionManager()
     
     private let apiKey: String = {
@@ -46,7 +48,11 @@ struct Kids_Story_AppApp: App {
 
     var body: some Scene {
         WindowGroup {
-            TabViewBuilder(isSubscribed: $subscriptionManager.isSubscribed)
+            if hasSeenOnboarding {
+                TabViewBuilder(isSubscribed: $subscriptionManager.isSubscribed)
+            } else {
+                OnboardingView()
+            }
         }
     }
 }

@@ -38,7 +38,6 @@ struct Kids_Story_AppApp: App {
       }()
     
     init() {
-        Purchases.logLevel = .debug
         Purchases.configure(withAPIKey: apiKey)
         
         UserDefaults.standard.register(defaults: [

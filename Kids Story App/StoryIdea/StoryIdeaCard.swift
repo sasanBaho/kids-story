@@ -51,8 +51,8 @@ struct StoryIdeaCard: View {
                                 
                                 Image(systemName: "play.square")
                                     .font(.system(size: 20))
-                                    .opacity(0.4)
                                     .padding(.trailing, 10)
+                                    .foregroundStyle(.mainLightGreen)
                             }
                             
                             if idea != itemsToShow.last {
@@ -88,7 +88,7 @@ struct StoryIdeaCard: View {
                                         
                                     Image(systemName: isExpanded ? "chevron.up" : "chevron.down")
                                 }
-                                .foregroundStyle(.mainBlue)
+                                .foregroundStyle(.mainLightGrey)
                                 .font(.ArialRounded(size: 14))
                                 .padding(.vertical, 10)
                             }

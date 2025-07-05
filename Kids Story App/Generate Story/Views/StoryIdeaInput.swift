@@ -34,7 +34,7 @@ struct StoryIdeaInput: View {
                 Spacer()
             }
             
-            ZStack(alignment: .topLeading) {
+            ZStack(alignment: .topLeading) {                
                 TextEditor(text: $storyGenerator.storyDescription)
                     .foregroundStyle(.black.opacity(0.8))
                     .font(.ArialRoundedBold(size: 16))
@@ -46,7 +46,7 @@ struct StoryIdeaInput: View {
                     .focused($isTextEditorFocused)
                     .overlay(
                         RoundedRectangle(cornerRadius: 12)
-                            .stroke(Color.mainDarkGrey, lineWidth: 1.5)
+                            .stroke(Color.mainDarkGrey.opacity(0.8), lineWidth: 1.5)
                     )
                     .opacity(animate ? 1 : 0)
 

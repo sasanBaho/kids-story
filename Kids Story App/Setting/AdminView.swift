@@ -10,7 +10,6 @@ import SwiftUI
 struct AdminView: View {
     @Environment(\.dismiss) var dismiss
     @AppStorage("hasSeenOnboarding") private var hasSeenOnboarding = false
-    @Binding var isSubscribed: Bool
     
     var body: some View {
         VStack {
@@ -34,10 +33,6 @@ struct AdminView: View {
                 
                 Button("Show Onboarding", action: {
                     hasSeenOnboarding = false
-                })
-                
-                Button("Unsubscribe user", action: {
-                    isSubscribed = false
                 })
                 
             }

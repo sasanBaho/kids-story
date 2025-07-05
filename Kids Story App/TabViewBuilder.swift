@@ -27,7 +27,7 @@ struct TabViewBuilder: View {
                 case 2:
                     StoryIdeaView(selectedTab: $selectedTab, selectedPrompt: $selectedPrompt, selectedCategory: $selectedCategory)
                 case 3:
-                    SettingView(isSubscribed: $isSubscribed)
+                    SettingView(isSubscribed: isSubscribed)
                 default:
                     GenerateStoryView(initialPrompt: selectedPrompt, selectedTab: $selectedTab, categoryName: selectedCategory, isSubscribed: $isSubscribed)
                 }

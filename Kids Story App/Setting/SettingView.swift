@@ -14,7 +14,7 @@ import SwiftUI
 struct SettingView: View {
     @AppStorage("hasSeenOnboarding") private var hasSeenOnboarding = false
     
-    @Binding var isSubscribed: Bool
+    @State var isSubscribed: Bool
     
     @State var showPaywall = false
     @State var showAdminPanel = false
@@ -23,7 +23,8 @@ struct SettingView: View {
         NavigationStack {
             VStack {
                 Form {
-                    if !isSubscribed {
+                    /// TODO: uncomment this in release version
+                    //if !isSubscribed {
                         // MARK: - Subscription
                         Section(header:
                                     Text("Account")
@@ -33,7 +34,7 @@ struct SettingView: View {
                                 showPaywall = true
                             }
                         }
-                    }
+                   // }
                     
                     // MARK: - App Info
                     Section(header:
@@ -70,7 +71,7 @@ struct SettingView: View {
             )
         }
         .sheet(isPresented: $showAdminPanel) {
-            AdminView(isSubscribed: $isSubscribed)
+            AdminView()
         }
     }
 

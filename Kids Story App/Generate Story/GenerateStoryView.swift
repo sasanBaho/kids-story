@@ -46,6 +46,7 @@ struct GenerateStoryView: View {
                     .onTapGesture {
                         viewModel.dismissKeyboard()
                     }
+                
                 VStack(spacing: 0) {
                     
                     VStack(alignment: .leading, spacing: 20) {
@@ -86,9 +87,9 @@ struct GenerateStoryView: View {
                         RoundedButton(
                             title: "Get story ideas!",
                             backgroundColor: .clear,
-                            borderColor: .mainLightGreen,
+                            borderColor: .mainDarkGrey,
                             borderWidth: 2,
-                            textColor: .mainLightGreen
+                            textColor: .mainDarkGrey
                         ) {
                             selectedTab = 2
                         }
@@ -99,7 +100,7 @@ struct GenerateStoryView: View {
                             }) {
                                 Text("Enter your kids info")
                                     .font(.ArialRoundedBold(size: 16))
-                                    .foregroundStyle(.mainBlue)
+                                    .foregroundStyle(.mainGreen)
                                     .underline()
                                     .padding()
                             }
@@ -111,6 +112,7 @@ struct GenerateStoryView: View {
                     .padding(.horizontal, 40)
                     .blur(radius: showConfirmRandomStoryAlert ? 3 : 0)
                     .disabled(showConfirmRandomStoryAlert)
+                    
                 }
                 .frame(maxWidth: .infinity)
                 

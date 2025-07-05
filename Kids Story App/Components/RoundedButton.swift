@@ -22,10 +22,10 @@ struct RoundedButton: View {
             Button(action: action) {
                 ZStack(alignment: .topLeading) {
                     
-                    RoundedRectangle(cornerRadius: 18)
+                    RoundedRectangle(cornerRadius: 14)
                         .fill(backgroundColor)
                         .overlay(
-                            RoundedRectangle(cornerRadius: 18)
+                            RoundedRectangle(cornerRadius: 14)
                                 .stroke(borderColor ?? .clear, lineWidth: borderWidth)
                         )
                         .frame(maxWidth: .infinity, maxHeight: 40)

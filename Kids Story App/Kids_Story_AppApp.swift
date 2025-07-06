@@ -9,6 +9,7 @@ import SwiftUI
 import FirebaseCore
 import RevenueCat
 import RevenueCatUI
+import FirebaseRemoteConfig
 
 class AppDelegate: NSObject, UIApplicationDelegate {
   func application(_ application: UIApplication,
@@ -27,6 +28,9 @@ struct Kids_Story_AppApp: App {
     @AppStorage("hasSeenOnboarding") private var hasSeenOnboarding: Bool = false
     
     @StateObject private var subscriptionManager = SubscriptionManager()
+    
+    // The Remote Config instance
+    @StateObject private var updater = VersionUpdater()
     
     private let apiKey: String = {
         guard let key = Bundle.main.object(
@@ -47,10 +51,14 @@ struct Kids_Story_AppApp: App {
 
     var body: some Scene {
         WindowGroup {
-            if hasSeenOnboarding {
-                TabViewBuilder(isSubscribed: $subscriptionManager.isSubscribed)
+            if updater.needsForceUpdate {
+                    ForceUpdateView()
             } else {
-                OnboardingView()
+                if hasSeenOnboarding {
+                    TabViewBuilder(isSubscribed: $subscriptionManager.isSubscribed)
+                } else {
+                    OnboardingView()
+                }
             }
         }
     }

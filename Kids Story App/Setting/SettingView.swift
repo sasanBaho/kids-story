@@ -23,8 +23,7 @@ struct SettingView: View {
         NavigationStack {
             VStack {
                 Form {
-                    /// TODO: uncomment this in release version
-                    //if !isSubscribed {
+                    if !isSubscribed {
                         // MARK: - Subscription
                         Section(header:
                                     Text("Account")
@@ -34,7 +33,7 @@ struct SettingView: View {
                                 showPaywall = true
                             }
                         }
-                   // }
+                    }
                     
                     // MARK: - App Info
                     Section(header:

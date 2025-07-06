@@ -7,12 +7,20 @@
 
 import SwiftUI
 
-struct ConfirmRandomStoryAlert: View {
+struct ConfirmRandomStoryAlert: View {    
     var onCancel: () -> Void
     var onGetIdeas: () -> Void
 
     var body: some View {
         VStack(spacing: 24) {
+            HStack {
+                Spacer()
+                CloseButton(action: {
+                    onCancel()
+                })
+                .padding(.trailing, 5)
+            }
+            
             Text("You haven’t entered a story idea!\nNeed inspiration? Explore our story ideas!")
                 .font(.ArialRounded(size: 16))
                 .lineSpacing(5)
@@ -21,11 +29,11 @@ struct ConfirmRandomStoryAlert: View {
                 .padding(.horizontal)
 
             HStack(spacing: 0) {
-                RoundedButton(title: "Cancel", backgroundColor: .mainBlue, textColor: .white, titleSize: 14) {
+                RoundedButton(title: "Cancel", backgroundColor: .mainBlue.opacity(0.5), textColor: .black.opacity(0.7), titleSize: 14) {
                     onCancel()
                 }
                 
-                RoundedButton(title: "Get Ideas", backgroundColor: .mainLightGreen.opacity(0.8), textColor: .white, titleSize: 14) {
+                RoundedButton(title: "Get Ideas", backgroundColor: .mainLightGreen.opacity(0.5), textColor: .black.opacity(0.7), titleSize: 14) {
                     onGetIdeas()
                 }
             }

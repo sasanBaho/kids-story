@@ -51,7 +51,7 @@ struct GenerateStoryView: View {
                     
                     VStack(alignment: .leading, spacing: 20) {
                                                 
-                        StoryIdeaInput(storyGenerator: storyGenerator)
+                        StoryIdeaInput(storyGenerator: storyGenerator, selectedTab: $selectedTab)
                         
                         StoryTimeSelector(storyGenerator: storyGenerator)
                         
@@ -81,17 +81,7 @@ struct GenerateStoryView: View {
                                 viewModel.dismissKeyboard()
                             }
                         }
-                        
-                        RoundedButton(
-                            title: "Get story ideas!",
-                            backgroundColor: .clear,
-                            borderColor: .mainDarkGrey,
-                            borderWidth: 2,
-                            textColor: .mainDarkGrey
-                        ) {
-                            selectedTab = 2
-                        }
-                        
+                                                
                         if storyGenerator.kidsName.isEmpty {
                             Button(action: {
                                 showKidInfoPopup = true
@@ -121,9 +111,10 @@ struct GenerateStoryView: View {
                     Blobs(imageName: "girl-reading-book", imageSize: 170)
                         .frame(width: 320, height: 320)
                         .padding(.bottom, 0)
-                        .ignoresSafeArea(edges: .all)
+                        .ignoresSafeArea(.keyboard, edges: .all)
                         .offset(x: 0, y: 100)
                 }
+                .ignoresSafeArea(.keyboard, edges: .all)
                 
                 // Overlay Alert
                 if showConfirmRandomStoryAlert {

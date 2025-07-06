@@ -10,7 +10,7 @@ import SwiftUI
 struct Blobs: View {
     @State var blobVector1 = AnimatableCGPointVector.zero
     @State var blobVector2 = AnimatableCGPointVector.zero
-    var imageName: String
+    var imageName: String = "girl-reading-book"
     var imageSize: CGFloat = 240
     
     @State var minGrowth = 6

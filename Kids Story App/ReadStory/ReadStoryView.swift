@@ -115,9 +115,7 @@ struct ReadStoryView: View {
                 ScrollView {
                     if viewModel.isLoading {
                         // show spinner until the network call finishes
-                        ProgressView()
-                            .progressViewStyle(.circular)
-                            .frame(maxWidth: .infinity, minHeight: 200)
+                        LoadingView()
                     } else {
                         Text(viewModel.storyText)
                             .font(.ArialRounded(size: audioVM.fontSize))

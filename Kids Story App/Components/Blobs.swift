@@ -10,6 +10,8 @@ import SwiftUI
 struct Blobs: View {
     @State var blobVector1 = AnimatableCGPointVector.zero
     @State var blobVector2 = AnimatableCGPointVector.zero
+    var imageName: String
+    var imageSize: CGFloat = 240
     
     @State var minGrowth = 6
     var minGrowthProxy: Binding<Double>{
@@ -46,6 +48,10 @@ struct Blobs: View {
                     shape2
                         .stroke(Color.mainBlue, lineWidth: 0)
                 )
+            
+            Image(imageName)
+                .resizable()
+                .frame(width: imageSize, height: imageSize)
         }
         .onAppear {
             blobVector1 = BlobShape.createPoints(minGrowth: minGrowth, edges: edges)
@@ -54,8 +60,4 @@ struct Blobs: View {
         }
         
     }
-}
-
-#Preview {
-    Blobs()
 }

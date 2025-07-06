@@ -50,9 +50,7 @@ struct GenerateStoryView: View {
                 VStack(spacing: 0) {
                     
                     VStack(alignment: .leading, spacing: 20) {
-                        
-                        Spacer()
-                        
+                                                
                         StoryIdeaInput(storyGenerator: storyGenerator)
                         
                         StoryTimeSelector(storyGenerator: storyGenerator)
@@ -108,13 +106,24 @@ struct GenerateStoryView: View {
                         }
 
                         Spacer()
+                                                
                     }
                     .padding(.horizontal, 40)
+                    .padding(.top, 30)
                     .blur(radius: showConfirmRandomStoryAlert ? 3 : 0)
                     .disabled(showConfirmRandomStoryAlert)
                     
                 }
                 .frame(maxWidth: .infinity)
+                .ignoresSafeArea(edges: .bottom)
+                // overlay your logo at the very top, independent of the VStack
+                .overlay(alignment: .bottom) {
+                    Blobs(imageName: "girl-reading-book", imageSize: 170)
+                        .frame(width: 320, height: 320)
+                        .padding(.bottom, 0)
+                        .ignoresSafeArea(edges: .all)
+                        .offset(x: 0, y: 100)
+                }
                 
                 // Overlay Alert
                 if showConfirmRandomStoryAlert {

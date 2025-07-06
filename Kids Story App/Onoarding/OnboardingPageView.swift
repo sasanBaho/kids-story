@@ -31,16 +31,8 @@ struct OnboardingPageView: View {
                 .padding(.top, 40)
                 .foregroundStyle(.primary)
             
-            // Shapes
-            ZStack {
-                Blobs()
-                
-                Image(page.imageName)
-                    .resizable()
-                    .frame(width: 240, height: 240)
-            }
-            .aspectRatio(1, contentMode: .fit)
-            
+            Blobs(imageName: page.imageName)            
+ 
             Text(page.subtitle)
                 .font(.ArialRoundedBold(size: 15))
                 .fontWeight(.bold)

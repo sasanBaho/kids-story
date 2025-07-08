@@ -16,7 +16,6 @@ struct ReadStoryView: View {
     
     @ObservedObject var viewModel: GenerateStoryViewModel
     @StateObject private var audioVM: ReadStoryViewModel
-    @StateObject private var rewardedViewModel = RewardedViewModel()
     
     @State var showPaywall = false
     @State private var isBookmarked: Bool?
@@ -184,16 +183,7 @@ struct ReadStoryView: View {
                     
                     // PLAY BUTTON
                     Button {
-                        if canPlay {
-                            audioVM.togglePlayback()
-                        } else {
-                            rewardedViewModel.showAd {
-                                hasWatchedAd = true
-                                audioVM.togglePlayback()
-                            }
-                            //showPaywall = true
-                        }
-                        
+                        audioVM.togglePlayback()
                     } label: {
                         if audioVM.isAudioLoading {
                             ProgressView()
@@ -287,9 +277,6 @@ struct ReadStoryView: View {
             .padding(.horizontal)
             .offset(x: 0, y: -35)
             
-        }
-        .onAppear {
-            Task(priority: .high) { await rewardedViewModel.loadAd() }
         }
         .sheet(isPresented: $showPaywall) {
             PaywallView(

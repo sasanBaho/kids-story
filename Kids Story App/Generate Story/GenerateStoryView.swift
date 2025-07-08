@@ -47,7 +47,7 @@ struct GenerateStoryView: View {
                         viewModel.dismissKeyboard()
                     }
                 
-                VStack(spacing: 0) {
+                ScrollView {
                     
                     VStack(alignment: .leading, spacing: 20) {
                                                 
@@ -105,16 +105,6 @@ struct GenerateStoryView: View {
                     
                 }
                 .frame(maxWidth: .infinity)
-                .ignoresSafeArea(edges: .bottom)
-                // overlay your logo at the very top, independent of the VStack
-                .overlay(alignment: .bottom) {
-                    Blobs(imageName: "girl-reading-book", imageSize: 170)
-                        .frame(width: 320, height: 320)
-                        .padding(.bottom, 0)
-                        .ignoresSafeArea(.keyboard, edges: .all)
-                        .offset(x: 0, y: 100)
-                }
-                .ignoresSafeArea(.keyboard, edges: .all)
                 
                 // Overlay Alert
                 if showConfirmRandomStoryAlert {
@@ -132,6 +122,16 @@ struct GenerateStoryView: View {
                     .zIndex(10)
                 }
             }
+            .ignoresSafeArea(edges: .bottom)
+            // overlay your logo at the very top, independent of the VStack
+            .overlay(alignment: .bottom) {
+                Blobs(imageName: "girl-reading-book", imageSize: 170)
+                    .frame(width: 320, height: 320)
+                    .padding(.bottom, 0)
+                    .ignoresSafeArea(.keyboard, edges: .all)
+                    .offset(x: 0, y: 100)
+            }
+            .ignoresSafeArea(.keyboard, edges: .all)
             .animation(.easeInOut, value: showConfirmRandomStoryAlert)
             .navigationBarBackButtonHidden()
             .navigationBarTitleDisplayMode(.automatic)

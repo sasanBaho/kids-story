@@ -17,8 +17,7 @@ struct AdminView: View {
                 Spacer()
                 
                 Text("Admin Panel")
-                    .font(.title3)
-                    .fontWeight(.bold)
+                    .font(.ArialRoundedBold(size: 20))
                     .foregroundStyle(.mainBlue)
                 
                 Spacer()

@@ -8,8 +8,8 @@ import SwiftUI
 import Foundation
 
 enum AgeRange: String, CaseIterable {
-    case fourToSix = "4-6"
-    case sevenToNine = "7-9"
+    case twoToFive = "2-5"
+    case sixToNine = "6-9"
     case tenToTwelve = "10-12"
 }
 
@@ -31,6 +31,7 @@ enum Language: String, CaseIterable, Identifiable {
     case portuguese = "pt"
     case russian = "ru"
     case japanese = "ja"
+    case farsi = "fa"
     case punjabi = "pa"
     case javanese = "jv"
     case malay = "ms"
@@ -56,6 +57,7 @@ enum Language: String, CaseIterable, Identifiable {
         case .portuguese: return "Portuguese"
         case .russian: return "Russian"
         case .japanese: return "Japanese"
+        case .farsi: return "Farsi"
         case .punjabi: return "Punjabi"
         case .javanese: return "Javanese"
         case .malay: return "Malay"
@@ -95,7 +97,7 @@ class StoryGenerator: ObservableObject {
     init() {
         self.kidsName = UserDefaults.standard.string(forKey: "kidsName") ?? ""
         self.useKidsName = UserDefaults.standard.bool(forKey: "useKidsName")
-        self.kidsAge = AgeRange(rawValue: UserDefaults.standard.string(forKey: "kidsAge") ?? AgeRange.fourToSix.rawValue) ?? .fourToSix
+        self.kidsAge = AgeRange(rawValue: UserDefaults.standard.string(forKey: "kidsAge") ?? AgeRange.twoToFive.rawValue) ?? .twoToFive
         self.storyTime = StoryTime(rawValue: UserDefaults.standard.string(forKey: "storyTime") ?? StoryTime.ThreeToFive.rawValue) ?? .ThreeToFive
         self.language = Language(rawValue: UserDefaults.standard.string(forKey: "language") ?? Language.english.rawValue) ?? .english
     }

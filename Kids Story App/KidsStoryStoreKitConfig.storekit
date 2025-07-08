@@ -83,15 +83,11 @@
           "codeOffers" : [
 
           ],
-          "displayPrice" : "6.99",
+          "displayPrice" : "1.99",
           "familyShareable" : false,
           "groupNumber" : 1,
           "internalID" : "F7ABBC16",
-          "introductoryOffer" : {
-            "internalID" : "D36B1FC3",
-            "paymentMode" : "free",
-            "subscriptionPeriod" : "P1W"
-          },
+          "introductoryOffer" : null,
           "localizations" : [
             {
               "description" : "",
@@ -99,9 +95,9 @@
               "locale" : "en_US"
             }
           ],
-          "productID" : "ks_699_1m",
+          "productID" : "ks_199_10s_1m",
           "recurringSubscriptionPeriod" : "P1M",
-          "referenceName" : "Monthly $6.99, 1-week free",
+          "referenceName" : "Monthly $1.99, 10 Stories",
           "subscriptionGroupID" : "5E9723BC",
           "type" : "RecurringSubscription",
           "winbackOffers" : [
@@ -115,7 +111,7 @@
           "codeOffers" : [
 
           ],
-          "displayPrice" : "2.99",
+          "displayPrice" : "3.99",
           "familyShareable" : false,
           "groupNumber" : 2,
           "internalID" : "C3EBB377",
@@ -127,9 +123,41 @@
               "locale" : "en_US"
             }
           ],
-          "productID" : "ks_299_1w",
-          "recurringSubscriptionPeriod" : "P1W",
-          "referenceName" : "Weekly $2.99",
+          "productID" : "ks_399_50s_1m",
+          "recurringSubscriptionPeriod" : "P1M",
+          "referenceName" : "Monthly $3.99, 50 Stories",
+          "subscriptionGroupID" : "5E9723BC",
+          "type" : "RecurringSubscription",
+          "winbackOffers" : [
+
+          ]
+        },
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "5.99",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "0998B18B",
+          "introductoryOffer" : {
+            "internalID" : "7A8B0062",
+            "paymentMode" : "free",
+            "subscriptionPeriod" : "P1W"
+          },
+          "localizations" : [
+            {
+              "description" : "",
+              "displayName" : "",
+              "locale" : "en_US"
+            }
+          ],
+          "productID" : "ks_599_100s_1m",
+          "recurringSubscriptionPeriod" : "P1M",
+          "referenceName" : "Monthly $5.99, 100 Stories",
           "subscriptionGroupID" : "5E9723BC",
           "type" : "RecurringSubscription",
           "winbackOffers" : [

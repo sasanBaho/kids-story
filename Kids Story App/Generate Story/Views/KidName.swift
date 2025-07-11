@@ -23,5 +23,6 @@ struct KidName: View {
                 .foregroundStyle(.mainBlue)
                 .underline()
         }
+        .padding(.bottom)
     }
 }

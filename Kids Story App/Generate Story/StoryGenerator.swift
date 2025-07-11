@@ -46,29 +46,30 @@ enum Language: String, CaseIterable, Identifiable {
 
     var displayName: String {
         switch self {
-        case .english: return "English"
-        case .french: return "French"
-        case .spanish: return "Spanish"
-        case .german: return "German"
-        case .chinese: return "Chinese"
-        case .hindi: return "Hindi"
-        case .arabic: return "Arabic"
-        case .bengali: return "Bengali"
-        case .portuguese: return "Portuguese"
-        case .russian: return "Russian"
-        case .japanese: return "Japanese"
-        case .farsi: return "Farsi"
-        case .punjabi: return "Punjabi"
-        case .javanese: return "Javanese"
-        case .malay: return "Malay"
-        case .telugu: return "Telugu"
-        case .vietnamese: return "Vietnamese"
-        case .korean: return "Korean"
-        case .marathi: return "Marathi"
-        case .tamil: return "Tamil"
-        case .urdu: return "Urdu"
+        case .english:     return "English"
+        case .french:      return "Français"
+        case .spanish:     return "Español"
+        case .german:      return "Deutsch"
+        case .chinese:     return "中文"
+        case .hindi:       return "हिन्दी"
+        case .arabic:      return "العربية"
+        case .bengali:     return "বাংলা"
+        case .portuguese:  return "Português"
+        case .russian:     return "Русский"
+        case .japanese:    return "日本語"
+        case .farsi:       return "فارسی"
+        case .punjabi:     return "ਪੰਜਾਬੀ"
+        case .javanese:    return "ꦧꦱꦗꦮ"
+        case .malay:       return "Bahasa Melayu"
+        case .telugu:      return "తెలుగు"
+        case .vietnamese:  return "Tiếng Việt"
+        case .korean:      return "한국어"
+        case .marathi:     return "मराठी"
+        case .tamil:       return "தமிழ்"
+        case .urdu:        return "اردو"
         }
     }
+
 }
 
 class StoryGenerator: ObservableObject {
@@ -125,7 +126,7 @@ class StoryGenerator: ObservableObject {
             basePrompt += "For a child named \(kidsName), "
         }
 
-        basePrompt += "Age range: \(kidsAge.rawValue). "
+        basePrompt += "Age range: \(kidsAge.rawValue) but don't mention age if it is not in the story description."
         basePrompt += "Story length: \(storyTime) paragraphs. "
         basePrompt += "Language: \(language.rawValue). "
 

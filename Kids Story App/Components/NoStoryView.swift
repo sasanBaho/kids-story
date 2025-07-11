@@ -11,31 +11,26 @@ struct NoStoryView: View {
     @Binding var selectedTab: Int
     
     var body: some View {
-        Text("You don't have any saved story.")
-            .font(.title2)
-            .foregroundStyle(.gray)
-            .padding()
-        
-        Button(action: {
-            withAnimation {
-                selectedTab = 2
-            }
-        }) {
-            Text("Create your own story")
-                .foregroundStyle(.blue)
-                .underline()
+        VStack(alignment: .center) {
+            Blobs(imageName: "boy-reading-book1")
+                .frame(width: 250, height: 250)
                 .padding()
-        }
-        
-        Button(action: {
-            withAnimation {
+            
+            Text("You don't have any saved story.")
+                .font(.ArialRoundedBold(size: 18))
+                .foregroundStyle(.gray)
+                .padding()
+            
+            RoundedButton(title: "Create your custom story", backgroundColor: .mainBlue, textColor: .white) {
                 selectedTab = 0
             }
-        }) {
-            Text("Get some story ideas")
-                .foregroundStyle(.blue)
-                .underline()
-                .padding()
+            
+            RoundedButton(title: "Get story ideas", backgroundColor: .mainLightGreen.opacity(0.5), textColor: .black.opacity(0.7)) {
+                selectedTab = 2
+            }
+          
         }
+        .padding()
+
     }
 }

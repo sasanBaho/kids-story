@@ -28,8 +28,7 @@ struct Kids_Story_AppApp: App {
     @AppStorage("hasSeenOnboarding") private var hasSeenOnboarding: Bool = false
     
     @StateObject private var subscriptionManager = SubscriptionManager()
-    
-    // The Remote Config instance
+    @StateObject private var authViewModel = AuthenticationViewModel()
     @StateObject private var updater = VersionUpdater()
     
     private let apiKey: String = {
@@ -55,7 +54,8 @@ struct Kids_Story_AppApp: App {
                     ForceUpdateView()
             } else {
                 if hasSeenOnboarding {
-                    TabViewBuilder(isSubscribed: $subscriptionManager.isSubscribed)
+                    TabViewBuilder()
+                        .environmentObject(subscriptionManager)
                 } else {
                     OnboardingView()
                 }

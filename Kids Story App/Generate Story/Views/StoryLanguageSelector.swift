@@ -39,6 +39,6 @@ struct StoryLanguageSelector: View {
                 .cornerRadius(8)
             }
         }
-        .padding(.vertical, 10)
+        .padding(.bottom, 25)
     }
 }

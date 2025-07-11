@@ -58,6 +58,7 @@ struct StoryIdeaView: View {
                 .padding()
             }
             .navigationTitle("Story Ideas")
+            .navigationBarTitleDisplayMode(.inline)
             .navigationBarBackButtonHidden()
         }
         .task {

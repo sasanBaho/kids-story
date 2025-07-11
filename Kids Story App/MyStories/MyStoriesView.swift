@@ -8,9 +8,9 @@
 import SwiftUI
 
 struct MyStoriesView: View {
+    @EnvironmentObject var subMgr: SubscriptionManager
     @ObservedObject var viewModel: MyStoriesViewModel
     @Binding var selectedTab: Int
-    @Binding var isSubscribed: Bool
     
     @State private var showStoryView = false
     @State private var selectedStory: StoryModel? = nil
@@ -62,6 +62,7 @@ struct MyStoriesView: View {
                 await viewModel.fetchUserStories()
             }
             .navigationTitle("My Stories")
+            .navigationBarTitleDisplayMode(.inline)
             .navigationBarItems(trailing: languagePicker)
             .task {
                 if !viewModel.isSignedIn {
@@ -94,7 +95,7 @@ struct MyStoriesView: View {
                 storyLanguage: story.language,
                 isBookmarked: true,
                 storyId: story.storyId,
-                isSubscribed: $isSubscribed
+                isSubscribed: $subMgr.isSubscribed
             )
             .presentationDetents([.fraction(1.0)])
             .presentationDragIndicator(.visible)

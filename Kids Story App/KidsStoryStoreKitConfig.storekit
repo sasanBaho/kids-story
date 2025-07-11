@@ -83,68 +83,12 @@
           "codeOffers" : [
 
           ],
-          "displayPrice" : "1.99",
+          "displayPrice" : "6.99",
           "familyShareable" : false,
           "groupNumber" : 1,
           "internalID" : "F7ABBC16",
-          "introductoryOffer" : null,
-          "localizations" : [
-            {
-              "description" : "",
-              "displayName" : "",
-              "locale" : "en_US"
-            }
-          ],
-          "productID" : "ks_199_10s_1m",
-          "recurringSubscriptionPeriod" : "P1M",
-          "referenceName" : "Monthly $1.99, 10 Stories",
-          "subscriptionGroupID" : "5E9723BC",
-          "type" : "RecurringSubscription",
-          "winbackOffers" : [
-
-          ]
-        },
-        {
-          "adHocOffers" : [
-
-          ],
-          "codeOffers" : [
-
-          ],
-          "displayPrice" : "3.99",
-          "familyShareable" : false,
-          "groupNumber" : 2,
-          "internalID" : "C3EBB377",
-          "introductoryOffer" : null,
-          "localizations" : [
-            {
-              "description" : "",
-              "displayName" : "",
-              "locale" : "en_US"
-            }
-          ],
-          "productID" : "ks_399_50s_1m",
-          "recurringSubscriptionPeriod" : "P1M",
-          "referenceName" : "Monthly $3.99, 50 Stories",
-          "subscriptionGroupID" : "5E9723BC",
-          "type" : "RecurringSubscription",
-          "winbackOffers" : [
-
-          ]
-        },
-        {
-          "adHocOffers" : [
-
-          ],
-          "codeOffers" : [
-
-          ],
-          "displayPrice" : "5.99",
-          "familyShareable" : false,
-          "groupNumber" : 1,
-          "internalID" : "0998B18B",
           "introductoryOffer" : {
-            "internalID" : "7A8B0062",
+            "internalID" : "A9210C88",
             "paymentMode" : "free",
             "subscriptionPeriod" : "P1W"
           },
@@ -155,9 +99,69 @@
               "locale" : "en_US"
             }
           ],
-          "productID" : "ks_599_100s_1m",
+          "productID" : "1m_699",
           "recurringSubscriptionPeriod" : "P1M",
-          "referenceName" : "Monthly $5.99, 100 Stories",
+          "referenceName" : "Monthly $6.99",
+          "subscriptionGroupID" : "5E9723BC",
+          "type" : "RecurringSubscription",
+          "winbackOffers" : [
+
+          ]
+        },
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "4.99",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "0998B18B",
+          "introductoryOffer" : null,
+          "localizations" : [
+            {
+              "description" : "",
+              "displayName" : "",
+              "locale" : "en_US"
+            }
+          ],
+          "productID" : "1w_499",
+          "recurringSubscriptionPeriod" : "P1W",
+          "referenceName" : "Weekly $4.99",
+          "subscriptionGroupID" : "5E9723BC",
+          "type" : "RecurringSubscription",
+          "winbackOffers" : [
+
+          ]
+        },
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "49.99",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "B7E7B4CF",
+          "introductoryOffer" : {
+            "internalID" : "A0E209CB",
+            "paymentMode" : "free",
+            "subscriptionPeriod" : "P1W"
+          },
+          "localizations" : [
+            {
+              "description" : "",
+              "displayName" : "",
+              "locale" : "en_US"
+            }
+          ],
+          "productID" : "1y_4999",
+          "recurringSubscriptionPeriod" : "P1Y",
+          "referenceName" : "Yearly $49.99",
           "subscriptionGroupID" : "5E9723BC",
           "type" : "RecurringSubscription",
           "winbackOffers" : [

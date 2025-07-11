@@ -10,6 +10,8 @@ struct GenerateStoryView: View {
     var initialPrompt: String
     var categoryName: CategoryName
     
+    @EnvironmentObject var subMgr: SubscriptionManager
+    
     @State private var showErrorAlert = false
     @State private var errorMessage = ""
     @State private var showStoryView = false
@@ -18,18 +20,16 @@ struct GenerateStoryView: View {
     @State private var navigateToStoryIdea = false
     
     @Binding var selectedTab: Int
-    @Binding var isSubscribed: Bool
     
     @StateObject var viewModel = GenerateStoryViewModel()
     @StateObject private var storyGenerator = StoryGenerator()
     
     @AppStorage("hasLaunchedBefore") private var hasLaunchedBefore = false
     
-    init(initialPrompt: String, selectedTab: Binding<Int>, categoryName: CategoryName, isSubscribed: Binding<Bool>) {
+    init(initialPrompt: String, selectedTab: Binding<Int>, categoryName: CategoryName) {
         self.initialPrompt = initialPrompt
         self.categoryName = categoryName
         self._selectedTab = selectedTab
-        self._isSubscribed = isSubscribed
         
         let generator = StoryGenerator()
         generator.storyDescription = initialPrompt
@@ -47,9 +47,10 @@ struct GenerateStoryView: View {
                         viewModel.dismissKeyboard()
                     }
                 
-                ScrollView {
-                    
-                    VStack(alignment: .leading, spacing: 20) {
+                VStack(alignment: .leading, spacing: 20) {
+                    ScrollView {
+                        
+                        Spacer()
                                                 
                         StoryIdeaInput(storyGenerator: storyGenerator, selectedTab: $selectedTab)
                         
@@ -95,6 +96,11 @@ struct GenerateStoryView: View {
                             .frame(maxWidth: .infinity)
                         }
 
+                        Blobs(imageSize: 170)
+                            .frame(width: 320, height: 320)
+                            .padding(.bottom, 0)
+                            .ignoresSafeArea(.keyboard, edges: .all)
+                        
                         Spacer()
                                                 
                     }
@@ -102,8 +108,10 @@ struct GenerateStoryView: View {
                     .padding(.top, 30)
                     .blur(radius: showConfirmRandomStoryAlert ? 3 : 0)
                     .disabled(showConfirmRandomStoryAlert)
+                    .scrollIndicators(.hidden)
                     
                 }
+                .padding(.top, 40)
                 .frame(maxWidth: .infinity)
                 
                 // Overlay Alert
@@ -122,16 +130,7 @@ struct GenerateStoryView: View {
                     .zIndex(10)
                 }
             }
-            .ignoresSafeArea(edges: .bottom)
-            // overlay your logo at the very top, independent of the VStack
-            .overlay(alignment: .bottom) {
-                Blobs(imageName: "girl-reading-book", imageSize: 170)
-                    .frame(width: 320, height: 320)
-                    .padding(.bottom, 0)
-                    .ignoresSafeArea(.keyboard, edges: .all)
-                    .offset(x: 0, y: 100)
-            }
-            .ignoresSafeArea(.keyboard, edges: .all)
+            .ignoresSafeArea(edges: .top)
             .animation(.easeInOut, value: showConfirmRandomStoryAlert)
             .navigationBarBackButtonHidden()
             .navigationBarTitleDisplayMode(.automatic)
@@ -151,7 +150,7 @@ struct GenerateStoryView: View {
                     storyLanguage: storyGenerator.language.displayName,
                     isBookmarked: false,
                     storyId: "",
-                    isSubscribed: $isSubscribed
+                    isSubscribed: $subMgr.isSubscribed
                 )
                 .presentationDetents([.fraction(1.0)])
                 .presentationDragIndicator(.visible)

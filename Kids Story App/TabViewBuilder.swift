@@ -8,28 +8,32 @@
 import SwiftUI
 
 struct TabViewBuilder: View {
+    @EnvironmentObject var subMgr: SubscriptionManager
     
     @State private var selectedTab = 0
     @State private var selectedPrompt = ""
     @State private var selectedCategory: CategoryName = .adventure
     @StateObject private var myStoriesViewModel = MyStoriesViewModel()
-    @Binding var isSubscribed: Bool
     
     var body: some View {
         VStack(spacing: 0) {
             ZStack {
                 switch selectedTab {
                 case 0:
-                    GenerateStoryView(initialPrompt: selectedPrompt, selectedTab: $selectedTab, categoryName: selectedCategory, isSubscribed: $isSubscribed)
+                    GenerateStoryView(initialPrompt: selectedPrompt, selectedTab: $selectedTab, categoryName: selectedCategory)
+                        .environmentObject(subMgr)
 
                 case 1:
-                    MyStoriesView(viewModel: myStoriesViewModel, selectedTab: $selectedTab, isSubscribed: $isSubscribed)
+                    MyStoriesView(viewModel: myStoriesViewModel, selectedTab: $selectedTab)
+                        .environmentObject(subMgr)
                 case 2:
                     StoryIdeaView(selectedTab: $selectedTab, selectedPrompt: $selectedPrompt, selectedCategory: $selectedCategory)
                 case 3:
-                    SettingView(isSubscribed: isSubscribed)
+                    SettingView()
+                        .environmentObject(subMgr)
                 default:
-                    GenerateStoryView(initialPrompt: selectedPrompt, selectedTab: $selectedTab, categoryName: selectedCategory, isSubscribed: $isSubscribed)
+                    GenerateStoryView(initialPrompt: selectedPrompt, selectedTab: $selectedTab, categoryName: selectedCategory)
+                        .environmentObject(subMgr)
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -81,8 +85,4 @@ struct TabButton: View {
             selectedTab = index
         }
     }
-}
-
-#Preview {
-    TabViewBuilder(isSubscribed: .constant(false))
 }

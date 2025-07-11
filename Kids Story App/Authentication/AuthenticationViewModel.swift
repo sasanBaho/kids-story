@@ -11,6 +11,12 @@ import FirebaseAuth
 @MainActor
 final class AuthenticationViewModel: ObservableObject {
     
+    init() {
+        Task {
+            try await signInAnonymous()
+        }
+    }
+    
     func signInAnonymous() async throws {
         let authDataResult = try await AuthenticationManager.shared.signInAnonymous()
         try await UserManager.shared.createNewUser(auth: authDataResult)

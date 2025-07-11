@@ -196,6 +196,7 @@ struct ReadStoryView: View {
                             .foregroundStyle(.mainLightGreen)
                         }
                     }
+                    .disabled(viewModel.isLoading)
                     
                     Spacer()
                     
@@ -207,6 +208,7 @@ struct ReadStoryView: View {
                             .foregroundStyle(.white)
                             .font(.system(size: 28))
                     }
+                    .disabled(viewModel.isLoading)
                     
                     // BOOKMARK BUTTON
                     Button(action: {
@@ -246,6 +248,7 @@ struct ReadStoryView: View {
                     }
                     .padding(.trailing, 15)
                     .padding(.leading, 5)
+                    .disabled(viewModel.isLoading)
                 }
             }
             .padding(.horizontal)
@@ -305,10 +308,7 @@ struct ReadStoryView: View {
             """
         
         items.append(fullText)
-        
-        if let logo = UIImage(named: "app-icon") {
-            items.append(logo)
-        }
+
         
         if let appStoreURL = URL(string: "https://apps.apple.com/app/6747875001") {
             items.append(appStoreURL)

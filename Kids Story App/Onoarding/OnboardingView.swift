@@ -45,6 +45,7 @@ struct OnboardingView: View {
                 ForEach(pages) { page in
                     OnboardingPageView(page: page)
                         .tag(page.id)
+                        .padding(.bottom, 40)
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)

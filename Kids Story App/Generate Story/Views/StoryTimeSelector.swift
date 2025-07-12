@@ -22,7 +22,7 @@ struct StoryTimeSelector: View {
             ForEach(StoryTime.allCases, id: \.self) { time in
                 let isSelected = storyGenerator.storyTime == time
                 
-                Text(time.rawValue)
+                Text(time.displayName)
                     .font(.ArialRoundedBold(size: 16))
                     .padding(6)
                     .frame(maxWidth: .infinity)

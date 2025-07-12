@@ -109,6 +109,7 @@ struct ReadStoryView: View {
                     .fontWeight(.bold)
                     .padding(.top, 10)
                     .padding(.horizontal, 30)
+                    .lineLimit(2)
                 
                 // STORY TEXT
                 ScrollView {

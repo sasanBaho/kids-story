@@ -14,9 +14,17 @@ enum AgeRange: String, CaseIterable {
 }
 
 enum StoryTime: String, CaseIterable {
-    case ThreeToFive = "3-5"
-    case sixToEight = "6-8"
-    case nineToTwelve = "9-12"
+    case ThreeToFive = "5"
+    case sixToEight = "8"
+    case nineToTwelve = "10"
+    
+    var displayName: String {
+        switch self {
+        case .ThreeToFive: return "3-5"
+        case .sixToEight: return "6-8"
+        case .nineToTwelve: return "9-12"
+        }
+    }
 }
 
 enum Language: String, CaseIterable, Identifiable {
@@ -127,7 +135,7 @@ class StoryGenerator: ObservableObject {
         }
 
         basePrompt += "Age range: \(kidsAge.rawValue) but don't mention age if it is not in the story description."
-        basePrompt += "Story length: \(storyTime) paragraphs. "
+        basePrompt += "Story length: \(storyTime.rawValue) paragraphs. "
         basePrompt += "Language: \(language.rawValue). "
 
         if !storyDescription.isEmpty {
@@ -146,7 +154,7 @@ class StoryGenerator: ObservableObject {
             var p = "Write a clear, kid-friendly biography of \(storyDescription). \(titleInstruction)"
 
             p += "Age range: \(kidsAge.rawValue). "
-            p += "Length: \(storyTime) paragraphs. "
+        p += "Length: \(storyTime.rawValue) paragraphs. "
             p += "Language: \(language.rawValue). "
             
             p += "Include simple explanations of their early life, key achievements, and invention or success. "
@@ -159,7 +167,7 @@ class StoryGenerator: ObservableObject {
         var p = "Write a kid-friendly guide to \(storyDescription). \(titleInstruction)"
 
         p += "Age range: \(kidsAge.rawValue). "
-        p += "Length: \(storyTime) paragraphs. "
+        p += "Length: \(storyTime.rawValue) paragraphs. "
         p += "Language: \(language.rawValue). "
         
         p += "Include top tourist spots, famous foods or festivals. "

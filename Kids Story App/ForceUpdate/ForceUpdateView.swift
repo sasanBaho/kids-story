@@ -14,12 +14,12 @@ struct ForceUpdateView: View {
       Image("app-icon")
         .resizable()
         .frame(width: 80, height: 80)
-      Text("Update Required")
+      Text("There's a better version of the app waiting for you!")
         .font(.title.bold())
-      Text("Please update Kids Story App to continue.")
+      Text("We've fixed some bugs and added new features. Update now to enjoy them!")
         .multilineTextAlignment(.center)
     
-        RoundedButton(title: "Update Now", backgroundColor: .mainGreen, textColor: .white) {
+        RoundedButton(title: "Get new version", backgroundColor: .mainGreen, textColor: .white) {
             UIApplication.shared.open(appStoreURL)
         }
     }

@@ -40,6 +40,8 @@ struct OnboardingPageView: View {
                 .font(.ArialRoundedBold(size: 15))
                 .fontWeight(.bold)
                 .multilineTextAlignment(.center)
+                .lineLimit(.max)
+                .fixedSize(horizontal: false, vertical: true)
                 .padding(.horizontal, 40)
                 .padding(.bottom, 40)
             

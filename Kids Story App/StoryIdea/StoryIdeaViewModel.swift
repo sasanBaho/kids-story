@@ -40,43 +40,41 @@ class StoryIdeaViewModel: ObservableObject {
     
     @Published var storyIdeaCategories: [StoryCategory] = []
     @Published var errorMessage: String?
+    @Published var hasFetchedCategories: Bool = false
     
     private let db = Firestore.firestore()    
     
-    func fetchStoryCategories() {
-        db.collection("story_ideas")
-            .getDocuments { snapshot, error in
-                if let error = error {
-                    self.errorMessage = "Error: \(error.localizedDescription)"
-                    return
-                }
-                guard let docs = snapshot?.documents, !docs.isEmpty else {
-                    self.errorMessage = "Sorry, something went wrong. Please try again later."
-                    return
-                }
-                
-                let categories: [StoryCategory] = docs.compactMap { doc in
-                    let data  = doc.data()
-                    let ideas = data["ideas"] as? [String] ?? []
-                    
-                    // read the raw string from Firestore, then map it to our enum
-                    let rawName = data["name"] as? String ?? ""
-                    guard let catName = CategoryName(rawValue: rawName) else {
-                        // unknown category — skip it
-                        return nil
-                    }
-                    
-                    return StoryCategory(
-                        id: doc.documentID,
-                        name: catName,
-                        ideas: ideas
-                    )
-                }
-                
-                DispatchQueue.main.async {
-                    self.storyIdeaCategories = categories
-                }
+    func fetchStoryCategories() async {
+        do {
+            let snapshot = try await db.collection("story_ideas").getDocuments()
+            
+            guard !snapshot.documents.isEmpty else {
+                self.errorMessage = "Sorry, something went wrong. Please try again later."
+                return
             }
+
+            let categories: [StoryCategory] = snapshot.documents.compactMap { doc in
+                let data = doc.data()
+                let ideas = data["ideas"] as? [String] ?? []
+
+                let rawName = data["name"] as? String ?? ""
+                guard let catName = CategoryName(rawValue: rawName) else {
+                    return nil
+                }
+
+                return StoryCategory(
+                    id: doc.documentID,
+                    name: catName,
+                    ideas: ideas
+                )
+            }
+            await MainActor.run {
+                self.storyIdeaCategories = categories
+                self.hasFetchedCategories = true
+            }
+        } catch {
+            self.errorMessage = "Error: \(error.localizedDescription)"
+        }
     }
-    
+
 }

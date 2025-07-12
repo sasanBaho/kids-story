@@ -14,6 +14,7 @@ struct TabViewBuilder: View {
     @State private var selectedPrompt = ""
     @State private var selectedCategory: CategoryName = .adventure
     @StateObject private var myStoriesViewModel = MyStoriesViewModel()
+    @StateObject private var ideaViewModel = StoryIdeaViewModel()
     
     var body: some View {
         VStack(spacing: 0) {
@@ -27,7 +28,7 @@ struct TabViewBuilder: View {
                     MyStoriesView(viewModel: myStoriesViewModel, selectedTab: $selectedTab)
                         .environmentObject(subMgr)
                 case 2:
-                    StoryIdeaView(selectedTab: $selectedTab, selectedPrompt: $selectedPrompt, selectedCategory: $selectedCategory)
+                    StoryIdeaView(viewModel: ideaViewModel, selectedPrompt: $selectedPrompt, selectedCategory: $selectedCategory, selectedTab: $selectedTab)
                 case 3:
                     SettingView()
                         .environmentObject(subMgr)

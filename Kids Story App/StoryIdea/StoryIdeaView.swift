@@ -8,23 +8,17 @@
 import SwiftUI
 
 struct StoryIdeaView: View {
-    @StateObject private var viewModel = StoryIdeaViewModel()
+    @ObservedObject var viewModel: StoryIdeaViewModel
     @State private var expandedCategories: [String: Bool] = [:]
     @State private var navigateToGenerateStory: Bool = false
     
-    @Binding private var selectedPrompt: String
-    @Binding private var selectedCategory: CategoryName
+    @Binding var selectedPrompt: String
+    @Binding var selectedCategory: CategoryName
     @Binding var selectedTab: Int
-    
-    init(selectedTab: Binding<Int>, selectedPrompt: Binding<String>, selectedCategory: Binding<CategoryName>) {
-        self._selectedTab = selectedTab
-        self._selectedPrompt = selectedPrompt
-        self._selectedCategory = selectedCategory
-    }
     
     var body: some View {
         let categories = viewModel.storyIdeaCategories
-        
+
         NavigationStack {
             if categories.isEmpty {
                 Text(viewModel.errorMessage ?? "Sorry, something went wrong. Please try again later.")
@@ -33,13 +27,13 @@ struct StoryIdeaView: View {
                     .foregroundColor(.mainLightGrey)
                     .lineLimit(nil)
             }
+
             ScrollView {
                 VStack(alignment: .leading, spacing: 10) {
-                    ForEach(categories.indices, id: \.self) { idx in
-                        let category = categories[idx]
+                    ForEach(categories, id: \.id) { category in
                         let isOpen = expandedCategories[category.id] ?? false
                         let iconName = category.name.rawValue
-                        
+
                         StoryIdeaCard(
                             category: category,
                             isExpanded: isOpen,
@@ -53,9 +47,9 @@ struct StoryIdeaView: View {
                                 selectedTab      = 0
                             }
                         )
-                        .padding(.bottom, idx == categories.count - 1 ? 0 : 10)
-                        
-                        if idx < categories.count - 1 {
+                        .padding(.bottom, category.id == categories.last?.id ? 0 : 10)
+
+                        if category.id != categories.last?.id {
                             Divider()
                                 .frame(height: 0.5)
                                 .background(Color.mainLightGreen)
@@ -69,7 +63,10 @@ struct StoryIdeaView: View {
             .navigationBarBackButtonHidden()
         }
         .task {
-            viewModel.fetchStoryCategories()
+            if !viewModel.hasFetchedCategories {
+                await viewModel.fetchStoryCategories()
+            }
         }
     }
+
 }

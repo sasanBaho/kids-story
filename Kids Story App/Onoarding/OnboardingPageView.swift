@@ -27,12 +27,15 @@ struct OnboardingPageView: View {
                 .font(.ArialRoundedBold(size: 28))
                 .fontWeight(.bold)
                 .multilineTextAlignment(.center)
+                .lineLimit(.max)
+                .fixedSize(horizontal: false, vertical: true)
                 .padding(.horizontal, 40)
                 .padding(.top, 40)
                 .foregroundStyle(.primary)
             
-            Blobs(imageName: page.imageName)            
- 
+            Blobs(imageName: page.imageName)
+                .frame(width: 350, height: 350)
+                
             Text(page.subtitle)
                 .font(.ArialRoundedBold(size: 15))
                 .fontWeight(.bold)

@@ -15,6 +15,7 @@ enum CategoryName: String {
     case biography
     case adventure
     case hardwork
+    case scienceFiction
     
     var displayName: String {
         switch self {
@@ -24,6 +25,7 @@ enum CategoryName: String {
         case .biography:  return "Biographies"
         case .adventure:  return "Adventure & Exploration"
         case .hardwork:   return "Perseverance & Hard Work"
+        case .scienceFiction: return "Science Fiction"
         }
     }
 }
@@ -49,7 +51,7 @@ class StoryIdeaViewModel: ObservableObject {
                     return
                 }
                 guard let docs = snapshot?.documents, !docs.isEmpty else {
-                    self.errorMessage = "No categories found."
+                    self.errorMessage = "Sorry, something went wrong. Please try again later."
                     return
                 }
                 

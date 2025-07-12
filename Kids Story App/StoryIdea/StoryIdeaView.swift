@@ -9,7 +9,7 @@ import SwiftUI
 
 struct StoryIdeaView: View {
     @StateObject private var viewModel = StoryIdeaViewModel()
-    @State private var expandedCategory: String? = nil
+    @State private var expandedCategories: [String: Bool] = [:]
     @State private var navigateToGenerateStory: Bool = false
     
     @Binding private var selectedPrompt: String
@@ -26,11 +26,18 @@ struct StoryIdeaView: View {
         let categories = viewModel.storyIdeaCategories
         
         NavigationStack {
+            if categories.isEmpty {
+                Text(viewModel.errorMessage ?? "Sorry, something went wrong. Please try again later.")
+                    .padding()
+                    .font(.ArialRounded(size: 17))
+                    .foregroundColor(.mainLightGrey)
+                    .lineLimit(nil)
+            }
             ScrollView {
                 VStack(alignment: .leading, spacing: 10) {
                     ForEach(categories.indices, id: \.self) { idx in
                         let category = categories[idx]
-                        let isOpen   = (expandedCategory == category.id)
+                        let isOpen = expandedCategories[category.id] ?? false
                         let iconName = category.name.rawValue
                         
                         StoryIdeaCard(
@@ -38,7 +45,7 @@ struct StoryIdeaView: View {
                             isExpanded: isOpen,
                             icon: iconName,
                             onToggleExpand: {
-                                expandedCategory = isOpen ? nil : category.id
+                                expandedCategories[category.id] = !(expandedCategories[category.id] ?? false)
                             },
                             onTap: { catName, prompt in
                                 selectedPrompt   = prompt

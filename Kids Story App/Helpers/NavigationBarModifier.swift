@@ -25,7 +25,7 @@ struct NavigationBarModifier: ViewModifier {
         let appearance = UINavigationBarAppearance()
         appearance.configureWithOpaqueBackground()
         appearance.backgroundColor = uiBackground
-        appearance.titleTextAttributes = [.foregroundColor: uiTitleColor]
+        appearance.titleTextAttributes = [.foregroundColor: uiTitleColor, .font: UIFont.systemFont(ofSize: 20)]
         appearance.largeTitleTextAttributes = [.foregroundColor: uiTitleColor]
 
         UINavigationBar.appearance().standardAppearance = appearance

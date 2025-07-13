@@ -69,6 +69,7 @@ class ReadStoryViewModel: NSObject, ObservableObject {
     }
     
     func playAudio() {
+        UIApplication.shared.isIdleTimerDisabled = true
         guard let player = audioPlayer, playerReady else { return }
         
         // Ensure audio session is properly configured
@@ -149,6 +150,7 @@ class ReadStoryViewModel: NSObject, ObservableObject {
         audioPlayer?.pause()
         stopProgressTimer()
         isPlaying = false
+        UIApplication.shared.isIdleTimerDisabled = false
     }
 
     func stopAudio() {
@@ -157,6 +159,7 @@ class ReadStoryViewModel: NSObject, ObservableObject {
         stopProgressTimer()
         isPlaying = false
         audioProgress = 0
+        UIApplication.shared.isIdleTimerDisabled = false
     }
     
     private func setupAudioSession() {

@@ -32,7 +32,7 @@ class GenerateStoryViewModel: ObservableObject {
     @Published var errorMessage: String?
     @Published var generatedStory: String?
     @Published var showReadingView: Bool = false
-    @Published var selectedVoice: OpenAITTS.VoiceType = .shimmer
+    @Published var selectedVoice: OpenAITTS.VoiceType = .alloy
     
     private let deepSeekService = DeepSeekService()
     

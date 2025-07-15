@@ -6,7 +6,6 @@
 //
 
 import SwiftUI
-import FirebaseAuth
 import FirebaseFirestore
 import AVFoundation
 
@@ -51,12 +50,17 @@ class ReadStoryViewModel: NSObject, ObservableObject {
     private let db = Firestore.firestore()
     private var audioSession = AVAudioSession.sharedInstance()
     private var audioData: Data?
-    //private var playerReady = false
     private var playbackTimer: Timer?
     private var bgmPlayer: AVAudioPlayer?
+    private var isSubscribed: Bool = false
+    private var audioCredits: AudioCreditsModel? = nil
+    private var userId: String? = nil
     
-    init(storyVM: GenerateStoryViewModel) {
+    init(storyVM: GenerateStoryViewModel, isSubscribed: Bool, audioCredits: AudioCreditsModel, userId: String?) {
         self.storyVM = storyVM
+        self.isSubscribed = isSubscribed
+        self.audioCredits = audioCredits
+        self.userId = userId
         self.bgMusic = BGMusicType(rawValue: UserDefaults.standard.string(forKey: "bgMusic") ?? BGMusicType.Shindao.rawValue) ?? .Reverie
 
         super.init()
@@ -71,6 +75,11 @@ class ReadStoryViewModel: NSObject, ObservableObject {
     func playAudio() {
         UIApplication.shared.isIdleTimerDisabled = true
         guard let player = audioPlayer, playerReady else { return }
+        
+        guard isSubscribed || (audioCredits?.freeAudioPlayCount ?? 0) > 0 else {
+            errorMessage = "You’ve used all your free audio plays."
+            return
+        }
         
         // Ensure audio session is properly configured
         do {
@@ -101,13 +110,19 @@ class ReadStoryViewModel: NSObject, ObservableObject {
             pauseAudio()
             stopBackgroundMusic()
             isPlaying = false
+            UIApplication.shared.isIdleTimerDisabled = false
             return
         }
 
         // If TTS is already loaded, just start playback & BGM
         if playerReady {
+            guard isSubscribed || (audioCredits?.freeAudioPlayCount ?? 0) > 0 else {
+                errorMessage = "You’ve used all your free audio plays."
+                return
+            }
             playAudio()
             isPlaying = true
+            UIApplication.shared.isIdleTimerDisabled = true
             return
         }
         
@@ -137,6 +152,10 @@ class ReadStoryViewModel: NSObject, ObservableObject {
                 // Now actually play
                 playAudio()
                 isPlaying = true
+                
+                if !isSubscribed, let uid = userId {
+                    await audioCredits?.decrementCredits(for: uid)
+                }
             } catch {
                 errorMessage = error.localizedDescription
                 playerReady = false
@@ -150,7 +169,6 @@ class ReadStoryViewModel: NSObject, ObservableObject {
         audioPlayer?.pause()
         stopProgressTimer()
         isPlaying = false
-        UIApplication.shared.isIdleTimerDisabled = false
     }
 
     func stopAudio() {
@@ -159,7 +177,6 @@ class ReadStoryViewModel: NSObject, ObservableObject {
         stopProgressTimer()
         isPlaying = false
         audioProgress = 0
-        UIApplication.shared.isIdleTimerDisabled = false
     }
     
     private func setupAudioSession() {
@@ -208,9 +225,8 @@ class ReadStoryViewModel: NSObject, ObservableObject {
         storyLanguage: String,
         storyDescription: String
     ) async throws -> String {
-        guard let userId = Auth.auth().currentUser?.uid else {
-            throw NSError(domain: "Auth", code: 0, userInfo: [NSLocalizedDescriptionKey: "User not authenticated"])
-        }
+        let user = try AuthenticationManager.shared.getAuthenticatedUser()
+        let userId = user.uid
         
         let storyRef = db.collection("stories").document()
         let storyId = storyRef.documentID
@@ -244,9 +260,8 @@ class ReadStoryViewModel: NSObject, ObservableObject {
 
     
     func deleteStoryFromFirestore(_ storyId: String) async throws {
-        guard let userId = Auth.auth().currentUser?.uid else {
-            throw NSError(domain: "Auth", code: 0, userInfo: [NSLocalizedDescriptionKey: "User not authenticated"])
-        }
+        let user = try AuthenticationManager.shared.getAuthenticatedUser()
+        let userId = user.uid
 
         // 1. Delete story from "stories" collection
         try await db.collection("stories").document(storyId).delete()

@@ -102,6 +102,15 @@ class StoryGenerator: ObservableObject {
     }
     
     @Published var storyDescription: String = ""
+    
+    let rule = KidSafeContentRule()
+    
+    var storyDescriptionValidation: (isValid: Bool, errorMessage: String?) {
+        if !rule.validate(storyDescription) {
+            return (false, rule.errorMessage)
+        }
+        return (true, nil)
+    }
 
     init() {
         self.kidsName = UserDefaults.standard.string(forKey: "kidsName") ?? ""
@@ -129,7 +138,10 @@ class StoryGenerator: ObservableObject {
     private var prompt: String {
         let storyTitle = "Make title in this format: 'Title: The title of story'."
         var basePrompt = "Generate a story. \(storyTitle)"
-
+        
+        basePrompt += "Check the \(storyDescription) and make sure it is appropriate for children.\n\n"
+        basePrompt += "If  \(storyDescription) contains any item of \(rule.bannedWords) in any language, the story will not be generated."
+        
         if useKidsName && !kidsName.isEmpty {
             basePrompt += "For a child named \(kidsName), "
         }
@@ -151,20 +163,28 @@ class StoryGenerator: ObservableObject {
     
     private func biographyPrompt() -> String {
         let titleInstruction = "Make the title line look like:\n\nTitle: Biography of \(storyDescription)\n\n"
-            var p = "Write a clear, kid-friendly biography of \(storyDescription). \(titleInstruction)"
-
-            p += "Age range: \(kidsAge.rawValue). "
+        
+        var p = "Check the \(storyDescription) and make sure it is appropriate for children.\n\n"
+        p += "If  \(storyDescription) contains any item of \(rule.bannedWords) in any language, the story will not be generated."
+        
+        p += "Write a clear, kid-friendly biography of \(storyDescription). \(titleInstruction)"
+        
+        p += "Age range: \(kidsAge.rawValue). "
         p += "Length: \(storyTime.rawValue) paragraphs. "
-            p += "Language: \(language.rawValue). "
-            
-            p += "Include simple explanations of their early life, key achievements, and invention or success. "
-            p += "Ensure the response is exactly formatted as:\n\nTitle: [Biography Title]\n\n[Biography Text]"
-            return p
+        p += "Language: \(language.rawValue). "
+        
+        p += "Include simple explanations of their early life, key achievements, and invention or success. "
+        p += "Ensure the response is exactly formatted as:\n\nTitle: [Biography Title]\n\n[Biography Text]"
+        return p
     }
     
     private func cityPrompt() -> String {
         let titleInstruction = "Make the title line look like:\n\nTitle: \(storyDescription)\n\n"
-        var p = "Write a kid-friendly guide to \(storyDescription). \(titleInstruction)"
+        
+        var p = "Check the \(storyDescription) and make sure it is appropriate for children.\n\n"
+        p += "If  \(storyDescription) contains any item of \(rule.bannedWords) in any language, the story will not be generated."
+        
+        p += "Write a clear, kid-friendly biography of \(storyDescription). \(titleInstruction)"
 
         p += "Age range: \(kidsAge.rawValue). "
         p += "Length: \(storyTime.rawValue) paragraphs. "

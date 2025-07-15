@@ -15,6 +15,8 @@ struct StoryIdeaInput: View {
     @State private var animate = false
     
     var body: some View {
+        let validation = storyGenerator.storyDescriptionValidation
+        
         VStack(alignment: .leading) {
             HStack (alignment: .bottom){
                 
@@ -79,6 +81,12 @@ struct StoryIdeaInput: View {
                             isTextEditorFocused = true
                         }
                 }
+            }
+            if !validation.isValid {
+                Text(validation.errorMessage ?? "")
+                    .foregroundColor(.red)
+                    .font(.caption)
+                    .padding(.top, 4)
             }
         }
         .padding(.bottom)

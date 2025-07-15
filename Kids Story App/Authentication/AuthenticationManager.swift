@@ -30,7 +30,7 @@ final class AuthenticationManager {
         return AuthDataResultModel(user: user)
     }
     
-    @discardableResult
+    //@discardableResult
     func signInAnonymous() async throws -> AuthDataResultModel {
         let authDataResult = try await Auth.auth().signInAnonymously()
         return AuthDataResultModel(user: authDataResult.user)

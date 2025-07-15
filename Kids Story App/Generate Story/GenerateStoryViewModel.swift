@@ -91,4 +91,20 @@ class GenerateStoryViewModel: ObservableObject {
             .joined(separator: "\n")
             .trimmingCharacters(in: .whitespacesAndNewlines)
     }
+    
+    private func logBlockedPrompt(_ prompt: String) {
+        let db = Firestore.firestore()
+        let logRef = db.collection("inappropriatePrompts").document()
+        
+        let data: [String: Any] = [
+            "prompt": prompt,
+            "timestamp": FieldValue.serverTimestamp()
+        ]
+        
+        logRef.setData(data) { error in
+            if let error = error {
+                print("Failed to log blocked prompt: \(error.localizedDescription)")
+            }
+        }
+    }
 }

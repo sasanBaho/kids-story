@@ -9,6 +9,8 @@ import SwiftUI
 
 struct MyStoriesView: View {
     @EnvironmentObject var subMgr: SubscriptionManager
+    @EnvironmentObject var audioCredits: AudioCreditsModel
+    
     @ObservedObject var viewModel: MyStoriesViewModel
     @Binding var selectedTab: Int
     
@@ -96,7 +98,8 @@ struct MyStoriesView: View {
                 storyLanguage: story.language,
                 isBookmarked: true,
                 storyId: story.storyId,
-                isSubscribed: $subMgr.isSubscribed
+                isSubscribed: $subMgr.isSubscribed,
+                audioCredits: audioCredits
             )
             .presentationDetents([.fraction(1.0)])
             .presentationDragIndicator(.visible)

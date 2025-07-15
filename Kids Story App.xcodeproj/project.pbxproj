@@ -16,8 +16,6 @@
 		BEB303842E0757D700CDD41E /* RevenueCat in Frameworks */ = {isa = PBXBuildFile; productRef = BEB303832E0757D700CDD41E /* RevenueCat */; };
 		BEB303862E0757D700CDD41E /* RevenueCatUI in Frameworks */ = {isa = PBXBuildFile; productRef = BEB303852E0757D700CDD41E /* RevenueCatUI */; };
 		BEB303892E075A5700CDD41E /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = BEB303882E075A5700CDD41E /* StoreKit.framework */; };
-		BEF385BF2E0C983500BA083C /* Secrets.xcconfig in Resources */ = {isa = PBXBuildFile; fileRef = BEF385BD2E0C983500BA083C /* Secrets.xcconfig */; };
-		BEF385C12E0C992A00BA083C /* Secrets.xcconfig in Resources */ = {isa = PBXBuildFile; fileRef = BEF385C02E0C992A00BA083C /* Secrets.xcconfig */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -123,7 +121,7 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
 				LastSwiftUpdateCheck = 1620;
-				LastUpgradeCheck = 1620;
+				LastUpgradeCheck = 1640;
 				TargetAttributes = {
 					BECB5E942D6FE7CF0070C018 = {
 						CreatedOnToolsVersion = 16.2;
@@ -158,8 +156,6 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				BEF385BF2E0C983500BA083C /* Secrets.xcconfig in Resources */,
-				BEF385C12E0C992A00BA083C /* Secrets.xcconfig in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -212,6 +208,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = X6KUJJ5AH7;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
@@ -276,6 +273,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = X6KUJJ5AH7;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
@@ -307,7 +305,6 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"Kids Story App/Preview Content\"";
-				DEVELOPMENT_TEAM = X6KUJJ5AH7;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Kids-Story-App-Info.plist";
@@ -340,7 +337,6 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"Kids Story App/Preview Content\"";
-				DEVELOPMENT_TEAM = X6KUJJ5AH7;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Kids-Story-App-Info.plist";

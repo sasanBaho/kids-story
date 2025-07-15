@@ -11,6 +11,7 @@ struct GenerateStoryView: View {
     var categoryName: CategoryName
     
     @EnvironmentObject var subMgr: SubscriptionManager
+    @EnvironmentObject var audioCredits: AudioCreditsModel
     
     @State private var showErrorAlert = false
     @State private var errorMessage = ""
@@ -37,6 +38,8 @@ struct GenerateStoryView: View {
     }
     
     var body: some View {
+        let validation = storyGenerator.storyDescriptionValidation
+        
         NavigationStack {
             ZStack {
                 // 1. Background tap area
@@ -67,7 +70,7 @@ struct GenerateStoryView: View {
                         
                         RoundedButton(
                             title: "Create my story!",
-                            backgroundColor: .mainBlue,
+                            backgroundColor: !validation.isValid ? .gray : Color.mainBlue,
                             textColor: .white
                         ) {
                             if storyGenerator.storyDescription.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
@@ -82,6 +85,7 @@ struct GenerateStoryView: View {
                                 viewModel.dismissKeyboard()
                             }
                         }
+                        .disabled(!validation.isValid)
                                                 
                         if storyGenerator.kidsName.isEmpty {
                             Button(action: {
@@ -150,7 +154,8 @@ struct GenerateStoryView: View {
                     storyLanguage: storyGenerator.language.displayName,
                     isBookmarked: false,
                     storyId: "",
-                    isSubscribed: $subMgr.isSubscribed
+                    isSubscribed: $subMgr.isSubscribed,
+                    audioCredits: audioCredits
                 )
                 .presentationDetents([.fraction(1.0)])
                 .presentationDragIndicator(.visible)

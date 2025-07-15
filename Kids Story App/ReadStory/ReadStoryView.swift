@@ -12,6 +12,7 @@ import RevenueCatUI
 
 struct ReadStoryView: View {
     @Environment(\.dismiss) var dismiss
+    @EnvironmentObject var audioCredits: AudioCreditsModel
     @Binding var isSubscribed: Bool
     
     @ObservedObject var viewModel: GenerateStoryViewModel
@@ -25,7 +26,7 @@ struct ReadStoryView: View {
     @State private var shareItems: [Any] = []
 
     var canPlay: Bool {
-      isSubscribed || hasWatchedAd
+      isSubscribed || hasWatchedAd || audioCredits.freeAudioPlayCount > 0
     }
     
     let storyDescription: String
@@ -37,7 +38,8 @@ struct ReadStoryView: View {
         storyLanguage: String,
         isBookmarked: Bool,
         storyId: String,
-        isSubscribed: Binding<Bool>
+        isSubscribed: Binding<Bool>,
+        audioCredits: AudioCreditsModel
     ) {
         self.viewModel = viewModel
         self.storyDescription = storyDescription
@@ -46,7 +48,14 @@ struct ReadStoryView: View {
         self._isSubscribed = isSubscribed
         // initialize audioVM with the title/text that will be populated
         _isBookmarked   = State(initialValue: isBookmarked)
-        _audioVM = StateObject(wrappedValue: ReadStoryViewModel(storyVM: viewModel))
+        
+        let uid = try? AuthenticationManager.shared.getAuthenticatedUser().uid
+        _audioVM = StateObject(wrappedValue: ReadStoryViewModel(
+            storyVM: viewModel,
+            isSubscribed: isSubscribed.wrappedValue,
+            audioCredits: audioCredits,
+            userId: uid
+        ))
     }
     
     var fontSizeSelector: some View {
@@ -60,15 +69,40 @@ struct ReadStoryView: View {
     
     var body: some View {
         VStack(spacing: 16) {
-            // Close Button
-            HStack {
-                Spacer()
-                CloseButton(action: {
-                    dismiss()
-                    audioVM.stopAudio()
-                })
-                .padding()
+            ZStack {
+                VStack {
+                    if !isSubscribed {
+                        Text("You have \(audioCredits.freeAudioPlayCount) free plays left")
+                            .font(.caption)
+                            .foregroundColor(.mainDarkGrey)
+                            .padding(.horizontal, 5)
+                            .padding(.vertical, 5)
+                            .background(audioCredits.freeAudioPlayCount == 0 ? .red.opacity(0.5) : Color.mainLightGreen.opacity(0.5))
+                            .cornerRadius(8)
+                        
+                        if audioCredits.freeAudioPlayCount == 0 {
+                            Text("Subscibe to unlimited plays")
+                                .padding(.top, 8)
+                                .font(.ArialRoundedBold(size: 12))
+                                .foregroundStyle(.mainBlue)
+                                .underline(true)
+                                .onTapGesture {
+                                    showPaywall = true
+                                }
+                        }
+                    }
+                }
+
+                HStack {
+                    Spacer()
+                    CloseButton(action: {
+                        dismiss()
+                        audioVM.stopAudio()
+                    })
+                    .padding()
+                }
             }
+            .padding(.top, 16)
             
             // Top controls: Font Size & Dark Mode
             HStack {
@@ -121,6 +155,7 @@ struct ReadStoryView: View {
                             .font(.ArialRounded(size: audioVM.fontSize))
                             .foregroundStyle(audioVM.isLightMode ? .black : .white)
                             .padding()
+                            .padding(.bottom, 30)
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -184,7 +219,12 @@ struct ReadStoryView: View {
                     
                     // PLAY BUTTON
                     Button {
-                        audioVM.togglePlayback()
+                        if canPlay || audioVM.isPlaying {
+                            audioVM.togglePlayback()
+                        } else {
+                            showPaywall = true
+                        }
+                        
                     } label: {
                         if audioVM.isAudioLoading {
                             ProgressView()

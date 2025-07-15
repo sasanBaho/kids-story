@@ -30,6 +30,7 @@ struct Kids_Story_AppApp: App {
     @StateObject private var subscriptionManager = SubscriptionManager()
     @StateObject private var authViewModel = AuthenticationViewModel()
     @StateObject private var updater = VersionUpdater()
+    @StateObject private var audioCreditsModel = AudioCreditsModel()
     
     private let apiKey: String = {
         guard let key = Bundle.main.object(
@@ -56,6 +57,15 @@ struct Kids_Story_AppApp: App {
                 if hasSeenOnboarding {
                     TabViewBuilder()
                         .environmentObject(subscriptionManager)
+                        .environmentObject(audioCreditsModel)
+                        .task {
+                                do {
+                                    let user = try AuthenticationManager.shared.getAuthenticatedUser()
+                                    await audioCreditsModel.loadCredits(for: user.uid)
+                                } catch {
+                                    print("User not authenticated: \(error.localizedDescription)")
+                                }
+                            }
                 } else {
                     OnboardingView()
                 }

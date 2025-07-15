@@ -33,9 +33,10 @@ class MyStoriesViewModel: ObservableObject {
     }
 
     func fetchUserStories() async {
-        guard let userId = Auth.auth().currentUser?.uid else { return }
-        
         do {
+            let user = try AuthenticationManager.shared.getAuthenticatedUser()
+            let userId = user.uid
+            
             let userDoc = try await db.collection("users").document(userId).getDocument()
             
             if let storyIds = userDoc.data()?["storiesId"] as? [String] {
@@ -74,10 +75,11 @@ class MyStoriesViewModel: ObservableObject {
     }
     
     func deleteStory(_ story: StoryModel) {
-        guard let userId = Auth.auth().currentUser?.uid else { return }
-
         Task {
             do {
+                let user = try AuthenticationManager.shared.getAuthenticatedUser()
+                let userId = user.uid
+                
                 // 1. Delete the story document from the "stories" collection
                 try await db.collection("stories").document(story.storyId).delete()
                 

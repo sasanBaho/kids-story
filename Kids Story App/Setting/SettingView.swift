@@ -65,6 +65,7 @@ struct SettingView: View {
             }) : nil
             )
         }
+        .modifier(NavigationBarModifier(backgroundColor: .white, titleColor: .mainGreen))
         .sheet(isPresented: $showPaywall) {
             PaywallView(
                 displayCloseButton: true

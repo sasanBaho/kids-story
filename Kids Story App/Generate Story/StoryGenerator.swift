@@ -111,7 +111,7 @@ class StoryGenerator: ObservableObject {
         }
         return (true, nil)
     }
-
+    
     init() {
         self.kidsName = UserDefaults.standard.string(forKey: "kidsName") ?? ""
         self.useKidsName = UserDefaults.standard.bool(forKey: "useKidsName")
@@ -121,77 +121,83 @@ class StoryGenerator: ObservableObject {
     }
     
     func getPrompt(with categoryName: CategoryName) -> String {
-        var finalPrompt: String
-        
         switch categoryName {
         case .biography:
-            finalPrompt = biographyPrompt()
+            return biographyPrompt()
         case .country:
-            finalPrompt = cityPrompt()
+            return cityPrompt()
         default:
-            finalPrompt = prompt
+            return generalPrompt()
         }
-        
-        return finalPrompt
     }
-
-    private var prompt: String {
-        let storyTitle = "Make title in this format: 'Title: The title of story'."
-        var basePrompt = "Generate a story. \(storyTitle)"
+    
+    private func generalPrompt() -> String {
+        var basePrompt = "Generate a story and \(titleLineInstruction())\n"
         
-        basePrompt += "Check the \(storyDescription) and make sure it is appropriate for children.\n\n"
-        basePrompt += "If  \(storyDescription) contains any item of \(rule.bannedWords) in any language, the story will not be generated."
+        basePrompt += commonSafetyInstructions()
         
         if useKidsName && !kidsName.isEmpty {
             basePrompt += "For a child named \(kidsName), "
         }
-
-        basePrompt += "Age range: \(kidsAge.rawValue) but don't mention age if it is not in the story description."
-        basePrompt += "Story length: \(storyTime.rawValue) paragraphs. "
-        basePrompt += "Language: \(language.rawValue). "
-
+        
+        basePrompt += sharedSettings(for: .general)
+        
         if !storyDescription.isEmpty {
             basePrompt += "Story theme: \(storyDescription)."
         } else {
             basePrompt += "Use a general children's story theme."
         }
         
-        basePrompt += "Ensure the response format is:\n\nTitle: [Story Title]\n\n[Story Content]"
-        
+        basePrompt += outputFormatInstruction()
         return basePrompt
     }
-    
+
     private func biographyPrompt() -> String {
-        let titleInstruction = "Make the title line look like:\n\nTitle: Biography of \(storyDescription)\n\n"
-        
-        var p = "Check the \(storyDescription) and make sure it is appropriate for children.\n\n"
-        p += "If  \(storyDescription) contains any item of \(rule.bannedWords) in any language, the story will not be generated."
-        
-        p += "Write a clear, kid-friendly biography of \(storyDescription). \(titleInstruction)"
-        
-        p += "Age range: \(kidsAge.rawValue). "
-        p += "Length: \(storyTime.rawValue) paragraphs. "
-        p += "Language: \(language.rawValue). "
-        
+        var p = commonSafetyInstructions()
+        p += "Write a clear, kid-friendly biography of \(storyDescription) and \(titleLineInstruction())"
+        p += sharedSettings(for: .biography)
         p += "Include simple explanations of their early life, key achievements, and invention or success. "
-        p += "Ensure the response is exactly formatted as:\n\nTitle: [Biography Title]\n\n[Biography Text]"
+        p += outputFormatInstruction()
+        return p
+    }
+
+    private func cityPrompt() -> String {
+        var p = commonSafetyInstructions()
+        p += "Write a clear, kid-friendly description of \(storyDescription) and \(titleLineInstruction())"
+        p += sharedSettings(for: .country)
+        p += "Include top tourist spots, places to visit, famous foods or festivals. "
+        p += outputFormatInstruction()
         return p
     }
     
-    private func cityPrompt() -> String {
-        let titleInstruction = "Make the title line look like:\n\nTitle: \(storyDescription)\n\n"
+    // MARK: - Helper Methods
+    
+    private func commonSafetyInstructions() -> String {
+        let preview = rule.bannedWords.prefix(10).joined(separator: ", ") + "..."
+        return """
+        Check the \(storyDescription) and make sure it is appropriate for children.
+        If it contains any item like [\(preview)] or similar in any language, the story will not be generated.
+        """
+    }
+    
+    private func titleLineInstruction() -> String {
+        return "Make title in this format: 'Title: The title of story'."
+    }
+    
+    private func sharedSettings(for category: CategoryName) -> String {
+        var settings = ""
+        settings += "Make it appropriate to age range: \(kidsAge.rawValue)"
         
-        var p = "Check the \(storyDescription) and make sure it is appropriate for children.\n\n"
-        p += "If  \(storyDescription) contains any item of \(rule.bannedWords) in any language, the story will not be generated."
+        if category != .biography && category != .country {
+            settings += " but don't mention age if it is not in the story description."
+        }
         
-        p += "Write a clear, kid-friendly biography of \(storyDescription). \(titleInstruction)"
-
-        p += "Age range: \(kidsAge.rawValue). "
-        p += "Length: \(storyTime.rawValue) paragraphs. "
-        p += "Language: \(language.rawValue). "
-        
-        p += "Include top tourist spots, famous foods or festivals. "
-        p += "Ensure the response is exactly formatted as:\n\nTitle: [Guide Title]\n\n[Guide Text]"
-        return p
+        settings += ". Length: \(storyTime.rawValue) paragraphs. "
+        settings += "Language: \(language.rawValue). "
+        return settings
+    }
+    
+    private func outputFormatInstruction() -> String {
+        return "Ensure the response format is:\n\nTitle: [Story Title]\n\n[Story Content]"
     }
 }

@@ -7,10 +7,6 @@
 
 import SwiftUI
 
-import SwiftUI
-
-import SwiftUI
-
 struct NavigationBarModifier: ViewModifier {
     var backgroundColor: Color
     var titleColor: Color = .white

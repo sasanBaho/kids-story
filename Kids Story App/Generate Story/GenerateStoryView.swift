@@ -147,7 +147,7 @@ struct GenerateStoryView: View {
                     showKidInfoPopup = true
                 }
             }
-            .sheet(isPresented: $viewModel.showReadingView) {
+            .fullScreenCover(isPresented: $viewModel.showReadingView) {
                 ReadStoryView(
                     viewModel: viewModel,
                     storyDescription: storyGenerator.storyDescription,

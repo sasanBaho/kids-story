@@ -29,6 +29,12 @@ struct OnboardingView: View {
             imageName: "idea-categories",
             title: "Endless Story Ideas",
             subtitle: "Browse themed categories \nSave your child’s favorite story to listen to at bedtime!"
+        ),
+        OnboardingPage(
+            id: 3,
+            imageName: "bookmark",
+            title: "Save Your Favorite Stories",
+            subtitle: "Tap the bookmark to keep your best stories in one place and listen to stories you love—anytime, anywhere."
         )
     ]
     

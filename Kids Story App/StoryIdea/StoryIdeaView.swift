@@ -30,7 +30,7 @@ struct StoryIdeaView: View {
 
             ScrollView {
                 VStack(alignment: .leading, spacing: 10) {
-                    ForEach(categories, id: \.id) { category in
+                    ForEach(Array(categories.enumerated()), id: \.element.id) { index, category in
                         let isOpen = expandedCategories[category.id] ?? false
                         let iconName = category.name.rawValue
 
@@ -47,7 +47,6 @@ struct StoryIdeaView: View {
                                 selectedTab      = 0
                             }
                         )
-                        .padding(.bottom, category.id == categories.last?.id ? 0 : 10)
 
                         if category.id != categories.last?.id {
                             Divider()
@@ -56,8 +55,8 @@ struct StoryIdeaView: View {
                         }
                     }
                 }
-                .padding()
             }
+            .modifier(NavigationBarModifier(backgroundColor: .white, titleColor: .mainGreen))
             .navigationTitle("Story Ideas")
             .navigationBarTitleDisplayMode(.inline)
             .navigationBarBackButtonHidden()

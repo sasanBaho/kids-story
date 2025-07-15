@@ -98,10 +98,9 @@ struct StoryIdeaCard: View {
                     }
                 }
             }
-            .padding(.leading, 15)
+            .padding(.horizontal, 15)
             .animation(.easeInOut, value: showAllItems)
         }
-        .padding(.bottom, 10)
     }
 
     private var itemsToShow: [String] {

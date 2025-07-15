@@ -72,7 +72,7 @@ struct ReadStoryView: View {
             ZStack {
                 VStack {
                     if !isSubscribed {
-                        Text("You have \(audioCredits.freeAudioPlayCount) free plays left")
+                        Text("\(audioCredits.freeAudioPlayCount) free audio plays left")
                             .font(.caption)
                             .foregroundColor(.mainDarkGrey)
                             .padding(.horizontal, 5)

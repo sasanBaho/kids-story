@@ -19,6 +19,7 @@ struct KidInfoPopupView: View {
                 CloseButton(action: {
                     isPresented = false
                 })
+                .padding(.top, 20)
             }
 
             // Content

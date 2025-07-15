@@ -83,7 +83,7 @@ struct MyStoriesView: View {
             viewModel.filterStoriesByLanguage()
         }
         // Show the sheet when a story is selected
-        .sheet(item: $selectedStory) { story in
+        .fullScreenCover(item: $selectedStory) { story in
             ReadStoryView(
                 viewModel: {
                     let vm = GenerateStoryViewModel()

@@ -9,6 +9,7 @@ import FirebaseFirestore
 import SwiftUICore
 
 enum CategoryName: String {
+    case general
     case friendship
     case country
     case motivation
@@ -26,6 +27,7 @@ enum CategoryName: String {
         case .adventure:  return "Adventure & Exploration"
         case .hardwork:   return "Perseverance & Hard Work"
         case .scienceFiction: return "Science Fiction"
+        case .general: return "General"
         }
     }
 }

@@ -260,7 +260,7 @@ struct ReadStoryView: View {
                                     return
                                 }
                                 do {
-                                    try await audioVM.deleteStoryFromFirestore(storyId)
+                                    try await audioVM.deleteStoryFromFirestore(storyId, audioURL: viewModel.audioURL)
                                     isBookmarked = false
                                 } catch {
                                     print("Failed to delete story: \(error.localizedDescription)")

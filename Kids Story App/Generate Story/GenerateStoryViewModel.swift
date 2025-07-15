@@ -17,6 +17,7 @@ struct StoryModel: Codable, Identifiable {
     let language: String
     var title: String
     let text: String
+    var audioURL: String?
     
     var id: String {
         storyId
@@ -33,6 +34,7 @@ class GenerateStoryViewModel: ObservableObject {
     @Published var generatedStory: String?
     @Published var showReadingView: Bool = false
     @Published var selectedVoice: OpenAITTS.VoiceType = .alloy
+    @Published var audioURL: String? = nil
     
     private let deepSeekService = DeepSeekService()
     

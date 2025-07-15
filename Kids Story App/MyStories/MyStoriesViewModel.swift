@@ -8,6 +8,7 @@
 import Foundation
 import FirebaseFirestore
 import FirebaseAuth
+import FirebaseStorage
 
 class MyStoriesViewModel: ObservableObject {
     @Published var stories: [StoryModel] = []
@@ -53,7 +54,8 @@ class MyStoriesViewModel: ObservableObject {
                             description: data["description"] as? String ?? "",
                             language: data["language"] as? String ?? "",
                             title: data["title"] as? String ?? "", 
-                            text: data["text"] as? String ?? ""
+                            text: data["text"] as? String ?? "",
+                            audioURL: data["audioURL"] as? String
                         )
                         fetchedStories.append(story)
                     }
@@ -87,6 +89,11 @@ class MyStoriesViewModel: ObservableObject {
                 try await db.collection("users").document(userId).updateData([
                     "storiesId": FieldValue.arrayRemove([story.storyId])
                 ])
+                
+                if let audioURL = story.audioURL {
+                    let storageRef = Storage.storage().reference().child("story_audios/\(story.storyId).mp3")
+                    try? await storageRef.delete()
+                }
                 
                 // 3. Remove the story locally
                 await MainActor.run {

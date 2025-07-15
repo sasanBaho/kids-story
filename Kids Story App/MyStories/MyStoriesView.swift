@@ -92,6 +92,7 @@ struct MyStoriesView: View {
                     vm.storyLanguage  = story.language
                     vm.selectedVoice  = selectedVoice
                     vm.isLoading      = false
+                    vm.audioURL       = story.audioURL
                     return vm
                 }(),
                 storyDescription: story.description,

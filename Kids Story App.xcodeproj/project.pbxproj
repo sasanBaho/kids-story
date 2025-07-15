@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		BE91F74C2E25DFF100DCEAEF /* FirebaseStorage in Frameworks */ = {isa = PBXBuildFile; productRef = BE91F74B2E25DFF100DCEAEF /* FirebaseStorage */; };
 		BEA1DB0A2E1A238300FCC5F6 /* FirebaseRemoteConfig in Frameworks */ = {isa = PBXBuildFile; productRef = BEA1DB092E1A238300FCC5F6 /* FirebaseRemoteConfig */; };
 		BEAA10072D84A77300174FBC /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = BEAA10062D84A77300174FBC /* FirebaseAuth */; };
 		BEAA10092D84A77300174FBC /* FirebaseAuthCombine-Community in Frameworks */ = {isa = PBXBuildFile; productRef = BEAA10082D84A77300174FBC /* FirebaseAuthCombine-Community */; };
@@ -41,6 +42,7 @@
 				BEAA10072D84A77300174FBC /* FirebaseAuth in Frameworks */,
 				BEAA100D2D84A77300174FBC /* FirebaseFirestore in Frameworks */,
 				BEB303862E0757D700CDD41E /* RevenueCatUI in Frameworks */,
+				BE91F74C2E25DFF100DCEAEF /* FirebaseStorage in Frameworks */,
 				BEB303892E075A5700CDD41E /* StoreKit.framework in Frameworks */,
 				BEB303842E0757D700CDD41E /* RevenueCat in Frameworks */,
 				BEAA100B2D84A77300174FBC /* FirebaseCore in Frameworks */,
@@ -108,6 +110,7 @@
 				BEB303832E0757D700CDD41E /* RevenueCat */,
 				BEB303852E0757D700CDD41E /* RevenueCatUI */,
 				BEA1DB092E1A238300FCC5F6 /* FirebaseRemoteConfig */,
+				BE91F74B2E25DFF100DCEAEF /* FirebaseStorage */,
 			);
 			productName = "Kids Story App";
 			productReference = BECB5E952D6FE7CF0070C018 /* Kids Story App.app */;
@@ -404,6 +407,11 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		BE91F74B2E25DFF100DCEAEF /* FirebaseStorage */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = BEAA10052D84A77300174FBC /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseStorage;
+		};
 		BEA1DB092E1A238300FCC5F6 /* FirebaseRemoteConfig */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = BEAA10052D84A77300174FBC /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;

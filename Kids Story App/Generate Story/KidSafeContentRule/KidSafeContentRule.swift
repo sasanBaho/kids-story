@@ -18,7 +18,7 @@ struct KidSafeContentRule: ValidationRule {
         "drug", "drugs", "cocaine", "weed", "marijuana", "heroin", "meth", "lsd", "ecstasy", "opioid",
         "violence", "violent", "murder", "kill", "suicide", "blood", "gore", "rape", "abuse", "terror",
         "bomb", "gun", "weapon", "knife", "shoot", "stab",
-        "racist", "racism", "homophobic", "transphobic", "hate", "hateful",
+        "racist", "racism", "homophobic", "transphobic", "hateful",
         "slut", "whore", "bitch", "bastard", "damn", "fuck", "shit", "asshole", "dick", "cock", "pussy",
         "strip", "escort", "prostitute", "incest", "bestiality", "hell", "crap", "masturbation", "orgasm",
         "pornography", "dildo", "anal", "vagina", "penis","torture", "rape"

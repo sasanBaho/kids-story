@@ -8,6 +8,7 @@
 import SwiftUI
 import FirebaseFirestore
 import AVFoundation
+import FirebaseStorage
 
 enum TTSAudioError: Error {
     case invalidURL
@@ -55,6 +56,7 @@ class ReadStoryViewModel: NSObject, ObservableObject {
     private var isSubscribed: Bool = false
     private var audioCredits: AudioCreditsModel? = nil
     private var userId: String? = nil
+    private var audioURL: String? = nil
     
     init(storyVM: GenerateStoryViewModel, isSubscribed: Bool, audioCredits: AudioCreditsModel, userId: String?) {
         self.storyVM = storyVM
@@ -104,40 +106,67 @@ class ReadStoryViewModel: NSObject, ObservableObject {
     
     func togglePlayback() {
         playBackgroundMusic()
-        
-        // If already playing, stop both story audio & BGM
+
         if isPlaying {
-            pauseAudio()
-            stopBackgroundMusic()
-            isPlaying = false
-            UIApplication.shared.isIdleTimerDisabled = false
+            stopAllPlayback()
             return
         }
 
-        // If TTS is already loaded, just start playback & BGM
         if playerReady {
-            guard isSubscribed || (audioCredits?.freeAudioPlayCount ?? 0) > 0 else {
-                errorMessage = "You’ve used all your free audio plays."
-                return
-            }
-            playAudio()
-            isPlaying = true
-            UIApplication.shared.isIdleTimerDisabled = true
+            playIfPermitted()
             return
         }
-        
-        // Otherwise, kick off loading + playback
+
+        if let url = storyVM.audioURL, !url.isEmpty {
+            loadAndPlayStoredAudio(from: url)
+            return
+        }
+
+        generateAndPlayTTS()
+    }
+    
+    private func stopAllPlayback() {
+        pauseAudio()
+        stopBackgroundMusic()
+        isPlaying = false
+        UIApplication.shared.isIdleTimerDisabled = false
+    }
+
+    private func playIfPermitted() {
+        guard isSubscribed || (audioCredits?.freeAudioPlayCount ?? 0) > 0 else {
+            errorMessage = "You’ve used all your free audio plays."
+            return
+        }
+        playAudio()
+        isPlaying = true
+        UIApplication.shared.isIdleTimerDisabled = true
+    }
+
+    private func loadAndPlayStoredAudio(from url: String) {
         isAudioLoading = true
         Task {
             do {
-                // **Fetch the latest** title & text directly
+                try await loadAudioFromURL(url)
+                isAudioLoading = false
+                playAudio()
+                isPlaying = true
+            } catch {
+                errorMessage = "Failed to load saved audio: \(error.localizedDescription)"
+                isAudioLoading = false
+            }
+        }
+    }
+    
+    private func generateAndPlayTTS() {
+        isAudioLoading = true
+        Task {
+            do {
                 let fullText = storyVM.storyTitle + " " + storyVM.storyText
                 audioData = try await openAITTS.generateSpeech(
                     from: fullText,
                     voice: storyVM.selectedVoice
                 )
 
-                // Create & prepare the audio player
                 audioPlayer = try AVAudioPlayer(
                     data: audioData!,
                     fileTypeHint: AVFileType.mp3.rawValue
@@ -145,14 +174,12 @@ class ReadStoryViewModel: NSObject, ObservableObject {
                 audioPlayer?.delegate = self
                 audioPlayer?.prepareToPlay()
 
-                // Mark as ready & stop spinner
                 playerReady = true
                 isAudioLoading = false
 
-                // Now actually play
                 playAudio()
                 isPlaying = true
-                
+
                 if !isSubscribed, let uid = userId {
                     await audioCredits?.decrementCredits(for: uid)
                 }
@@ -164,7 +191,6 @@ class ReadStoryViewModel: NSObject, ObservableObject {
         }
     }
 
-    
     func pauseAudio() {
         audioPlayer?.pause()
         stopProgressTimer()
@@ -227,9 +253,18 @@ class ReadStoryViewModel: NSObject, ObservableObject {
     ) async throws -> String {
         let user = try AuthenticationManager.shared.getAuthenticatedUser()
         let userId = user.uid
-        
         let storyRef = db.collection("stories").document()
         let storyId = storyRef.documentID
+        
+        // 1. Upload audio to Firebase Storage
+        var audioURLString: String? = nil
+        if let audioData = audioData {
+            let storageRef = Storage.storage().reference()
+                .child("story_audios/\(storyId).mp3")
+            
+            _ = try await storageRef.putDataAsync(audioData)
+            audioURLString = try await storageRef.downloadURL().absoluteString
+        }
 
         let story = StoryModel(
             storyId: storyId,
@@ -238,7 +273,8 @@ class ReadStoryViewModel: NSObject, ObservableObject {
             description: storyDescription,
             language: storyLanguage,
             title: storyTitle,
-            text: storyText
+            text: storyText,
+            audioURL: audioURLString
         )
         
         try await storyRef.setData([
@@ -248,7 +284,8 @@ class ReadStoryViewModel: NSObject, ObservableObject {
             "description": story.description,
             "language": story.language,
             "title": story.title,
-            "text": story.text
+            "text": story.text,
+            "audioURL": audioURLString ?? ""
         ])
         
         try await db.collection("users").document(userId).updateData([
@@ -259,7 +296,7 @@ class ReadStoryViewModel: NSObject, ObservableObject {
     }
 
     
-    func deleteStoryFromFirestore(_ storyId: String) async throws {
+    func deleteStoryFromFirestore(_ storyId: String, audioURL: String?) async throws {
         let user = try AuthenticationManager.shared.getAuthenticatedUser()
         let userId = user.uid
 
@@ -270,11 +307,39 @@ class ReadStoryViewModel: NSObject, ObservableObject {
         try await db.collection("users").document(userId).updateData([
             "storiesId": FieldValue.arrayRemove([storyId])
         ])
+        
+        // 3. Delete associated audio from Firebase Storage (if available)
+        if let urlString = audioURL,
+           let url = URL(string: urlString),
+           let path = url.pathComponents.last,
+           !path.isEmpty {
+            
+            let storageRef = Storage.storage().reference().child("story_audios/\(storyId).mp3")
+            do {
+                try await storageRef.delete()
+                print("Audio deleted successfully for story: \(storyId)")
+            } catch {
+                print("Failed to delete audio from storage: \(error.localizedDescription)")
+                // Optional: You can choose to rethrow or ignore
+            }
+        }
     }
     
     func seek(to time: Double) {
         audioPlayer?.currentTime = time
         audioProgress = time
+    }
+    
+    func loadAudioFromURL(_ urlString: String) async throws {
+        guard let url = URL(string: urlString) else { throw TTSAudioError.invalidURL }
+        
+        let (data, _) = try await URLSession.shared.data(from: url)
+        self.audioData = data
+        
+        audioPlayer = try AVAudioPlayer(data: data, fileTypeHint: AVFileType.mp3.rawValue)
+        audioPlayer?.delegate = self
+        audioPlayer?.prepareToPlay()
+        playerReady = true
     }
     
     private func startProgressTimer() {

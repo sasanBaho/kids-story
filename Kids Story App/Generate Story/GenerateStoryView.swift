@@ -5,6 +5,7 @@
 //  Created by Sasan Baho on 2025-03-09.
 //
 import SwiftUI
+import RevenueCatUI
 
 struct GenerateStoryView: View {
     var initialPrompt: String
@@ -19,6 +20,7 @@ struct GenerateStoryView: View {
     @State private var showKidInfoPopup = false
     @State private var showConfirmRandomStoryAlert = false
     @State private var navigateToStoryIdea = false
+    @State var showPaywall = false
     
     @Binding var selectedTab: Int
     
@@ -146,6 +148,11 @@ struct GenerateStoryView: View {
                     hasLaunchedBefore = true
                     showKidInfoPopup = true
                 }
+                if !subMgr.isSubscribed && !subMgr.didShowPaywallThisSession {
+                    showPaywall = true
+                    subMgr.didShowPaywallThisSession = true
+                }
+                
             }
             .fullScreenCover(isPresented: $viewModel.showReadingView) {
                 ReadStoryView(
@@ -170,6 +177,9 @@ struct GenerateStoryView: View {
                 KidInfoPopupView(storyGenerator: storyGenerator, isPresented: $showKidInfoPopup)
                     .presentationDetents([.fraction(0.3)])
                     .presentationDragIndicator(.visible)
+            }
+            .fullScreenCover(isPresented: $showPaywall) {
+                PaywallView()
             }
         }
     }

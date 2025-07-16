@@ -32,6 +32,8 @@ struct Kids_Story_AppApp: App {
     @StateObject private var updater = VersionUpdater()
     @StateObject private var audioCreditsModel = AudioCreditsModel()
     
+    @State private var shouldShowPaywall = false
+    
     private let apiKey: String = {
         guard let key = Bundle.main.object(
           forInfoDictionaryKey: "RevenuecatAIApiKey"
@@ -52,7 +54,7 @@ struct Kids_Story_AppApp: App {
     var body: some Scene {
         WindowGroup {
             if updater.needsForceUpdate {
-                    ForceUpdateView()
+                ForceUpdateView()
             } else {
                 if hasSeenOnboarding {
                     TabViewBuilder()

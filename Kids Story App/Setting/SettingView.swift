@@ -23,33 +23,52 @@ struct SettingView: View {
         NavigationStack {
             VStack {
                 Form {
-                    //if !subMgr.isSubscribed {
+                    if !subMgr.isSubscribed {
                         // MARK: - Subscription
                         Section(header:
                                     Text("Account")
                             .foregroundStyle(.mainBlue)
                         ) {
-                            Button ("Upgrade for unlimited audio"){
+                            Button ("Subscribe for unlimited audio"){
                                 showPaywall = true
                             }
                         }
-                    //}
+                    }
                     
                     // MARK: - App Info
                     Section(header:
                                 Text("Information")
                         .foregroundStyle(.mainBlue)
                     ) {
-                        NavigationLink("Terms and Conditions") {
-                            // Navigate to TermsView()
+                        NavigationLink("Privacy policy") {
+                            PrivacyPolicyView()
                         }
-                        NavigationLink("Contact Us") {
-                            // Navigate to ContactView()
+                        
+                        NavigationLink("Terms of Use") {
+                            TermsOfUse()
                         }
-                        NavigationLink("Rules") {
-                            // Navigate to RulesView()
+                        
+                        NavigationLink("FAQ") {
+                            FAQView()
                         }
-                        Link("Community Website", destination: URL(string: "https://yourcommunitysite.com")!)
+                       
+                    }
+                    
+                    // MARK: - App Info
+                    Section(header:
+                                Text("Connect With Us")
+                        .foregroundStyle(.mainBlue)
+                    ) {
+                       
+                        NavigationLink("Review app") {
+                            // link to app store
+                        }
+                        
+                        NavigationLink("Send feedback") {
+                            // a webform on website
+                        }
+
+                        Link("Community Website", destination: URL(string: "kidsStory.app/community")!)
                             .foregroundStyle(.black)
                     }
                     

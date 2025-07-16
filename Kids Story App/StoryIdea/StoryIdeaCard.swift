@@ -33,7 +33,7 @@ struct StoryIdeaCard: View {
                 
                 Spacer()
             }
-            .padding(.leading, 15)
+            .padding([.leading, .top], 15)
 
             VStack(spacing: 0) {
                 VStack(alignment: .leading, spacing: 0) {

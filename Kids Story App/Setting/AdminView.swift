@@ -10,6 +10,7 @@ import SwiftUI
 struct AdminView: View {
     @Environment(\.dismiss) var dismiss
     @AppStorage("hasSeenOnboarding") private var hasSeenOnboarding = false
+    @State var userId: String? = ""
     
     var body: some View {
         VStack {
@@ -29,6 +30,14 @@ struct AdminView: View {
             .padding()
             
             List {
+                if let userId {
+                    Text("userId: \( userId)")
+                        .font(.ArialRoundedBold(size: 12))
+                        .onTapGesture {
+                            UIPasteboard.general.string = userId
+                        }
+                }
+                
                 
                 Button("Show Onboarding", action: {
                     hasSeenOnboarding = false
@@ -36,6 +45,13 @@ struct AdminView: View {
                 
             }
             .listStyle(.plain)
+            
+        }
+        .onAppear {
+            Task {
+                let user = try AuthenticationManager.shared.getAuthenticatedUser()
+                userId = user.uid
+            }
         }
     }
 }

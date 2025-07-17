@@ -294,7 +294,6 @@ class ReadStoryViewModel: NSObject, ObservableObject {
         
         return storyId
     }
-
     
     func deleteStoryFromFirestore(_ storyId: String, audioURL: String?) async throws {
         let user = try AuthenticationManager.shared.getAuthenticatedUser()

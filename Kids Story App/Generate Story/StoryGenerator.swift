@@ -132,7 +132,7 @@ class StoryGenerator: ObservableObject {
     }
     
     private func generalPrompt() -> String {
-        var basePrompt = "Generate a story and \(titleLineInstruction())\n"
+        var basePrompt = "Generate a kids friendly story and \(titleLineInstruction())\n"
         
         basePrompt += commonSafetyInstructions()
         

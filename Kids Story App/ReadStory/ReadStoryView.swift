@@ -70,28 +70,7 @@ struct ReadStoryView: View {
     var body: some View {
         VStack(spacing: 16) {
             ZStack {
-                VStack {
-                    if !isSubscribed {
-                        Text("\(audioCredits.freeAudioPlayCount) free audio plays left")
-                            .font(.caption)
-                            .foregroundColor(.mainDarkGrey)
-                            .padding(.horizontal, 5)
-                            .padding(.vertical, 5)
-                            .background(audioCredits.freeAudioPlayCount == 0 ? .red.opacity(0.5) : Color.mainLightGreen.opacity(0.5))
-                            .cornerRadius(8)
-                        
-                        if audioCredits.freeAudioPlayCount == 0 {
-                            Text("Subscibe to unlimited plays")
-                                .padding(.top, 8)
-                                .font(.ArialRoundedBold(size: 12))
-                                .foregroundStyle(.mainBlue)
-                                .underline(true)
-                                .onTapGesture {
-                                    showPaywall = true
-                                }
-                        }
-                    }
-                }
+                FreeAudioCounter(isSubscribed: isSubscribed, showPaywall: $showPaywall)
 
                 HStack {
                     Spacer()
@@ -177,7 +156,7 @@ struct ReadStoryView: View {
                 
                 HStack {
                     
-                    // Voice selector button
+                    // Background Music selector button
                     Menu {
                         ForEach(BGMusicType.allCases, id: \.self) { music in
                             Button {

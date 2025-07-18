@@ -28,7 +28,7 @@ struct StoryIdeaView: View {
                         .foregroundColor(.mainLightGrey)
                         .lineLimit(nil)
                 } else {
-                    VStack {
+                    ScrollView  {
                         HStack {
                             TextField("Search ideas ...", text: $viewModel.searchText)
                                 .textFieldStyle(RoundedBorderTextFieldStyle())
@@ -42,7 +42,6 @@ struct StoryIdeaView: View {
                         
                         if viewModel.searchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
                             // Default category list
-                            ScrollView {
                                 VStack(alignment: .leading, spacing: 10) {
                                     ForEach(Array(categories.enumerated()), id: \.element.id) { index, category in
                                         let isOpen = expandedCategories[category.id] ?? false
@@ -69,7 +68,6 @@ struct StoryIdeaView: View {
                                         }
                                     }
                                 }
-                            }
                         } else {
                             // Search results
                             if viewModel.results.isEmpty {
@@ -82,7 +80,6 @@ struct StoryIdeaView: View {
                                 Blobs()
                                     .frame(width: 300, height: 300)
                             } else {
-                                ScrollView {
                                     VStack(spacing: 12) {
                                         ForEach(viewModel.results, id: \.self) { idea in
                                             if let category = categories.first(where: { $0.ideas.contains(idea) }) {
@@ -101,7 +98,7 @@ struct StoryIdeaView: View {
                                         }
                                     }
                                     .padding(.top)
-                                }
+                                
                             }
                         }
                     }

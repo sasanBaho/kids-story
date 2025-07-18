@@ -18,40 +18,91 @@ struct StoryIdeaView: View {
     
     var body: some View {
         let categories = viewModel.storyIdeaCategories
-
+        
         NavigationStack {
-            if categories.isEmpty {
-                Text(viewModel.errorMessage ?? "Sorry, something went wrong. Please try again later.")
-                    .padding()
-                    .font(.ArialRounded(size: 17))
-                    .foregroundColor(.mainLightGrey)
-                    .lineLimit(nil)
-            }
-
-            ScrollView {
-                VStack(alignment: .leading, spacing: 10) {
-                    ForEach(Array(categories.enumerated()), id: \.element.id) { index, category in
-                        let isOpen = expandedCategories[category.id] ?? false
-                        let iconName = category.name.rawValue
-
-                        StoryIdeaCard(
-                            category: category,
-                            isExpanded: isOpen,
-                            icon: iconName,
-                            onToggleExpand: {
-                                expandedCategories[category.id] = !(expandedCategories[category.id] ?? false)
-                            },
-                            onTap: { catName, prompt in
-                                selectedPrompt   = prompt
-                                selectedCategory = catName
-                                selectedTab      = 0
+            VStack {
+                if categories.isEmpty {
+                    Text(viewModel.errorMessage ?? "Sorry, something went wrong. Please try again later.")
+                        .padding()
+                        .font(.ArialRounded(size: 17))
+                        .foregroundColor(.mainLightGrey)
+                        .lineLimit(nil)
+                } else {
+                    VStack {
+                        HStack {
+                            TextField("Search ideas ...", text: $viewModel.searchText)
+                                .textFieldStyle(RoundedBorderTextFieldStyle())
+                                .padding(.leading)
+                            
+                            Image(systemName: "magnifyingglass")
+                                .foregroundColor(.mainGreen)
+                                .padding(.trailing)
+                        }
+                        .padding(.top, 10)
+                        
+                        if viewModel.searchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                            // Default category list
+                            ScrollView {
+                                VStack(alignment: .leading, spacing: 10) {
+                                    ForEach(Array(categories.enumerated()), id: \.element.id) { index, category in
+                                        let isOpen = expandedCategories[category.id] ?? false
+                                        let iconName = category.name.rawValue
+                                        
+                                        StoryIdeaCard(
+                                            category: category,
+                                            isExpanded: isOpen,
+                                            icon: iconName,
+                                            onToggleExpand: {
+                                                expandedCategories[category.id] = !(expandedCategories[category.id] ?? false)
+                                            },
+                                            onTap: { catName, prompt in
+                                                selectedPrompt   = prompt
+                                                selectedCategory = catName
+                                                selectedTab      = 0
+                                            }
+                                        )
+                                        
+                                        if category.id != categories.last?.id {
+                                            Divider()
+                                                .frame(height: 0.5)
+                                                .background(Color.mainLightGreen)
+                                        }
+                                    }
+                                }
                             }
-                        )
-
-                        if category.id != categories.last?.id {
-                            Divider()
-                                .frame(height: 0.5)
-                                .background(Color.mainLightGreen)
+                        } else {
+                            // Search results
+                            if viewModel.results.isEmpty {
+                                Text("No matching ideas found.")
+                                    .foregroundColor(.gray)
+                                    .padding()
+                                
+                                Spacer()
+                                
+                                Blobs()
+                                    .frame(width: 300, height: 300)
+                            } else {
+                                ScrollView {
+                                    VStack(spacing: 12) {
+                                        ForEach(viewModel.results, id: \.self) { idea in
+                                            if let category = categories.first(where: { $0.ideas.contains(idea) }) {
+                                                StoryIdeaCard(
+                                                    category: StoryCategory(id: category.id, name: category.name, ideas: [idea]),
+                                                    isExpanded: true,
+                                                    icon: category.name.rawValue,
+                                                    onToggleExpand: {},
+                                                    onTap: { catName, prompt in
+                                                        selectedPrompt   = prompt
+                                                        selectedCategory = catName
+                                                        selectedTab      = 0
+                                                    }
+                                                )
+                                            }
+                                        }
+                                    }
+                                    .padding(.top)
+                                }
+                            }
                         }
                     }
                 }
@@ -60,12 +111,12 @@ struct StoryIdeaView: View {
             .navigationTitle("Story Ideas")
             .navigationBarTitleDisplayMode(.inline)
             .navigationBarBackButtonHidden()
-        }
-        .task {
-            if !viewModel.hasFetchedCategories {
-                await viewModel.fetchStoryCategories()
+            .task {
+                if !viewModel.hasFetchedCategories {
+                    await viewModel.fetchStoryCategories()
+                }
             }
         }
     }
-
+    
 }

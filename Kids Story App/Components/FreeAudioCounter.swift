@@ -25,7 +25,7 @@ struct FreeAudioCounter: View {
                 
                 if audioCredits.freeAudioPlayCount == 0 {
                     Text("Subscibe to unlimited plays")
-                        .padding(.top, 8)
+                        .padding(.top, 3)
                         .font(.ArialRoundedBold(size: 12))
                         .foregroundStyle(.mainBlue)
                         .underline(true)

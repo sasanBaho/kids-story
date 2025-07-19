@@ -21,12 +21,11 @@ struct ReadStoryView: View {
     @State var showPaywall = false
     @State private var isBookmarked: Bool?
     @State private var storyId: String = ""
-    @State private var hasWatchedAd = false
     @State private var showShareSheet = false
     @State private var shareItems: [Any] = []
 
     var canPlay: Bool {
-      isSubscribed || hasWatchedAd || audioCredits.freeAudioPlayCount > 0
+      isSubscribed || audioCredits.freeAudioPlayCount > 0
     }
     
     let storyDescription: String
@@ -198,7 +197,7 @@ struct ReadStoryView: View {
                     
                     // PLAY BUTTON
                     Button {
-                        if canPlay || audioVM.isPlaying {
+                        if canPlay || audioVM.isPlaying || viewModel.audioURL?.isEmpty == false {
                             audioVM.togglePlayback()
                         } else {
                             showPaywall = true
@@ -309,7 +308,6 @@ struct ReadStoryView: View {
         .onDisappear {
             audioVM.stopAudio()
             audioVM.stopBackgroundMusic()
-            hasWatchedAd = false
         }
         .sheet(isPresented: $showShareSheet) {
             ShareSheet(items: shareItems)

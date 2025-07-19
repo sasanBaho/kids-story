@@ -74,13 +74,15 @@ class ReadStoryViewModel: NSObject, ObservableObject {
         playbackTimer?.invalidate()
     }
     
-    func playAudio() {
+    func playAudio(skipPermissionCheck: Bool = false) {
         UIApplication.shared.isIdleTimerDisabled = true
         guard let player = audioPlayer, playerReady else { return }
         
-        guard isSubscribed || (audioCredits?.freeAudioPlayCount ?? 0) > 0 else {
-            errorMessage = "You’ve used all your free audio plays."
-            return
+        if !skipPermissionCheck {
+            guard isSubscribed || (audioCredits?.freeAudioPlayCount ?? 0) > 0 else {
+                errorMessage = "You’ve used all your free audio plays."
+                return
+            }
         }
         
         // Ensure audio session is properly configured
@@ -148,7 +150,7 @@ class ReadStoryViewModel: NSObject, ObservableObject {
             do {
                 try await loadAudioFromURL(url)
                 isAudioLoading = false
-                playAudio()
+                playAudio(skipPermissionCheck: true)
                 isPlaying = true
             } catch {
                 errorMessage = "Failed to load saved audio: \(error.localizedDescription)"

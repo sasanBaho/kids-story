@@ -34,9 +34,14 @@ struct StoryIdeaView: View {
                                 .textFieldStyle(RoundedBorderTextFieldStyle())
                                 .padding(.leading)
                             
-                            Image(systemName: "magnifyingglass")
-                                .foregroundColor(.mainGreen)
-                                .padding(.trailing)
+                            Button {
+                                viewModel.searchText = ""
+                            } label: {
+                                Image(systemName: viewModel.searchText.isEmpty ? "magnifyingglass" : "xmark.circle")
+                                    .foregroundColor(.mainGreen)
+                                    .padding(.trailing)
+                            }
+
                         }
                         .padding(.top, 10)
                         

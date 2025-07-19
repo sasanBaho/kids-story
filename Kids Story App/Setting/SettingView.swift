@@ -65,7 +65,7 @@ struct SettingView: View {
                         }
                         
                         NavigationLink("Send feedback") {
-                            // a webform on website
+                            ContactFormView()
                         }
 
                         Link("Community Website", destination: URL(string: "kidsStory.app/community")!)

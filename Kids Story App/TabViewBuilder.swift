@@ -23,12 +23,12 @@ struct TabViewBuilder: View {
                 case 0:
                     GenerateStoryView(initialPrompt: selectedPrompt, selectedTab: $selectedTab, categoryName: selectedCategory)
                         .environmentObject(subMgr)
-
                 case 1:
                     MyStoriesView(viewModel: myStoriesViewModel, selectedTab: $selectedTab)
                         .environmentObject(subMgr)
                 case 2:
                     StoryIdeaView(viewModel: ideaViewModel, selectedPrompt: $selectedPrompt, selectedCategory: $selectedCategory, selectedTab: $selectedTab)
+                        .environmentObject(subMgr)
                 case 3:
                     SettingView()
                         .environmentObject(subMgr)

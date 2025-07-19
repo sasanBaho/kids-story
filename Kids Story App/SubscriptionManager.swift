@@ -8,33 +8,53 @@
 import Foundation
 import RevenueCat
 
-/// Manages your RevenueCat configuration and exposes a bindable `isPremium` flag.
-class SubscriptionManager: NSObject, ObservableObject, PurchasesDelegate {
-    @Published var isSubscribed = false
-    @Published var didShowPaywallThisSession = false
-    
+/// Central manager for handling subscription status via RevenueCat.
+class SubscriptionManager: NSObject, ObservableObject {
+    @Published var isSubscribed: Bool = false
+    @Published var didShowPaywallThisSession: Bool = false
+    @Published var subscriptionStatusIsReady = false
+    private var apiKey: String?
+
     override init() {
         super.init()
-        
-        // 1) Configure RevenueCat
-        guard let apiKey = Bundle.main.object(
-            forInfoDictionaryKey: "RevenuecatAIApiKey"
-        ) as? String else {
+        configureRevenueCat()
+        fetchCustomerInfo()
+    }
+
+    /// Initializes RevenueCat with API key and sets delegate
+    private func configureRevenueCat() {
+        guard let key = Bundle.main.object(forInfoDictionaryKey: "RevenuecatAIApiKey") as? String else {
             fatalError("Missing RevenuecatAIApiKey in Info.plist")
         }
+        apiKey = key
         Purchases.logLevel = .debug
-        Purchases.configure(withAPIKey: apiKey)
-        
-        // 2) Listen for entitlement updates
+        Purchases.configure(withAPIKey: key)
         Purchases.shared.delegate = self
     }
-    
-    // PurchasesDelegate callback
-    func purchases(_ purchases: Purchases, receivedUpdated customerInfo: CustomerInfo) {
-        let unlocked = customerInfo.entitlements["premium"]?.isActive == true
+
+    /// Fetches latest customer info and updates `isSubscribed`
+    private func fetchCustomerInfo() {
+        Purchases.shared.getCustomerInfo { [weak self] info, error in
+            guard let self = self, let info = info else {
+                print("Error fetching customer info:", error?.localizedDescription ?? "Unknown error")
+                return
+            }
+            self.updateSubscriptionStatus(from: info)
+        }
+    }
+
+    /// Extracts premium entitlement status
+    private func updateSubscriptionStatus(from info: CustomerInfo) {
+        let hasPremium = info.entitlements["premium"]?.isActive ?? false
         DispatchQueue.main.async {
-            self.isSubscribed = unlocked
+            self.isSubscribed = hasPremium
+            self.subscriptionStatusIsReady = true
         }
     }
 }
 
+extension SubscriptionManager: PurchasesDelegate {
+    func purchases(_ purchases: Purchases, receivedUpdated customerInfo: CustomerInfo) {
+        updateSubscriptionStatus(from: customerInfo)
+    }
+}

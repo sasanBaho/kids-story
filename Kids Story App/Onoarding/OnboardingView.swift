@@ -67,6 +67,7 @@ struct OnboardingView: View {
                     .padding(.trailing)
                     .foregroundStyle(.mainLightGreen)
                     .font(.ArialRoundedBold(size: 14))
+                    .underline()
                 }
                 
                 Spacer()
@@ -75,7 +76,7 @@ struct OnboardingView: View {
                 Button(action: nextAction) {
                     Group {
                             if currentPage < pages.count - 1 {
-                                Image(systemName: "arrow.right")
+                                Image(systemName: "arrow.right.circle.fill")
                                     .font(.title2)
                             } else {
                                 Text("Get Started")

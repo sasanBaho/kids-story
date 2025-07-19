@@ -16,9 +16,13 @@ struct KidInfoPopupView: View {
             // Close Button at top right
             HStack {
                 Spacer()
-                CloseButton(action: {
+                CloseButton(
+                    action: {
                     isPresented = false
-                })
+                    },
+                    icon: storyGenerator.kidsName.isEmpty ? "xmark.circle.fill" : "checkmark.circle.fill",
+                    color: storyGenerator.kidsName.isEmpty ? .mainBlue : .mainGreen
+                )
                 .padding(.top, 20)
             }
 

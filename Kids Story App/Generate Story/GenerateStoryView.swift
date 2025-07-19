@@ -79,6 +79,8 @@ struct GenerateStoryView: View {
                                 showConfirmRandomStoryAlert = true
                             } else {
                                 Task {
+                                    viewModel.storyTitle = ""
+
                                     await viewModel.generateStory(
                                         prompt: storyGenerator.getPrompt(with: categoryName),
                                         storyLanguage: storyGenerator.language.displayName
@@ -148,11 +150,12 @@ struct GenerateStoryView: View {
                     hasLaunchedBefore = true
                     showKidInfoPopup = true
                 }
-                if !subMgr.isSubscribed && !subMgr.didShowPaywallThisSession {
+            }
+            .onReceive(subMgr.$subscriptionStatusIsReady) { ready in
+                if ready && !subMgr.isSubscribed && !subMgr.didShowPaywallThisSession {
                     showPaywall = true
                     subMgr.didShowPaywallThisSession = true
                 }
-                
             }
             .fullScreenCover(isPresented: $viewModel.showReadingView) {
                 ReadStoryView(

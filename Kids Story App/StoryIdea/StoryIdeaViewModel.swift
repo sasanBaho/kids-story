@@ -113,7 +113,6 @@ class StoryIdeaViewModel: ObservableObject {
                 $0.lowercased().contains(query.lowercased())
             }
             return Just(matches)
-                .delay(for: .milliseconds(300), scheduler: RunLoop.main) // simulate slight delay
                 .eraseToAnyPublisher()
         }
 

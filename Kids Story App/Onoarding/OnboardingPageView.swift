@@ -20,17 +20,17 @@ struct OnboardingPageView: View {
     let page: OnboardingPage
     
     var body: some View {
-        VStack(spacing: 30) {
+        VStack {
             Spacer()
          
             Text(page.title)
                 .font(.ArialRoundedBold(size: 28))
                 .fontWeight(.bold)
+                .padding(.top, 40)
                 .multilineTextAlignment(.center)
                 .lineLimit(.max)
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(.horizontal, 40)
-                .padding(.top, 40)
                 .foregroundStyle(.primary)
             
             Blobs(imageName: page.imageName)

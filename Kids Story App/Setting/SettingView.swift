@@ -55,22 +55,25 @@ struct SettingView: View {
                     }
                     
                     // MARK: - App Info
-                    Section(header:
-                                Text("Connect With Us")
-                        .foregroundStyle(.mainBlue)
-                    ) {
-                       
-                        NavigationLink("Review app") {
-                            // link to app store
-                        }
+                    /**
+                     Section(header:
+                                 Text("Connect With Us")
+                         .foregroundStyle(.mainBlue)
+                     ) {
                         
-                        NavigationLink("Send feedback") {
-                            ContactFormView()
-                        }
+                         NavigationLink("Review app") {
+                             // link to app store
+                         }
+                         
+                         NavigationLink("Send feedback") {
+                             //ContactFormView()
+                         }
 
-                        Link("Community Website", destination: URL(string: "kidsStory.app/community")!)
-                            .foregroundStyle(.black)
-                    }
+                         Link("Community Website", destination: URL(string: "kidsStory.app/community")!)
+                             .foregroundStyle(.black)
+                     }
+                     
+                     **/
                     
                 }
             }

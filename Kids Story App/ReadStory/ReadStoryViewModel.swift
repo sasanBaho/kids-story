@@ -26,6 +26,7 @@ enum BGMusicType: String, CaseIterable {
 class ReadStoryViewModel: NSObject, ObservableObject {
     // MARK: Dependencies
     private unowned let storyVM: GenerateStoryViewModel
+    private let subscriptionManager: SubscriptionManager
     
     @Published var generatedStory = ""
     @Published var errorMessage: String?
@@ -53,14 +54,17 @@ class ReadStoryViewModel: NSObject, ObservableObject {
     private var audioData: Data?
     private var playbackTimer: Timer?
     private var bgmPlayer: AVAudioPlayer?
-    private var isSubscribed: Bool = false
     private var audioCredits: AudioCreditsModel? = nil
     private var userId: String? = nil
     private var audioURL: String? = nil
     
-    init(storyVM: GenerateStoryViewModel, isSubscribed: Bool, audioCredits: AudioCreditsModel, userId: String?) {
+    private var isSubscribed: Bool {
+        subscriptionManager.isSubscribed
+    }
+    
+    init(storyVM: GenerateStoryViewModel, subscriptionManager: SubscriptionManager, audioCredits: AudioCreditsModel, userId: String?) {
         self.storyVM = storyVM
-        self.isSubscribed = isSubscribed
+        self.subscriptionManager = subscriptionManager
         self.audioCredits = audioCredits
         self.userId = userId
         self.bgMusic = BGMusicType(rawValue: UserDefaults.standard.string(forKey: "bgMusic") ?? BGMusicType.Shindao.rawValue) ?? .Reverie

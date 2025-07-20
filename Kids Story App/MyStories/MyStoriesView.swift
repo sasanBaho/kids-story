@@ -99,8 +99,8 @@ struct MyStoriesView: View {
                 storyLanguage: story.language,
                 isBookmarked: true,
                 storyId: story.storyId,
-                isSubscribed: $subMgr.isSubscribed,
-                audioCredits: audioCredits
+                audioCredits: audioCredits,
+                subscriptionManager: subMgr
             )
             .presentationDetents([.fraction(1.0)])
             .presentationDragIndicator(.visible)

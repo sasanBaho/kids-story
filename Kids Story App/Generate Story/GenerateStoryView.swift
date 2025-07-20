@@ -164,8 +164,8 @@ struct GenerateStoryView: View {
                     storyLanguage: storyGenerator.language.displayName,
                     isBookmarked: false,
                     storyId: "",
-                    isSubscribed: $subMgr.isSubscribed,
-                    audioCredits: audioCredits
+                    audioCredits: audioCredits,
+                    subscriptionManager: subMgr
                 )
                 .presentationDetents([.fraction(1.0)])
                 .presentationDragIndicator(.visible)

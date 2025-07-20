@@ -13,7 +13,7 @@ import RevenueCatUI
 struct ReadStoryView: View {
     @Environment(\.dismiss) var dismiss
     @EnvironmentObject var audioCredits: AudioCreditsModel
-    @Binding var isSubscribed: Bool
+    @EnvironmentObject var subscriptionManager: SubscriptionManager
     
     @ObservedObject var viewModel: GenerateStoryViewModel
     @StateObject private var audioVM: ReadStoryViewModel
@@ -25,7 +25,7 @@ struct ReadStoryView: View {
     @State private var shareItems: [Any] = []
 
     var canPlay: Bool {
-      isSubscribed || audioCredits.freeAudioPlayCount > 0
+        subscriptionManager.isSubscribed || audioCredits.freeAudioPlayCount > 0
     }
     
     let storyDescription: String
@@ -37,21 +37,20 @@ struct ReadStoryView: View {
         storyLanguage: String,
         isBookmarked: Bool,
         storyId: String,
-        isSubscribed: Binding<Bool>,
-        audioCredits: AudioCreditsModel
+        audioCredits: AudioCreditsModel,
+        subscriptionManager: SubscriptionManager
     ) {
         self.viewModel = viewModel
         self.storyDescription = storyDescription
         self.storyLanguage = storyLanguage
         self.storyId = storyId
-        self._isSubscribed = isSubscribed
         // initialize audioVM with the title/text that will be populated
         _isBookmarked   = State(initialValue: isBookmarked)
         
         let uid = try? AuthenticationManager.shared.getAuthenticatedUser().uid
         _audioVM = StateObject(wrappedValue: ReadStoryViewModel(
             storyVM: viewModel,
-            isSubscribed: isSubscribed.wrappedValue,
+            subscriptionManager: subscriptionManager,
             audioCredits: audioCredits,
             userId: uid
         ))
@@ -69,7 +68,7 @@ struct ReadStoryView: View {
     var body: some View {
         VStack(spacing: 16) {
             ZStack {
-                FreeAudioCounter(isSubscribed: isSubscribed, showPaywall: $showPaywall)
+                FreeAudioCounter(isSubscribed: subscriptionManager.isSubscribed, showPaywall: $showPaywall)
 
                 HStack {
                     Spacer()

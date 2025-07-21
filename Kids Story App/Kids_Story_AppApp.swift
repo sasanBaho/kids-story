@@ -38,14 +38,15 @@ struct Kids_Story_AppApp: App {
         if let envKey = ProcessInfo.processInfo.environment["RevenuecatAIApiKey"] {
             return envKey
         }
-        
-        guard let key = Bundle.main.object(
-          forInfoDictionaryKey: "RevenuecatAIApiKey"
-        ) as? String, !key.isEmpty else {
-          fatalError("Missing RevenuecatAIApiKey in Info.plist")
+
+        guard let plistKey = Bundle.main.object(forInfoDictionaryKey: "RevenuecatAIApiKey") as? String,
+              !plistKey.isEmpty else {
+            fatalError("❌ RevenuecatAIApiKey not found in Info.plist or environment")
         }
-        return key
-      }()
+
+        return plistKey
+    }()
+
     
     init() {
         Purchases.configure(withAPIKey: apiKey)

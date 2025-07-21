@@ -35,6 +35,10 @@ struct Kids_Story_AppApp: App {
     @State private var shouldShowPaywall = false
     
     private let apiKey: String = {
+        if let envKey = ProcessInfo.processInfo.environment["RevenuecatAIApiKey"] {
+            return envKey
+        }
+        
         guard let key = Bundle.main.object(
           forInfoDictionaryKey: "RevenuecatAIApiKey"
         ) as? String, !key.isEmpty else {

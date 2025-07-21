@@ -176,7 +176,7 @@
 			inputFileListPaths = (
 			);
 			inputPaths = (
-				"$(SRCROOT)/Secrets.xcconfig",
+				"$(SRCROOT)/generate_secrets_xcconfig.sh",
 			);
 			outputFileListPaths = (
 			);
@@ -327,7 +327,7 @@
 		};
 		BECB5EA42D6FE7D10070C018 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = BE705F082E2EE0F20085E558 /* Config.xcconfig */;
+			baseConfigurationReference = BEF385BD2E0C983500BA083C /* Secrets.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -362,7 +362,7 @@
 		};
 		BECB5EA52D6FE7D10070C018 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = BE705F082E2EE0F20085E558 /* Config.xcconfig */;
+			baseConfigurationReference = BEF385C02E0C992A00BA083C /* Secrets.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;

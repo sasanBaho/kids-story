@@ -35,18 +35,12 @@ struct Kids_Story_AppApp: App {
     @State private var shouldShowPaywall = false
     
     private let apiKey: String = {
-        if let envKey = ProcessInfo.processInfo.environment["RevenuecatAIApiKey"] {
-            return envKey
+        if let key = Bundle.main.object(forInfoDictionaryKey: "RevenuecatAIApiKey") as? String, !key.isEmpty {
+            return key
+        } else {
+            fatalError("API key missing! Check Secrets.xcconfig or environment variable setup.")
         }
-
-        guard let plistKey = Bundle.main.object(forInfoDictionaryKey: "RevenuecatAIApiKey") as? String,
-              !plistKey.isEmpty else {
-            fatalError("❌ RevenuecatAIApiKey not found in Info.plist or environment")
-        }
-
-        return plistKey
     }()
-
     
     init() {
         Purchases.configure(withAPIKey: apiKey)

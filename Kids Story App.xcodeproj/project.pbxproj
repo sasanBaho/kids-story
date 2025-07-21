@@ -20,6 +20,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		BE705F082E2EE0F20085E558 /* Config.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config.xcconfig; sourceTree = "<group>"; };
 		BEB303882E075A5700CDD41E /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
 		BECB5E952D6FE7CF0070C018 /* Kids Story App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Kids Story App.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		BEF385BD2E0C983500BA083C /* Secrets.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Secrets.xcconfig; sourceTree = "<group>"; };
@@ -71,6 +72,7 @@
 				BEB303872E075A5700CDD41E /* Frameworks */,
 				BECB5E962D6FE7CF0070C018 /* Products */,
 				BEF385C02E0C992A00BA083C /* Secrets.xcconfig */,
+				BE705F082E2EE0F20085E558 /* Config.xcconfig */,
 			);
 			sourceTree = "<group>";
 		};
@@ -89,6 +91,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = BECB5EA32D6FE7D10070C018 /* Build configuration list for PBXNativeTarget "Kids Story App" */;
 			buildPhases = (
+				BE705F072E2EDF190085E558 /* ShellScript */,
 				BECB5E912D6FE7CF0070C018 /* Sources */,
 				BECB5E922D6FE7CF0070C018 /* Frameworks */,
 				BECB5E932D6FE7CF0070C018 /* Resources */,
@@ -164,6 +167,26 @@
 		};
 /* End PBXResourcesBuildPhase section */
 
+/* Begin PBXShellScriptBuildPhase section */
+		BE705F072E2EDF190085E558 /* ShellScript */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# Type a script or drag a script file from your workspace to insert its path.\nbash \"${SRCROOT}/generate_secrets_xcconfig.sh\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
 /* Begin PBXSourcesBuildPhase section */
 		BECB5E912D6FE7CF0070C018 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
@@ -177,7 +200,7 @@
 /* Begin XCBuildConfiguration section */
 		BECB5EA12D6FE7D10070C018 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = BEF385BD2E0C983500BA083C /* Secrets.xcconfig */;
+			baseConfigurationReference = BE705F082E2EE0F20085E558 /* Config.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
@@ -214,7 +237,7 @@
 				DEVELOPMENT_TEAM = X6KUJJ5AH7;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
@@ -243,6 +266,7 @@
 		};
 		BECB5EA22D6FE7D10070C018 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = BE705F082E2EE0F20085E558 /* Config.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
@@ -279,7 +303,7 @@
 				DEVELOPMENT_TEAM = X6KUJJ5AH7;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
@@ -301,7 +325,7 @@
 		};
 		BECB5EA42D6FE7D10070C018 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = BEF385BD2E0C983500BA083C /* Secrets.xcconfig */;
+			baseConfigurationReference = BE705F082E2EE0F20085E558 /* Config.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -336,6 +360,7 @@
 		};
 		BECB5EA52D6FE7D10070C018 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = BE705F082E2EE0F20085E558 /* Config.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;

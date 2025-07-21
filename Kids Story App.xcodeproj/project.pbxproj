@@ -183,7 +183,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "# Type a script or drag a script file from your workspace to insert its path.\nbash \"${SRCROOT}/generate_secrets_xcconfig.sh\"\n";
+			shellScript = "# Type a script or drag a script file from your workspace to insert its path.\nbash \"${SRCROOT}/generate_secrets_xcconfig.sh\"\n$(SRCROOT)/generate_secrets_xcconfig.sh\n$(SRCROOT)/Secrets.xcconfig\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 

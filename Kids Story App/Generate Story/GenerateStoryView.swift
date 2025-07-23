@@ -126,7 +126,7 @@ struct GenerateStoryView: View {
                 if showConfirmRandomStoryAlert {
                     Color.black.opacity(0.4).ignoresSafeArea() // dim background
                     
-                    ConfirmRandomStoryAlert(
+                    EmptyStoryAlert(
                         onCancel: {
                             showConfirmRandomStoryAlert = false
                         },

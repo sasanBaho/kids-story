@@ -81,24 +81,12 @@ struct StoryIdeaCard: View {
                                     onToggleExpand()
                                 }
                             } label: {
-                                HStack() {
-                                    //Spacer()
-                                  //  HStack {
-//                                        Text(isExpanded ? "Show Less" : "See More")
-//                                            .font(.ArialRounded(size:12))
-                                            
-                                        Image(systemName: isExpanded ? "minus.circle.fill" : "plus.circle.fill")
-                                   // }
-                                    //.frame(minHeight: 30)
-                                    //.padding(.horizontal, 10)
-                                    .foregroundStyle(.mainBlue.opacity(0.5))
+                                Image(systemName: isExpanded ? "chevron.up.circle.fill" : "chevron.down.circle.fill")
+                                
+                                    .foregroundStyle(.mainBlue.opacity(0.6))
                                     .font(.system(size: 18))
-                                    //.cornerRadius(15)
-                                    
-                                }
-//                                .foregroundStyle(.mainDarkGrey)
-//                                .padding(.vertical, 10)
                             }
+                            .padding(.top, 10)
                             Spacer()
                         }
                         

@@ -79,7 +79,6 @@ struct ReadStoryView: View {
                     .padding()
                 }
             }
-            .padding(.top, 16)
             
             // Top controls: Font Size & Dark Mode
             HStack {
@@ -130,7 +129,8 @@ struct ReadStoryView: View {
                     } else {
                         Text(viewModel.storyText)
                             .font(.ArialRounded(size: audioVM.fontSize))
-                            .foregroundStyle(audioVM.isLightMode ? .black : .white)
+                            .foregroundStyle(audioVM.isLightMode ? .black.opacity(0.8) : .white)
+                            .lineSpacing(4)
                             .padding()
                             .padding(.bottom, 30)
                     }

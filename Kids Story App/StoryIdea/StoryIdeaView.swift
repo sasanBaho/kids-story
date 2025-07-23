@@ -38,7 +38,7 @@ struct StoryIdeaView: View {
                                 viewModel.searchText = ""
                             } label: {
                                 Image(systemName: viewModel.searchText.isEmpty ? "magnifyingglass" : "xmark.circle")
-                                    .foregroundColor(.mainGreen)
+                                    .foregroundColor(.mainYellow)
                                     .padding(.trailing)
                             }
 
@@ -69,7 +69,7 @@ struct StoryIdeaView: View {
                                         if category.id != categories.last?.id {
                                             Divider()
                                                 .frame(height: 0.5)
-                                                .background(Color.mainLightGreen)
+                                                .background(Color.mainYellow)
                                         }
                                     }
                                 }
@@ -109,7 +109,7 @@ struct StoryIdeaView: View {
                     }
                 }
             }
-            .modifier(NavigationBarModifier(backgroundColor: .white, titleColor: .mainGreen))
+            .modifier(NavigationBarModifier(backgroundColor: .white, titleColor: .mainYellow))
             .navigationTitle("Story Ideas")
             .navigationBarTitleDisplayMode(.inline)
             .navigationBarBackButtonHidden()

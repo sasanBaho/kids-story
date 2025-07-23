@@ -21,7 +21,7 @@ struct KidInfoPopupView: View {
                     isPresented = false
                     },
                     icon: storyGenerator.kidsName.isEmpty ? "xmark.circle.fill" : "checkmark.circle.fill",
-                    color: storyGenerator.kidsName.isEmpty ? .mainBlue : .mainGreen
+                    color: storyGenerator.kidsName.isEmpty ? .mainBlue : .green
                 )
                 .padding(.top, 20)
             }

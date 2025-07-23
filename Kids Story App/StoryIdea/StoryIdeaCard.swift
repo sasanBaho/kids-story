@@ -52,7 +52,7 @@ struct StoryIdeaCard: View {
                                 Image(systemName: "play.square")
                                     .font(.system(size: 20))
                                     .padding(.trailing, 10)
-                                    .foregroundStyle(.mainLightGreen)
+                                    .foregroundStyle(.mainYellow)
                             }
                             
                             if idea != itemsToShow.last {
@@ -81,16 +81,23 @@ struct StoryIdeaCard: View {
                                     onToggleExpand()
                                 }
                             } label: {
-                                HStack(spacing: 5) {
-                                    Spacer()
+                                HStack() {
+                                    //Spacer()
+                                  //  HStack {
+//                                        Text(isExpanded ? "Show Less" : "See More")
+//                                            .font(.ArialRounded(size:12))
+                                            
+                                        Image(systemName: isExpanded ? "minus.circle.fill" : "plus.circle.fill")
+                                   // }
+                                    //.frame(minHeight: 30)
+                                    //.padding(.horizontal, 10)
+                                    .foregroundStyle(.mainBlue.opacity(0.5))
+                                    .font(.system(size: 18))
+                                    //.cornerRadius(15)
                                     
-                                    Text(isExpanded ? "Show Less" : "See More")
-                                        
-                                    Image(systemName: isExpanded ? "chevron.up" : "chevron.down")
                                 }
-                                .foregroundStyle(.mainLightGrey)
-                                .font(.ArialRounded(size: 14))
-                                .padding(.vertical, 10)
+//                                .foregroundStyle(.mainDarkGrey)
+//                                .padding(.vertical, 10)
                             }
                             Spacer()
                         }

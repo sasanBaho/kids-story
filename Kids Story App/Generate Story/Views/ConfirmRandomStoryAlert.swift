@@ -33,7 +33,7 @@ struct ConfirmRandomStoryAlert: View {
                     onCancel()
                 }
                 
-                RoundedButton(title: "Get Ideas", backgroundColor: .mainLightGreen.opacity(0.5), textColor: .black.opacity(0.7), titleSize: 14) {
+                RoundedButton(title: "Get Ideas", backgroundColor: .mainYellow.opacity(0.5), textColor: .black.opacity(0.7), titleSize: 14) {
                     onGetIdeas()
                 }
             }

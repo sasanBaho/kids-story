@@ -19,7 +19,7 @@ struct ForceUpdateView: View {
       Text("We've fixed some bugs and added new features. Update now to enjoy them!")
         .multilineTextAlignment(.center)
     
-        RoundedButton(title: "Get new version", backgroundColor: .mainGreen, textColor: .white) {
+        RoundedButton(title: "Get new version", backgroundColor: .mainOrange, textColor: .white) {
             UIApplication.shared.open(appStoreURL)
         }
     }

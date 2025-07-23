@@ -20,7 +20,7 @@ struct FreeAudioCounter: View {
                     .foregroundColor(.mainDarkGrey)
                     .padding(.horizontal, 5)
                     .padding(.vertical, 5)
-                    .background(audioCredits.freeAudioPlayCount == 0 ? .red.opacity(0.5) : Color.mainLightGreen.opacity(0.5))
+                    .background(audioCredits.freeAudioPlayCount == 0 ? .red.opacity(0.5) : Color.mainYellow.opacity(0.5))
                     .cornerRadius(8)
                 
                 if audioCredits.freeAudioPlayCount == 0 {

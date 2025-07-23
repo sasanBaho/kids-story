@@ -97,7 +97,7 @@ struct GenerateStoryView: View {
                             }) {
                                 Text("Enter your kids info")
                                     .font(.ArialRoundedBold(size: 16))
-                                    .foregroundStyle(.mainGreen)
+                                    .foregroundStyle(.mainOrange)
                                     .underline()
                                     .padding()
                             }

@@ -43,7 +43,7 @@ struct Blobs: View {
                         .stroke(Color.yellow, lineWidth: 0)
                 )
             shape2
-                .fill(Color.mainLightGreen.opacity(0.5))
+                .fill(Color.mainYellow.opacity(0.5))
                 .overlay( // overlay the shape with the same shape to create outline
                     shape2
                         .stroke(Color.mainBlue, lineWidth: 0)

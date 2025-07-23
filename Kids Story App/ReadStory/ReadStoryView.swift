@@ -59,7 +59,7 @@ struct ReadStoryView: View {
     var fontSizeSelector: some View {
         HStack {
             Text("A").font(.system(size: 16)).foregroundStyle(.black.opacity(0.7))
-            Slider(value: $audioVM.fontSize, in: 16...24, step: 4).tint(.mainLightGreen).frame(width: 70)
+            Slider(value: $audioVM.fontSize, in: 16...24, step: 4).tint(.mainYellow).frame(width: 70)
             Text("A").font(.system(size: 24)).foregroundStyle(.black.opacity(0.7))
         }
         .frame(maxWidth: 120)
@@ -211,7 +211,7 @@ struct ReadStoryView: View {
                                   ? "pause.rectangle"
                                   : "play.rectangle")
                             .font(.system(size: 40))
-                            .foregroundStyle(.mainLightGreen)
+                            .foregroundStyle(.mainYellow)
                         }
                     }
                     .disabled(viewModel.isLoading)
@@ -282,7 +282,7 @@ struct ReadStoryView: View {
                         }
                     }
                 )
-                .tint(.mainLightGreen)
+                .tint(.mainYellow)
                 
                 HStack {
                     Text(audioVM.audioProgress.formattedTime)

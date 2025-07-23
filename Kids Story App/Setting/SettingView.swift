@@ -32,6 +32,7 @@ struct SettingView: View {
                             Button ("Subscribe for unlimited audio"){
                                 showPaywall = true
                             }
+                            .foregroundStyle(.primary)
                         }
                     }
                     
@@ -87,7 +88,7 @@ struct SettingView: View {
             }) : nil
             )
         }
-        .modifier(NavigationBarModifier(backgroundColor: .white, titleColor: .mainGreen))
+        .modifier(NavigationBarModifier(backgroundColor: .white, titleColor: .mainYellow))
         .sheet(isPresented: $showPaywall) {
             PaywallView(
                 displayCloseButton: true

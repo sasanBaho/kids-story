@@ -10,19 +10,24 @@ import SwiftUI
 struct NavigationBarModifier: ViewModifier {
     var backgroundColor: Color
     var titleColor: Color = .white
+    var fontName: String
+    var fontSize: CGFloat
 
-    init(backgroundColor: Color, titleColor: Color = .white) {
+    init(backgroundColor: Color, titleColor: Color = .white, fontName: String = "ArialRoundedMTBold", fontSize: CGFloat = 20) {
         self.backgroundColor = backgroundColor
         self.titleColor = titleColor
+        self.fontName = fontName
+        self.fontSize = fontSize
 
         let uiBackground = UIColor(backgroundColor)
         let uiTitleColor = UIColor(titleColor)
+        let appFont = UIFont(name: fontName, size: fontSize) ?? UIFont.systemFont(ofSize: fontSize)
 
         let appearance = UINavigationBarAppearance()
         appearance.configureWithOpaqueBackground()
         appearance.backgroundColor = uiBackground
-        appearance.titleTextAttributes = [.foregroundColor: uiTitleColor, .font: UIFont.systemFont(ofSize: 20)]
-        appearance.largeTitleTextAttributes = [.foregroundColor: uiTitleColor]
+        appearance.titleTextAttributes = [.foregroundColor: uiTitleColor, .font: appFont]
+        appearance.largeTitleTextAttributes = [.foregroundColor: uiTitleColor, .font: appFont]
 
         UINavigationBar.appearance().standardAppearance = appearance
         UINavigationBar.appearance().scrollEdgeAppearance = appearance

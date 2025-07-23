@@ -100,6 +100,7 @@
             }
           ],
           "productID" : "1m_699",
+          "promotionalImageID" : "BB6AC2CA",
           "recurringSubscriptionPeriod" : "P1M",
           "referenceName" : "Monthly $6.99",
           "subscriptionGroupID" : "5E9723BC",

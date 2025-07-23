@@ -39,7 +39,7 @@ struct OnboardingView: View {
     ]
     
     init() {
-        UIPageControl.appearance().currentPageIndicatorTintColor = .mainLightGreen
+        UIPageControl.appearance().currentPageIndicatorTintColor = .mainYellow
         UIPageControl.appearance().pageIndicatorTintColor       = .gray
     }
 
@@ -65,7 +65,7 @@ struct OnboardingView: View {
                         hasSeenOnboarding = true
                     }
                     .padding(.trailing)
-                    .foregroundStyle(.mainLightGreen)
+                    .foregroundStyle(.mainYellow)
                     .font(.ArialRoundedBold(size: 14))
                     .underline()
                 }

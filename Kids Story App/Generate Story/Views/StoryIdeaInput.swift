@@ -56,7 +56,7 @@ struct StoryIdeaInput: View {
                                 .foregroundStyle(.black.opacity(0.7))
                                 .frame(minHeight: 30)
                                 .padding(.horizontal, 10)
-                                .background(.mainLightGreen.opacity(0.5))
+                                .background(.mainYellow.opacity(0.5))
                                 .cornerRadius(8)
                         })
                         .padding([.bottom, .trailing], 5),

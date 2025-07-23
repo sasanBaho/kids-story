@@ -25,7 +25,7 @@ struct NoStoryView: View {
                 selectedTab = 0
             }
             
-            RoundedButton(title: "Get story ideas", backgroundColor: .mainLightGreen.opacity(0.5), textColor: .black.opacity(0.7)) {
+            RoundedButton(title: "Get story ideas", backgroundColor: .mainYellow.opacity(0.5), textColor: .black.opacity(0.7)) {
                 selectedTab = 2
             }
           

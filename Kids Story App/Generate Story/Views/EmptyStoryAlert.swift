@@ -29,11 +29,11 @@ struct EmptyStoryAlert: View {
                 .padding(.horizontal)
 
             HStack(spacing: 0) {
-                RoundedButton(title: "Cancel", backgroundColor: .mainBlue, textColor: .white, titleSize: 14) {
+                RoundedButton(title: "Cancel", backgroundColor: .mainBlue, textColor: .mainWhite, titleSize: 14) {
                     onCancel()
                 }
                 
-                RoundedButton(title: "Get Ideas", backgroundColor: .mainYellow.opacity(0.5), textColor: .black.opacity(0.8), titleSize: 14) {
+                RoundedButton(title: "Get Ideas", backgroundColor: .mainYellow.opacity(0.5), textColor: .mainBlack.opacity(0.8), titleSize: 14) {
                     onGetIdeas()
                 }
             }
@@ -42,7 +42,7 @@ struct EmptyStoryAlert: View {
         .frame(maxWidth: 300)
         .background(
             RoundedRectangle(cornerRadius: 4)
-                .fill(Color.white)
+                .fill(Color.mainWhite)
                 .shadow(radius: 5)
         )
     }

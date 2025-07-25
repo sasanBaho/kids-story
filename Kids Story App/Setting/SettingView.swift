@@ -71,14 +71,14 @@ struct SettingView: View {
                          }
 
                          Link("Community Website", destination: URL(string: "kidsStory.app/community")!)
-                             .foregroundStyle(.black)
+                             .foregroundStyle(.mainBlack)
                      }
                      
                      **/
                     
                 }
             }
-            .navigationTitle("Setting")
+            .navigationTitle("Settings")
             .navigationBarTitleDisplayMode(.inline)
             .navigationBarItems(trailing: Bundle.main.isDevBuild ? Button(action: {
                 showAdminPanel = true
@@ -88,7 +88,7 @@ struct SettingView: View {
             }) : nil
             )
         }
-        .modifier(NavigationBarModifier(backgroundColor: .white, titleColor: .mainYellow))
+        .modifier(NavigationBarModifier(backgroundColor: .mainWhite, titleColor: .mainYellow))
         .sheet(isPresented: $showPaywall) {
             PaywallView(
                 displayCloseButton: true

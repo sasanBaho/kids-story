@@ -45,14 +45,14 @@ struct TabViewBuilder: View {
                 Spacer()
                 TabButton(image: "books.vertical.fill", title: "My Stories", index: 1, selectedTab: $selectedTab)
                 Spacer()
-                TabButton(image: "list.bullet.rectangle.portrait.fill", title: "Story idea", index: 2, selectedTab: $selectedTab)
+                TabButton(image: "list.bullet.rectangle.portrait.fill", title: "Story ideas", index: 2, selectedTab: $selectedTab)
                 Spacer()
-                TabButton(image: "gearshape.fill", title: "Setting", index: 3, selectedTab: $selectedTab)
+                TabButton(image: "gearshape.fill", title: "Settings", index: 3, selectedTab: $selectedTab)
             }
             .frame(maxWidth: .infinity, maxHeight: 35)
             .padding(.top, 10)
             .padding(.horizontal)
-            .background(Color.white)
+            .background(Color.mainWhite)
             .overlay(
                 Divider().frame(height: 0.5).background(.mainDarkGrey),
                 alignment: .top

@@ -78,7 +78,7 @@ struct MyStoriesView: View {
             }
             
         }
-        .modifier(NavigationBarModifier(backgroundColor: .white, titleColor: .mainYellow))
+        .modifier(NavigationBarModifier(backgroundColor: .mainWhite, titleColor: .mainYellow))
         .onChange(of: viewModel.selectedLanguage) { _ in
             viewModel.filterStoriesByLanguage()
         }
@@ -127,7 +127,7 @@ struct MyStoriesView: View {
                     .opacity(0.6)
                 
                 Image(systemName: "chevron.down")
-                    .foregroundStyle(Color.black)
+                    .foregroundStyle(Color.mainBlack)
                     .frame(width: 20, height: 20)
                     .opacity(0.6)
             }

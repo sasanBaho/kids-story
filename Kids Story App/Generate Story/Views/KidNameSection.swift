@@ -24,13 +24,13 @@ struct KidNameSection: View {
                     .frame(height: 40)
                     .padding(.horizontal, 5)
                     .foregroundStyle(.mainBlue)
-                    .background(Color.white.opacity(0))
+                    .background(Color.mainWhite.opacity(0))
                     .cornerRadius(18)
                     .disabled(!storyGenerator.useKidsName)
                     .overlay(
                         Rectangle()
                             .frame(height: 1)
-                            .background(.white)
+                            .background(.mainWhite)
                             .border(.mainBlue)
                             .padding(.top, 38),
                         alignment: .bottom

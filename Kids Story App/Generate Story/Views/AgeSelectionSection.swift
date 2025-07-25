@@ -27,7 +27,7 @@ struct AgeSelectionSection: View {
                     .padding(6)
                     .frame(maxWidth: .infinity)
                     .background(isSelected ? Color.mainBlue : Color.mainLightGrey)
-                    .foregroundStyle(Color.white)
+                    .foregroundStyle(Color.mainWhite)
                     .cornerRadius(18)
                     .onTapGesture {
                         storyGenerator.kidsAge = age

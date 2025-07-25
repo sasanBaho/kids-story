@@ -12,7 +12,7 @@ struct StoryTimeSelector: View {
     
     var body: some View {
         HStack {
-            Text("Story time:")
+            Text("Story length:")
                 .font(.ArialRoundedBold(size: 16))
                 .foregroundStyle(.mainDarkGrey)
                 .frame(minWidth:115, alignment: .leading)
@@ -27,7 +27,7 @@ struct StoryTimeSelector: View {
                     .padding(6)
                     .frame(maxWidth: .infinity)
                     .background(isSelected ? Color.mainBlue : Color.mainLightGrey)
-                    .foregroundStyle(Color.white)
+                    .foregroundStyle(Color.mainWhite)
                     .cornerRadius(18)
                     .onTapGesture {
                         storyGenerator.storyTime = time

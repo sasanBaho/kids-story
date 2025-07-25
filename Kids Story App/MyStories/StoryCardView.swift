@@ -67,7 +67,7 @@ struct StoryCardView: View {
                         .font(.ArialRounded(size: 12))
                         .padding(.trailing, 10)
                 }
-                .foregroundStyle(.black.opacity(0.7))
+                .foregroundStyle(.mainBlack.opacity(0.7))
                 .font(.ArialRounded(size: 14))
                 .padding(.top, 5)
                 

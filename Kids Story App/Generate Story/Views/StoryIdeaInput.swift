@@ -38,7 +38,7 @@ struct StoryIdeaInput: View {
             
             ZStack(alignment: .topLeading) {
                 TextEditor(text: $storyGenerator.storyDescription)
-                    .foregroundStyle(.black.opacity(0.7))
+                    .foregroundStyle(.mainBlack.opacity(0.7))
                     .background(.clear)
                     .font(.ArialRoundedBold(size: 16))
                     .frame(height: 150)
@@ -53,7 +53,7 @@ struct StoryIdeaInput: View {
                         }, label: {
                             Text("Get story ideas!")
                                 .font(.ArialRoundedBold(size:12))
-                                .foregroundStyle(.black.opacity(0.7))
+                                .foregroundStyle(.mainBlack.opacity(0.7))
                                 .frame(minHeight: 30)
                                 .padding(.horizontal, 10)
                                 .background(.mainYellow.opacity(0.5))

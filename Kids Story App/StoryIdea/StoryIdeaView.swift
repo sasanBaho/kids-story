@@ -58,7 +58,7 @@ struct StoryIdeaView: View {
                     }
                 }
             }
-            .modifier(NavigationBarModifier(backgroundColor: .white, titleColor: .mainYellow))
+            .modifier(NavigationBarModifier(backgroundColor: .mainWhite, titleColor: .mainYellow))
             .navigationTitle("Story Ideas")
             .navigationBarTitleDisplayMode(.inline)
             .navigationBarBackButtonHidden()

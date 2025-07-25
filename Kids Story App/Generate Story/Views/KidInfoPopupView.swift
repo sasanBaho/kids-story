@@ -33,7 +33,7 @@ struct KidInfoPopupView: View {
             Spacer()
         }
         .padding()
-        .background(Color.white)
+        .background(Color.mainWhite)
         .cornerRadius(20)
     }
 }

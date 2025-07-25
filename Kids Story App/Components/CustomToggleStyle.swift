@@ -27,7 +27,7 @@ struct CustomToggleStyle: ToggleStyle {
                     .frame(width: 40, height: 25)
                     .overlay(
                         Circle()
-                            .fill(Color.white)
+                            .fill(Color.mainWhite)
                             .padding(3)
                             .offset(x: isOn ? 7 : -7)
                             .animation(.easeInOut(duration: 0.2), value: isOn)

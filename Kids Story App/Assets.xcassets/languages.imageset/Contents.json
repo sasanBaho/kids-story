@@ -3,6 +3,16 @@
     {
       "filename" : "languages.pdf",
       "idiom" : "universal"
+    },
+    {
+      "appearances" : [
+        {
+          "appearance" : "luminosity",
+          "value" : "dark"
+        }
+      ],
+      "filename" : "language-white.pdf",
+      "idiom" : "universal"
     }
   ],
   "info" : {

@@ -39,7 +39,7 @@ struct LoadingView: View {
               .foregroundStyle(.mainDarkGrey.opacity(0.5))
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Color.white.opacity(0.8))
+        .background(Color.mainWhite.opacity(0.8))
         .edgesIgnoringSafeArea(.all)
     }
 }

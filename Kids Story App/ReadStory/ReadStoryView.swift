@@ -58,9 +58,9 @@ struct ReadStoryView: View {
     
     var fontSizeSelector: some View {
         HStack {
-            Text("A").font(.system(size: 16)).foregroundStyle(.black.opacity(0.7))
+            Text("A").font(.system(size: 16)).foregroundStyle(.mainBlack.opacity(0.7))
             Slider(value: $audioVM.fontSize, in: 16...24, step: 4).tint(.mainYellow).frame(width: 70)
-            Text("A").font(.system(size: 24)).foregroundStyle(.black.opacity(0.7))
+            Text("A").font(.system(size: 24)).foregroundStyle(.mainBlack.opacity(0.7))
         }
         .frame(maxWidth: 120)
     }
@@ -91,7 +91,7 @@ struct ReadStoryView: View {
                 // Light / Dark mood selector
                 HStack {
                     Text(Image(systemName: "moon"))
-                        .foregroundStyle(.black.opacity(0.86))
+                        .foregroundStyle(.mainBlack.opacity(0.86))
                         .font(.system(size: 16))
                         .padding(.trailing, 15)
                     
@@ -102,7 +102,7 @@ struct ReadStoryView: View {
                     .frame(maxWidth: 0, alignment: .center)
                     
                     Text(Image(systemName: "sun.max"))
-                        .foregroundStyle(.black.opacity(0.8))
+                        .foregroundStyle(.mainBlack.opacity(0.8))
                         .font(.system(size: 20))
                         .padding(.leading, 20)
                 }
@@ -129,7 +129,7 @@ struct ReadStoryView: View {
                     } else {
                         Text(viewModel.storyText)
                             .font(.ArialRounded(size: audioVM.fontSize))
-                            .foregroundStyle(audioVM.isLightMode ? .black.opacity(0.8) : .white)
+                            .foregroundStyle(audioVM.isLightMode ? .mainBlack.opacity(0.8) : .mainWhite)
                             .lineSpacing(4)
                             .padding()
                             .padding(.bottom, 30)
@@ -138,9 +138,9 @@ struct ReadStoryView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .overlay(
                     RoundedRectangle(cornerRadius: 10)
-                        .stroke(audioVM.isLightMode ? Color.black : Color.clear, lineWidth: 1)
+                        .stroke(audioVM.isLightMode ? Color.mainBlack : Color.clear, lineWidth: 1)
                 )
-                .background(audioVM.isLightMode ? .clear : .black.opacity(0.8))
+                .background(audioVM.isLightMode ? .clear : .mainBlack.opacity(0.8))
                 .cornerRadius(10)
                 .padding(.horizontal)
                 
@@ -174,7 +174,7 @@ struct ReadStoryView: View {
                     } label: {
                         Image(systemName: "music.note")
                             .font(.system(size: 28))
-                            .foregroundStyle(.white)
+                            .foregroundStyle(.mainWhite)
                     }
                     .padding(.leading, 15)
                     .padding(.trailing, 5)
@@ -189,7 +189,7 @@ struct ReadStoryView: View {
                     }) {
                         Image(systemName: audioVM.isPlayingBGM ? "speaker.wave.2.fill" : "speaker.slash.fill")
                             .font(.system(size: 28))
-                            .foregroundStyle(.white)
+                            .foregroundStyle(.mainWhite)
                     }
                     
                     Spacer()
@@ -205,7 +205,7 @@ struct ReadStoryView: View {
                     } label: {
                         if audioVM.isAudioLoading {
                             ProgressView()
-                                .progressViewStyle(CircularProgressViewStyle(tint: .white))
+                                .progressViewStyle(CircularProgressViewStyle(tint: .mainWhite))
                         } else {
                             Image(systemName: audioVM.isPlaying
                                   ? "pause.rectangle"
@@ -223,7 +223,7 @@ struct ReadStoryView: View {
                         shareStory()
                     }) {
                         Image(systemName: "arrowshape.turn.up.right")
-                            .foregroundStyle(.white)
+                            .foregroundStyle(.mainWhite)
                             .font(.system(size: 28))
                     }
                     .disabled(viewModel.isLoading)
@@ -262,7 +262,7 @@ struct ReadStoryView: View {
                     {
                         Image(systemName: isBookmarked ?? false ? "bookmark.fill" : "bookmark")
                             .font(.system(size: 25))
-                            .foregroundStyle(.white)
+                            .foregroundStyle(.mainWhite)
                     }
                     .padding(.trailing, 15)
                     .padding(.leading, 5)

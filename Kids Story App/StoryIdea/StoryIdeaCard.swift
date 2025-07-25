@@ -27,7 +27,7 @@ struct StoryIdeaCard: View {
                     .scaledToFill()
                     .frame(width: 40)
                 
-                Text((category.name.displayName) + ":")
+                Text((category.name.displayName))
                     .font(.ArialRoundedBold(size: 18))
                     .foregroundStyle(.mainBlue)
                 

@@ -73,7 +73,7 @@ struct GenerateStoryView: View {
                         RoundedButton(
                             title: "Create my story!",
                             backgroundColor: !validation.isValid ? .gray : Color.mainBlue,
-                            textColor: .white
+                            textColor: .mainWhite
                         ) {
                             if storyGenerator.storyDescription.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
                                 showConfirmRandomStoryAlert = true
@@ -124,7 +124,7 @@ struct GenerateStoryView: View {
                 
                 // Overlay Alert
                 if showConfirmRandomStoryAlert {
-                    Color.black.opacity(0.4).ignoresSafeArea() // dim background
+                    Color.mainBlack.opacity(0.4).ignoresSafeArea() // dim background
                     
                     EmptyStoryAlert(
                         onCancel: {

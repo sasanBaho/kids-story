@@ -21,11 +21,11 @@ struct NoStoryView: View {
                 .foregroundStyle(.gray)
                 .padding()
             
-            RoundedButton(title: "Create your custom story", backgroundColor: .mainBlue, textColor: .white) {
+            RoundedButton(title: "Create your custom story", backgroundColor: .mainBlue, textColor: .mainWhite) {
                 selectedTab = 0
             }
             
-            RoundedButton(title: "Get story ideas", backgroundColor: .mainYellow.opacity(0.5), textColor: .black.opacity(0.7)) {
+            RoundedButton(title: "Get story ideas", backgroundColor: .mainYellow.opacity(0.5), textColor: .mainBlack.opacity(0.7)) {
                 selectedTab = 2
             }
           

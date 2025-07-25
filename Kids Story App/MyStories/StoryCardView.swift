@@ -26,8 +26,9 @@ struct StoryCardView: View {
                             Text("\(story.description)")
                                 .font(.ArialRoundedBold(size: 15))
                                 .multilineTextAlignment(.leading)
-                                .foregroundStyle(.gray)
+                                .foregroundStyle(.mainDarkGrey)
                                 .lineLimit(2)
+                                .lineSpacing(4)
                         }
                         .padding(.leading)
                         

@@ -41,11 +41,13 @@ struct StoryIdeaCard: View {
                         VStack(alignment: .leading, spacing: 0) {
                             HStack {
                                 Text(idea)
-                                    .font(.ArialRounded(size: 16))
+                                    .font(.ArialRoundedBold(size: 15))
+                                    .foregroundStyle(.mainDarkGrey)
                                     .multilineTextAlignment(.leading)
                                     .lineLimit(2)
                                     .padding(.vertical, 10)
                                     .padding(.horizontal)
+                                    .lineSpacing(6)
                                 
                                 Spacer()
                                 
@@ -81,7 +83,7 @@ struct StoryIdeaCard: View {
                                     onToggleExpand()
                                 }
                             } label: {
-                                Image(systemName: isExpanded ? "chevron.up.circle.fill" : "chevron.down.circle.fill")
+                                Image(systemName: isExpanded ? "chevron.up" : "chevron.down")
                                 
                                     .foregroundStyle(.mainBlue.opacity(0.6))
                                     .font(.system(size: 18))

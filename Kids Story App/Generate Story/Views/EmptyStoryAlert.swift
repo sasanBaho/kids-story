@@ -33,7 +33,7 @@ struct EmptyStoryAlert: View {
                     onCancel()
                 }
                 
-                RoundedButton(title: "Get Ideas", backgroundColor: .mainYellow, textColor: .black.opacity(0.8), titleSize: 14) {
+                RoundedButton(title: "Get Ideas", backgroundColor: .mainYellow.opacity(0.5), textColor: .black.opacity(0.8), titleSize: 14) {
                     onGetIdeas()
                 }
             }

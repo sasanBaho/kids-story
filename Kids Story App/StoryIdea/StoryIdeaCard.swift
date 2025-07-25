@@ -33,18 +33,17 @@ struct StoryIdeaCard: View {
                 
                 Spacer()
                 
-                Button {
-                    withAnimation(.easeInOut) {
-                        onToggleExpand()
-                    }
-                } label: {
-                    Image(systemName: isExpanded ? "chevron.up" : "chevron.down")
-                        .foregroundStyle(.mainBlue)
-                        .font(.system(size: 18))
-                }
-                .padding(.trailing, 25)
+                Image(systemName: isExpanded ? "chevron.up" : "chevron.down")
+                    .foregroundStyle(.mainBlue)
+                    .font(.system(size: 18))
+                    .padding(.trailing, 25)
             }
             .padding(.leading)
+            .onTapGesture {
+                withAnimation(.easeInOut) {
+                    onToggleExpand()
+                }
+            }
 
             VStack(spacing: 0) {
                 VStack(alignment: .leading, spacing: 0) {

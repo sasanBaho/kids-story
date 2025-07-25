@@ -126,6 +126,8 @@ class StoryGenerator: ObservableObject {
             return biographyPrompt()
         case .country:
             return cityPrompt()
+        case .funny:
+            return funnyPrompt()
         default:
             return generalPrompt()
         }
@@ -166,6 +168,15 @@ class StoryGenerator: ObservableObject {
         p += "Write a clear, kid-friendly description of \(storyDescription) and \(titleLineInstruction())"
         p += sharedSettings(for: .country)
         p += "Include top tourist spots, places to visit, famous foods or festivals. "
+        p += outputFormatInstruction()
+        return p
+    }
+    
+    private func funnyPrompt() -> String {
+        var p = commonSafetyInstructions()
+        p += "Write a clear, kid-friendly description of \(storyDescription) and \(titleLineInstruction())"
+        p += sharedSettings(for: .country)
+        p += "Make a funny story about \(storyDescription). to make kids laugh and surprized."
         p += outputFormatInstruction()
         return p
     }

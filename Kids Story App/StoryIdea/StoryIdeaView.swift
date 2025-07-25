@@ -29,83 +29,32 @@ struct StoryIdeaView: View {
                         .lineLimit(nil)
                 } else {
                     ScrollView  {
-                        HStack {
-                            TextField("Search ideas ...", text: $viewModel.searchText)
-                                .textFieldStyle(RoundedBorderTextFieldStyle())
-                                .padding(.leading)
-                            
-                            Button {
-                                viewModel.searchText = ""
-                            } label: {
-                                Image(systemName: viewModel.searchText.isEmpty ? "magnifyingglass" : "xmark.circle")
-                                    .foregroundColor(.mainYellow)
-                                    .padding(.trailing)
-                            }
-
-                        }
-                        .padding(.top, 10)
-                        
-                        if viewModel.searchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-                            // Default category list
-                                VStack(alignment: .leading, spacing: 10) {
-                                    ForEach(Array(categories.enumerated()), id: \.element.id) { index, category in
-                                        let isOpen = expandedCategories[category.id] ?? false
-                                        let iconName = category.name.rawValue
-                                        
-                                        StoryIdeaCard(
-                                            category: category,
-                                            isExpanded: isOpen,
-                                            icon: iconName,
-                                            onToggleExpand: {
-                                                expandedCategories[category.id] = !(expandedCategories[category.id] ?? false)
-                                            },
-                                            onTap: { catName, prompt in
-                                                selectedPrompt   = prompt
-                                                selectedCategory = catName
-                                                selectedTab      = 0
-                                            }
-                                        )
-                                        
-                                        if category.id != categories.last?.id {
-                                            Divider()
-                                                .frame(height: 0.5)
-                                                .background(Color.mainYellow)
-                                        }
+                        VStack(alignment: .leading, spacing: 10) {
+                            ForEach(Array(categories.enumerated()), id: \.element.id) { index, category in
+                                let isOpen = expandedCategories[category.id] ?? false
+                                let iconName = category.name.rawValue
+                                
+                                StoryIdeaCard(
+                                    category: category,
+                                    isExpanded: isOpen,
+                                    icon: iconName,
+                                    onToggleExpand: {
+                                        expandedCategories[category.id] = !(expandedCategories[category.id] ?? false)
+                                    },
+                                    onTap: { catName, prompt in
+                                        selectedPrompt   = prompt
+                                        selectedCategory = catName
+                                        selectedTab      = 0
                                     }
+                                )
+                                
+                                if category.id != categories.last?.id {
+                                    Divider()
+                                        .background(Color.gray)
                                 }
-                        } else {
-                            // Search results
-                            if viewModel.results.isEmpty {
-                                Text("No matching ideas found.")
-                                    .foregroundColor(.gray)
-                                    .padding()
-                                
-                                Spacer()
-                                
-                                Blobs()
-                                    .frame(width: 300, height: 300)
-                            } else {
-                                    VStack(spacing: 12) {
-                                        ForEach(viewModel.results, id: \.self) { idea in
-                                            if let category = categories.first(where: { $0.ideas.contains(idea) }) {
-                                                StoryIdeaCard(
-                                                    category: StoryCategory(id: category.id, name: category.name, ideas: [idea]),
-                                                    isExpanded: true,
-                                                    icon: category.name.rawValue,
-                                                    onToggleExpand: {},
-                                                    onTap: { catName, prompt in
-                                                        selectedPrompt   = prompt
-                                                        selectedCategory = catName
-                                                        selectedTab      = 0
-                                                    }
-                                                )
-                                            }
-                                        }
-                                    }
-                                    .padding(.top)
-                                
                             }
                         }
+                        .padding(.top, 15)
                     }
                 }
             }

@@ -15,7 +15,7 @@ struct StoryIdeaCard: View {
     var onTap: (CategoryName, String) -> Void
 
     @State private var showAllItems = false
-    private let maxItems = 2
+    private let maxItems = 0
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -32,8 +32,19 @@ struct StoryIdeaCard: View {
                     .foregroundStyle(.mainBlue)
                 
                 Spacer()
+                
+                Button {
+                    withAnimation(.easeInOut) {
+                        onToggleExpand()
+                    }
+                } label: {
+                    Image(systemName: isExpanded ? "chevron.up" : "chevron.down")
+                        .foregroundStyle(.mainBlue)
+                        .font(.system(size: 18))
+                }
+                .padding(.trailing, 25)
             }
-            .padding([.leading, .top], 15)
+            .padding(.leading)
 
             VStack(spacing: 0) {
                 VStack(alignment: .leading, spacing: 0) {
@@ -73,25 +84,6 @@ struct StoryIdeaCard: View {
                                 onTap(category.name, idea)
                             }
                         }
-                    }
-                    if category.ideas.count > maxItems {
-                        HStack {
-                            Spacer()
-
-                            Button {
-                                withAnimation(.easeInOut) {
-                                    onToggleExpand()
-                                }
-                            } label: {
-                                Image(systemName: isExpanded ? "chevron.up" : "chevron.down")
-                                
-                                    .foregroundStyle(.mainBlue.opacity(0.6))
-                                    .font(.system(size: 18))
-                            }
-                            .padding(.top, 10)
-                            Spacer()
-                        }
-                        
                     }
                 }
             }

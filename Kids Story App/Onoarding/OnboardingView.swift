@@ -15,14 +15,14 @@ struct OnboardingView: View {
         OnboardingPage(
             id: 0,
             imageName: "boy-reading-book1",
-            title: "Create a personalized stories where your child is hero",
+            title: "Create personalized stories where your child is the hero",
             subtitle: "Turn everyday moments—like Kevin didn't like to share his toys with his friends but one day ... —into a magical, personalized adventure."
         ),
         OnboardingPage(
             id: 1,
             imageName: "languages",
             title: "Stories in 20+ Languages",
-            subtitle: "Perfect for bilingual families or kids discovering a new language through fun, narrated tales."
+            subtitle: "Great for kids exploring new languages through fun, narrated tales."
         ),
         OnboardingPage(
             id: 2,

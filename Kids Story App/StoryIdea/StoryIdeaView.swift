@@ -22,7 +22,7 @@ struct StoryIdeaView: View {
         NavigationStack {
             VStack {
                 if categories.isEmpty {
-                    Text(viewModel.errorMessage ?? "Sorry, something went wrong. Please try again later.")
+                    Text(viewModel.errorMessage ?? "Loading...")
                         .padding()
                         .font(.ArialRounded(size: 17))
                         .foregroundColor(.mainLightGrey)

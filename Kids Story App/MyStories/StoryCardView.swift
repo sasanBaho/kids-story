@@ -66,6 +66,7 @@ struct StoryCardView: View {
                     Text(story.created_date.dateValue(), style: .date)
                         .font(.ArialRounded(size: 12))
                         .padding(.trailing, 10)
+                        .foregroundStyle(.mainLightGrey)
                 }
                 .foregroundStyle(.mainBlack.opacity(0.7))
                 .font(.ArialRounded(size: 14))

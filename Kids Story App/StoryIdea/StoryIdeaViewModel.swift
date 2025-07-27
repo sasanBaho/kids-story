@@ -28,7 +28,7 @@ enum CategoryName: String {
         case .adventure: return "Adventure & Exploration"
         case .hardwork: return "Perseverance & Hard Work"
         case .scienceFiction: return "Science Fiction"
-        case . funny: return "Funny"
+        case .funny: return "Funny"
         case .general: return "General"
         }
     }

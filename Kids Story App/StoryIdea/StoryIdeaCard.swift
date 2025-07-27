@@ -21,14 +21,14 @@ struct StoryIdeaCard: View {
         VStack(alignment: .leading, spacing: 10) {
             
             // Title ABOVE the card
-            HStack (alignment: .bottom){
+            HStack (alignment: .center){
                 Image(icon)
                     .resizable()
                     .scaledToFill()
                     .frame(width: 40)
                 
                 Text((category.name.displayName))
-                    .font(.ArialRoundedBold(size: 18))
+                    .font(.ArialRoundedBold(size: 16))
                     .foregroundStyle(.mainBlue)
                 
                 Spacer()

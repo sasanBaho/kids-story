@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		BE791CF92E383E4C00FE3FCF /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = BE791CF72E383E4C00FE3FCF /* Localizable.strings */; };
 		BE91F74C2E25DFF100DCEAEF /* FirebaseStorage in Frameworks */ = {isa = PBXBuildFile; productRef = BE91F74B2E25DFF100DCEAEF /* FirebaseStorage */; };
 		BEA1DB0A2E1A238300FCC5F6 /* FirebaseRemoteConfig in Frameworks */ = {isa = PBXBuildFile; productRef = BEA1DB092E1A238300FCC5F6 /* FirebaseRemoteConfig */; };
 		BEAA10072D84A77300174FBC /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = BEAA10062D84A77300174FBC /* FirebaseAuth */; };
@@ -21,6 +22,10 @@
 
 /* Begin PBXFileReference section */
 		BE705F082E2EE0F20085E558 /* Config.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config.xcconfig; sourceTree = "<group>"; };
+		BE791CF82E383E4C00FE3FCF /* en */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		BE791CFA2E383F1300FE3FCF /* fr */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/Localizable.strings; sourceTree = "<group>"; };
+		BE791CFB2E383F1400FE3FCF /* de */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/Localizable.strings; sourceTree = "<group>"; };
+		BE791CFC2E383F1600FE3FCF /* es */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/Localizable.strings; sourceTree = "<group>"; };
 		BEB303882E075A5700CDD41E /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
 		BECB5E952D6FE7CF0070C018 /* Kids Story App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Kids Story App.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		BEF385BD2E0C983500BA083C /* Secrets.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Secrets.xcconfig; sourceTree = "<group>"; };
@@ -67,6 +72,7 @@
 		BECB5E8C2D6FE7CF0070C018 = {
 			isa = PBXGroup;
 			children = (
+				BE791CF72E383E4C00FE3FCF /* Localizable.strings */,
 				BEF385BD2E0C983500BA083C /* Secrets.xcconfig */,
 				BEC871912E0E509C00B48908 /* Kids Story App */,
 				BEB303872E075A5700CDD41E /* Frameworks */,
@@ -140,6 +146,9 @@
 			knownRegions = (
 				en,
 				Base,
+				fr,
+				es,
+				de,
 			);
 			mainGroup = BECB5E8C2D6FE7CF0070C018;
 			minimizedProjectReferenceProxies = 1;
@@ -162,6 +171,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				BE791CF92E383E4C00FE3FCF /* Localizable.strings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -198,6 +208,20 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXVariantGroup section */
+		BE791CF72E383E4C00FE3FCF /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				BE791CF82E383E4C00FE3FCF /* en */,
+				BE791CFA2E383F1300FE3FCF /* fr */,
+				BE791CFB2E383F1400FE3FCF /* de */,
+				BE791CFC2E383F1600FE3FCF /* es */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
 		BECB5EA12D6FE7D10070C018 /* Debug */ = {

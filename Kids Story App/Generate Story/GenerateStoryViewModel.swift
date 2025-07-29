@@ -40,7 +40,7 @@ class GenerateStoryViewModel: ObservableObject {
     
     func generateStory(prompt: String, storyLanguage: String) async {
         guard !prompt.isEmpty else {
-            errorMessage = "Please enter a story idea"
+            errorMessage = NSLocalizedString("please_enter_idea", comment: "")
             return
         }
         

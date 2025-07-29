@@ -12,7 +12,7 @@ struct StoryTimeSelector: View {
     
     var body: some View {
         HStack {
-            Text("Story length:")
+            Text(NSLocalizedString("story_length", comment: ""))
                 .font(.ArialRoundedBold(size: 16))
                 .foregroundStyle(.mainDarkGrey)
                 .frame(minWidth:115, alignment: .leading)

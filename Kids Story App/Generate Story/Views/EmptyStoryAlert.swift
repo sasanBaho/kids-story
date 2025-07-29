@@ -21,7 +21,7 @@ struct EmptyStoryAlert: View {
                 .padding(.trailing, 5)
             }
             
-            Text("You haven’t entered a story idea!\nNeed inspiration? Explore our story ideas!")
+            Text(NSLocalizedString("haven_t_entered", comment: ""))
                 .font(.ArialRounded(size: 16))
                 .lineSpacing(5)
                 .multilineTextAlignment(.center)
@@ -29,11 +29,11 @@ struct EmptyStoryAlert: View {
                 .padding(.horizontal)
 
             HStack(spacing: 0) {
-                RoundedButton(title: "Cancel", backgroundColor: .mainBlue, textColor: .mainWhite, titleSize: 14) {
+                RoundedButton(title: NSLocalizedString("cancel", comment: ""), backgroundColor: .mainBlue, textColor: .mainWhite, titleSize: 14) {
                     onCancel()
                 }
                 
-                RoundedButton(title: "Get Ideas", backgroundColor: .mainYellow.opacity(0.5), textColor: .mainBlack.opacity(0.8), titleSize: 14) {
+                RoundedButton(title: NSLocalizedString("getideas", comment: ""), backgroundColor: .mainYellow.opacity(0.5), textColor: .mainBlack.opacity(0.8), titleSize: 14) {
                     onGetIdeas()
                 }
             }

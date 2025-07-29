@@ -15,7 +15,10 @@ struct FreeAudioCounter: View {
     var body: some View {
         VStack {
             if !isSubscribed {
-                Text("\(audioCredits.freeAudioPlayCount) free audio plays left")
+                Text(String.localizedStringWithFormat(
+                    NSLocalizedString("free_plays_left", comment: ""),
+                    audioCredits.freeAudioPlayCount
+                  ))
                     .font(.caption)
                     .foregroundColor(.mainDarkGrey)
                     .padding(.horizontal, 5)
@@ -24,7 +27,7 @@ struct FreeAudioCounter: View {
                     .cornerRadius(8)
                 
                 if audioCredits.freeAudioPlayCount == 0 {
-                    Text("Subscibe to unlimited plays")
+                    Text(NSLocalizedString("subscibe_unlimited_plays", comment: ""))
                         .padding(.top, 3)
                         .font(.ArialRoundedBold(size: 12))
                         .foregroundStyle(.mainBlue)

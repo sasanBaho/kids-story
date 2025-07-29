@@ -12,7 +12,7 @@ struct StoryLanguageSelector: View {
     
     var body: some View {
         HStack {
-            Text("Story language:")
+            Text(NSLocalizedString("story_language", comment: ""))
                 .font(.ArialRoundedBold(size: 16))
                 .foregroundStyle(.mainDarkGrey)
             

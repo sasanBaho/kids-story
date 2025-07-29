@@ -25,7 +25,7 @@ struct KidSafeContentRule: ValidationRule {
     ]
     
     var errorMessage: String {
-        "Story request contains inappropriate content for kids."
+        NSLocalizedString("request_contains_inappropriate", comment: "")
     }
     
     func validate(_ text: String) -> Bool {

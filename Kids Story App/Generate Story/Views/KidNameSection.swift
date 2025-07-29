@@ -13,13 +13,13 @@ struct KidNameSection: View {
     var body: some View {
         VStack {
             HStack {
-                Text("Your Kid's Name:")
+                Text(NSLocalizedString("kids_name_2", comment: ""))
                     .font(.ArialRoundedBold(size: 17))
                     .foregroundStyle(.mainDarkGrey)
                 
                 Spacer()
                 
-                TextField("Enter your child's name(s)", text: $storyGenerator.kidsName)
+                TextField(NSLocalizedString("enter_kids_name", comment: ""), text: $storyGenerator.kidsName)
                     .font(.ArialRoundedBold(size: 14))
                     .frame(height: 40)
                     .padding(.horizontal, 5)
@@ -41,7 +41,7 @@ struct KidNameSection: View {
             
             Toggle(isOn: $storyGenerator.useKidsName) {
             }
-            .toggleStyle(CustomToggleStyle(isOn: $storyGenerator.useKidsName, text: Text("Make my child the hero of the story!")))
+            .toggleStyle(CustomToggleStyle(isOn: $storyGenerator.useKidsName, text: Text(NSLocalizedString("make_hero", comment: ""))))
             .padding(.horizontal)
         }
     }

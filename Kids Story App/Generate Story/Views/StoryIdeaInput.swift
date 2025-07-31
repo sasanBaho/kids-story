@@ -20,7 +20,7 @@ struct StoryIdeaInput: View {
         VStack(alignment: .leading) {
             HStack (alignment: .bottom){
                 
-                Text("Enter your story idea!")
+                Text(NSLocalizedString("enter_you_idea", comment: ""))
                     .font(.ArialRoundedBold(size: 20))
                     .fontWeight(.regular)
                     .padding(.top, 5)
@@ -51,7 +51,7 @@ struct StoryIdeaInput: View {
                         Button(action: {
                             selectedTab = 2
                         }, label: {
-                            Text("Get story ideas!")
+                            Text(NSLocalizedString("get_story_idea", comment: ""))
                                 .font(.ArialRoundedBold(size:12))
                                 .foregroundStyle(.mainBlack.opacity(0.7))
                                 .frame(minHeight: 30)
@@ -71,7 +71,7 @@ struct StoryIdeaInput: View {
                 
                 // Placeholder text
                 if storyGenerator.storyDescription.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-                    Text("e.g., A brave girl exploring a magical forest")
+                    Text(NSLocalizedString("e_g_brave", comment: ""))
                         .font(.ArialRoundedBold(size: 14))
                         .background(.clear)
                         .foregroundStyle(.gray.opacity(0.4))

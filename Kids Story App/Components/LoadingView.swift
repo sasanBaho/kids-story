@@ -34,7 +34,7 @@ struct LoadingView: View {
             .padding(.top, 40)
             .onAppear { flip.toggle() }
 
-            Text("Creating your story...")
+            Text(NSLocalizedString("creating", comment: ""))
               .font(.ArialRoundedBold(size: 14))
               .foregroundStyle(.mainDarkGrey.opacity(0.5))
         }

@@ -15,26 +15,26 @@ struct OnboardingView: View {
         OnboardingPage(
             id: 0,
             imageName: "boy-reading-book1",
-            title: "Create personalized stories where your child is the hero",
-            subtitle: "Turn everyday moments—like Kevin didn't like to share his toys with his friends but one day ... —into a magical, personalized adventure."
+            title: NSLocalizedString("create_personalized_where", comment: ""),
+            subtitle: NSLocalizedString("turn_everyday_moments", comment: "")
         ),
         OnboardingPage(
             id: 1,
             imageName: "languages",
-            title: "Stories in 20+ Languages",
-            subtitle: "Great for kids exploring new languages through fun, narrated tales."
+            title: NSLocalizedString("20_languages", comment: ""),
+            subtitle: NSLocalizedString("great_exploring_languages", comment: "")
         ),
         OnboardingPage(
             id: 2,
             imageName: "idea-categories",
-            title: "Endless Story Ideas",
-            subtitle: "Browse themed categories \nSave your child’s favorite story to listen to at bedtime!"
+            title: NSLocalizedString("endless", comment: ""),
+            subtitle: NSLocalizedString("browse_themed_categories", comment: "")
         ),
         OnboardingPage(
             id: 3,
             imageName: "bookmark",
-            title: "Save Your Favorite Stories",
-            subtitle: "Tap the bookmark to keep your best stories in one place and listen to stories you love—anytime, anywhere."
+            title: NSLocalizedString("tap_bookmark_keep", comment: ""),
+            subtitle: NSLocalizedString("endless", comment: "")
         )
     ]
     
@@ -61,7 +61,7 @@ struct OnboardingView: View {
             // Skip button
             HStack {
                 if currentPage < pages.count - 1 {
-                    Button("Skip") {
+                    Button(NSLocalizedString("skip", comment: "")) {
                         hasSeenOnboarding = true
                     }
                     .padding(.trailing)
@@ -79,7 +79,7 @@ struct OnboardingView: View {
                                 Image(systemName: "arrow.right.circle.fill")
                                     .font(.title2)
                             } else {
-                                Text("Get Started")
+                                Text(NSLocalizedString("started", comment: ""))
                                     .font(.ArialRoundedBold(size: 14))
                                     .underline()
                             }

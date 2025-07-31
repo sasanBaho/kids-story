@@ -8,24 +8,24 @@
 import SwiftUI
 
 struct ForceUpdateView: View {
-  private let appStoreURL = URL(string: "itms-apps://apple.com/app/6747875001")!
-  var body: some View {
-    VStack(spacing: 24) {
-      Image("app-icon")
-        .resizable()
-        .frame(width: 80, height: 80)
-      Text("There's a better version of the app waiting for you!")
-        .font(.title.bold())
-      Text("We've fixed some bugs and added new features. Update now to enjoy them!")
-        .multilineTextAlignment(.center)
-    
-        RoundedButton(title: "Get new version", backgroundColor: .mainOrange, textColor: .mainWhite) {
-            UIApplication.shared.open(appStoreURL)
+    private let appStoreURL = URL(string: "itms-apps://apple.com/app/6747875001")!
+    var body: some View {
+        VStack(spacing: 24) {
+            Image("app-icon")
+                .resizable()
+                .frame(width: 80, height: 80)
+            Text(NSLocalizedString("s_better_version", comment: ""))
+                .font(.title.bold())
+            Text(NSLocalizedString("ve_fixed_some", comment: ""))
+                .multilineTextAlignment(.center)
+            
+            RoundedButton(title: NSLocalizedString("get_new_version", comment: ""), backgroundColor: .mainOrange, textColor: .mainWhite) {
+                UIApplication.shared.open(appStoreURL)
+            }
         }
+        .padding()
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Color(.systemBackground))
+        .ignoresSafeArea()
     }
-    .padding()
-    .frame(maxWidth: .infinity, maxHeight: .infinity)
-    .background(Color(.systemBackground))
-    .ignoresSafeArea()
-  }
 }

@@ -71,7 +71,7 @@ struct GenerateStoryView: View {
                         }
                         
                         RoundedButton(
-                            title: "Create my story!",
+                            title: NSLocalizedString("create_my_story", comment: ""),
                             backgroundColor: !validation.isValid ? .gray : Color.mainBlue,
                             textColor: .mainWhite
                         ) {
@@ -95,7 +95,7 @@ struct GenerateStoryView: View {
                             Button(action: {
                                 showKidInfoPopup = true
                             }) {
-                                Text("Enter your kids info")
+                                Text(NSLocalizedString("enter_kids_info", comment: ""))
                                     .font(.ArialRoundedBold(size: 16))
                                     .foregroundStyle(.mainOrange)
                                     .underline()
@@ -143,7 +143,7 @@ struct GenerateStoryView: View {
             .navigationBarBackButtonHidden()
             .navigationBarTitleDisplayMode(.automatic)
             .alert(isPresented: $showErrorAlert) {
-                Alert(title: Text("Error"), message: Text(errorMessage), dismissButton: .default(Text("OK")))
+                Alert(title: Text(NSLocalizedString("error", comment: "")), message: Text(errorMessage), dismissButton: .default(Text(NSLocalizedString("ok", comment: ""))))
             }
             .onAppear {
                 if !hasLaunchedBefore {

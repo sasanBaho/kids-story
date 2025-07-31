@@ -22,7 +22,7 @@ struct StoryIdeaView: View {
         NavigationStack {
             VStack {
                 if categories.isEmpty {
-                    Text(viewModel.errorMessage ?? "Loading...")
+                    Text(viewModel.errorMessage ?? NSLocalizedString("loading_2", comment: ""))
                         .padding()
                         .font(.ArialRounded(size: 17))
                         .foregroundColor(.mainLightGrey)
@@ -59,7 +59,7 @@ struct StoryIdeaView: View {
                 }
             }
             .modifier(NavigationBarModifier(backgroundColor: .mainWhite, titleColor: .mainYellow))
-            .navigationTitle("Story Ideas")
+            .navigationTitle(NSLocalizedString("storyide", comment: ""))
             .navigationBarTitleDisplayMode(.inline)
             .navigationBarBackButtonHidden()
             .task {

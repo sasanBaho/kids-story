@@ -12,7 +12,7 @@ struct KidName: View {
     
     var body: some View {
         HStack {
-            Text("Kid's name:")
+            Text(NSLocalizedString("kids_name", comment: ""))
                 .font(.ArialRoundedBold(size: 16))
                 .foregroundStyle(.mainDarkGrey)
             

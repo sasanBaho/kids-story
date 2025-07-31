@@ -26,10 +26,10 @@ struct SettingView: View {
                     if !subMgr.isSubscribed {
                         // MARK: - Subscription
                         Section(header:
-                                    Text("Account")
+                                    Text(NSLocalizedString("account", comment: ""))
                             .foregroundStyle(.mainBlue)
                         ) {
-                            Button ("Subscribe for unlimited audio"){
+                            Button (NSLocalizedString("subscribe_unlimited_audio", comment: "")){
                                 showPaywall = true
                             }
                             .foregroundStyle(.primary)
@@ -38,18 +38,18 @@ struct SettingView: View {
                     
                     // MARK: - App Info
                     Section(header:
-                                Text("Information")
+                                Text(NSLocalizedString("information", comment: ""))
                         .foregroundStyle(.mainBlue)
                     ) {
-                        NavigationLink("Privacy policy") {
+                        NavigationLink(NSLocalizedString("privacy_policy", comment: "")) {
                             PrivacyPolicyView()
                         }
                         
-                        NavigationLink("Terms of Use") {
+                        NavigationLink(NSLocalizedString("terms_use", comment: "")) {
                             TermsOfUse()
                         }
                         
-                        NavigationLink("FAQ") {
+                        NavigationLink(NSLocalizedString("faq", comment: "")) {
                             FAQView()
                         }
                        
@@ -78,7 +78,7 @@ struct SettingView: View {
                     
                 }
             }
-            .navigationTitle("Settings")
+            .navigationTitle(NSLocalizedString("settings", comment: ""))
             .navigationBarTitleDisplayMode(.inline)
             .navigationBarItems(trailing: Bundle.main.isDevBuild ? Button(action: {
                 showAdminPanel = true

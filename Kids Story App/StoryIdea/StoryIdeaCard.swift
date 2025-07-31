@@ -76,9 +76,9 @@ struct StoryIdeaCard: View {
                         .onTapGesture {
                             switch category.name {
                             case .biography:
-                                onTap(category.name, (idea + " Biography"))
+                                onTap(category.name, (idea + " " + NSLocalizedString("biography", comment: "")))
                             case .country:
-                                onTap(category.name, ("All about " + idea))
+                                onTap(category.name, (NSLocalizedString("all_about", comment: "")  + " " + idea))
                             default:
                                 onTap(category.name, idea)
                             }

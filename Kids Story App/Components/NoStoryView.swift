@@ -16,16 +16,16 @@ struct NoStoryView: View {
                 .frame(width: 250, height: 250)
                 .padding()
             
-            Text("You don't have any saved story.")
+            Text(NSLocalizedString("don_t_saved", comment: ""))
                 .font(.ArialRoundedBold(size: 18))
                 .foregroundStyle(.gray)
                 .padding()
             
-            RoundedButton(title: "Create your custom story", backgroundColor: .mainBlue, textColor: .mainWhite) {
+            RoundedButton(title: NSLocalizedString("create_custom", comment: ""), backgroundColor: .mainBlue, textColor: .mainWhite) {
                 selectedTab = 0
             }
             
-            RoundedButton(title: "Get story ideas", backgroundColor: .mainYellow.opacity(0.5), textColor: .mainBlack.opacity(0.7)) {
+            RoundedButton(title: NSLocalizedString("get_story_idea", comment: ""), backgroundColor: .mainYellow.opacity(0.5), textColor: .mainBlack.opacity(0.7)) {
                 selectedTab = 2
             }
           

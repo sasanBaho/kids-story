@@ -192,7 +192,7 @@ class StoryGenerator: ObservableObject {
     }
     
     private func titleLineInstruction() -> String {
-        return "Make title in this format: 'Title: The title of story'."
+        return "Make the title in this format: [TITLE]"
     }
     
     private func sharedSettings(for category: CategoryName) -> String {
@@ -209,6 +209,13 @@ class StoryGenerator: ObservableObject {
     }
     
     private func outputFormatInstruction() -> String {
-        return "Ensure the response format is:\n\nTitle: [Story Title]\n\n[Story Content]"
+        return """
+        Ensure the response format is:
+
+        [TITLE] The title of the story
+
+        The full story starts here on the next line...
+        """
     }
+
 }

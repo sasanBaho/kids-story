@@ -41,13 +41,13 @@ struct TabViewBuilder: View {
             
             // Custom TabBar
             HStack {
-                TabButton(image: "book.pages.fill", title: "Create Story", index: 0, selectedTab: $selectedTab)
+                TabButton(image: "book.pages.fill", title: NSLocalizedString("create_2", comment: ""), index: 0, selectedTab: $selectedTab)
                 Spacer()
-                TabButton(image: "books.vertical.fill", title: "My Stories", index: 1, selectedTab: $selectedTab)
+                TabButton(image: "books.vertical.fill", title: NSLocalizedString("mystorie_2", comment: ""), index: 1, selectedTab: $selectedTab)
                 Spacer()
-                TabButton(image: "list.bullet.rectangle.portrait.fill", title: "Story ideas", index: 2, selectedTab: $selectedTab)
+                TabButton(image: "list.bullet.rectangle.portrait.fill", title: NSLocalizedString("storyide_2", comment: ""), index: 2, selectedTab: $selectedTab)
                 Spacer()
-                TabButton(image: "gearshape.fill", title: "Settings", index: 3, selectedTab: $selectedTab)
+                TabButton(image: "gearshape.fill", title: NSLocalizedString("settings_2", comment: ""), index: 3, selectedTab: $selectedTab)
             }
             .frame(maxWidth: .infinity, maxHeight: 35)
             .padding(.top, 10)

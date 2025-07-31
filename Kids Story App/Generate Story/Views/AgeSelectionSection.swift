@@ -12,7 +12,7 @@ struct AgeSelectionSection: View {
     
     var body: some View {
         HStack {
-            Text("Your kid’s age:")
+            Text(NSLocalizedString("s_age", comment: ""))
                 .font(.ArialRoundedBold(size: 16))
                 .foregroundStyle(.mainDarkGrey)
                 .frame(minWidth:115, alignment: .leading)

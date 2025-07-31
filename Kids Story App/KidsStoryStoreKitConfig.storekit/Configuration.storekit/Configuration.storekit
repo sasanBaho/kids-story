@@ -100,7 +100,7 @@
             }
           ],
           "productID" : "1m_699",
-          "promotionalImageID" : "BB6AC2CA",
+          "promotionalImageID" : "12F4E17B",
           "recurringSubscriptionPeriod" : "P1M",
           "referenceName" : "Monthly $6.99",
           "subscriptionGroupID" : "5E9723BC",
@@ -129,6 +129,7 @@
             }
           ],
           "productID" : "1w_499",
+          "promotionalImageID" : "12F4E17B",
           "recurringSubscriptionPeriod" : "P1W",
           "referenceName" : "Weekly $4.99",
           "subscriptionGroupID" : "5E9723BC",
@@ -161,6 +162,7 @@
             }
           ],
           "productID" : "1y_4999",
+          "promotionalImageID" : "12F4E17B",
           "recurringSubscriptionPeriod" : "P1Y",
           "referenceName" : "Yearly $49.99",
           "subscriptionGroupID" : "5E9723BC",

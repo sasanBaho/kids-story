@@ -21,15 +21,15 @@ enum CategoryName: String {
     
     var displayName: String {
         switch self {
-        case .friendship: return "Friendship & Kindness"
-        case .country: return "Countries & Cities"
-        case .motivation: return "Inspiration & Motivation"
-        case .biography: return "Biographies"
-        case .adventure: return "Adventure & Exploration"
-        case .hardwork: return "Perseverance & Hard Work"
-        case .scienceFiction: return "Science Fiction"
-        case .funny: return "Funny"
-        case .general: return "General"
+        case .friendship: return NSLocalizedString("friendship_kindness", comment: "")
+        case .country: return NSLocalizedString("countries_cities", comment: "")
+        case .motivation: return NSLocalizedString("inspiration_motivation", comment: "")
+        case .biography: return NSLocalizedString("biographies", comment: "")
+        case .adventure: return NSLocalizedString("adventure_exploration", comment: "")
+        case .hardwork: return NSLocalizedString("perseverance_hard_work", comment: "")
+        case .scienceFiction: return NSLocalizedString("science_fiction", comment: "")
+        case .funny: return NSLocalizedString("funny", comment: "")
+        case .general: return NSLocalizedString("general", comment: "")
         }
     }
 }
@@ -54,7 +54,7 @@ class StoryIdeaViewModel: ObservableObject {
             let snapshot = try await db.collection("story_ideas").getDocuments()
             
             guard !snapshot.documents.isEmpty else {
-                self.errorMessage = "Sorry, something went wrong. Please try again later."
+                self.errorMessage = NSLocalizedString("sorry_message", comment: "")
                 return
             }
 

@@ -70,25 +70,16 @@ class GenerateStoryViewModel: ObservableObject {
 
     private func extractTitleAndStory(from response: String) {
         let lines = response.components(separatedBy: "\n")
-        
-        if let titleLine = lines.first(where: { $0.lowercased().contains("title:") }) {
-            if let range = titleLine.range(of: "title:", options: .caseInsensitive) {
-                var afterTitle = titleLine[range.upperBound...]
-                    .trimmingCharacters(in: .whitespacesAndNewlines)
-                
-                // Remove surrounding asterisks (e.g., "**", "*")
-                afterTitle = afterTitle.trimmingCharacters(in: CharacterSet(charactersIn: "* "))
-                
-                storyTitle = afterTitle
-            } else {
-                storyTitle = "Untitled Story"
-            }
+
+        if let titleLine = lines.first(where: { $0.contains("[TITLE]") }) {
+            let afterTitle = titleLine.replacingOccurrences(of: "[TITLE]", with: "")
+                .trimmingCharacters(in: CharacterSet(charactersIn: "* ").union(.whitespacesAndNewlines))
+            storyTitle = afterTitle
         } else {
             storyTitle = lines.first?.trimmingCharacters(in: .whitespacesAndNewlines) ?? "Untitled Story"
         }
 
-        // Drop the title line from the story body
-        let bodyLines = lines.drop { $0.lowercased().contains("title:") }
+        let bodyLines = lines.drop { $0.contains("[TITLE]") }
         storyText = bodyLines
             .joined(separator: "\n")
             .trimmingCharacters(in: .whitespacesAndNewlines)

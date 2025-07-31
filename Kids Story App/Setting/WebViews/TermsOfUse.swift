@@ -16,7 +16,7 @@ struct TermsOfUse: View {
     
     var body: some View {
         WebView(url: versionedURL)
-            .navigationTitle("Terms of Use")
+            .navigationTitle(NSLocalizedString("terms_use", comment: ""))
             .navigationBarTitleDisplayMode(.inline)
             .edgesIgnoringSafeArea(.bottom)
     }

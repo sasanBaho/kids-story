@@ -12,7 +12,7 @@ struct PrivacyPolicyView: View {
     
     var body: some View {
         WebView(url: versionedURL)
-            .navigationTitle("Privacy Policy")
+            .navigationTitle(NSLocalizedString("privacy_policy", comment: ""))
             .navigationBarTitleDisplayMode(.inline)
             .edgesIgnoringSafeArea(.bottom)
     }

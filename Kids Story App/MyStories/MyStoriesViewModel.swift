@@ -13,7 +13,7 @@ import FirebaseStorage
 class MyStoriesViewModel: ObservableObject {
     @Published var stories: [StoryModel] = []
     @Published var filteredStories: [StoryModel] = []
-    @Published var selectedLanguage: String = "All"
+    @Published var selectedLanguage: String = NSLocalizedString("all", comment: "")
     @Published var isLoading: Bool = false
     @Published var isSignedIn: Bool = false
     @Published var hasFetchedStories: Bool = false
@@ -66,7 +66,7 @@ class MyStoriesViewModel: ObservableObject {
                 await MainActor.run {
                     isLoading = false
                     self.stories = fetchedStories
-                    self.selectedLanguage = "All"
+                    self.selectedLanguage = NSLocalizedString("all", comment: "")
                     self.filterStoriesByLanguage()
                     self.hasFetchedStories = true
                 }
@@ -111,7 +111,7 @@ class MyStoriesViewModel: ObservableObject {
     
     // Function to filter stories by selected language
     func filterStoriesByLanguage() {
-        if selectedLanguage == "All" {
+        if selectedLanguage == NSLocalizedString("all", comment: "") {
             filteredStories = stories
         } else {
             filteredStories = stories.filter { $0.language == selectedLanguage }
@@ -121,7 +121,7 @@ class MyStoriesViewModel: ObservableObject {
     // Get list of available languages for the picker
     func getAvailableLanguages() -> [String] {
         let languages = Set(stories.map { $0.language }).sorted()
-        return ["All"] + languages
+        return [NSLocalizedString("all", comment: "")] + languages
     }
     
     func signInAnonymous() async throws {

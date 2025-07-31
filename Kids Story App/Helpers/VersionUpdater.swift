@@ -46,7 +46,7 @@ final class VersionUpdater: ObservableObject {
 
   private func checkVersion() {
     // 1️⃣ Read the configured minimum version
-    let minVersion = remoteConfig["min_required_version"].stringValue ?? "0.0.0"
+      let minVersion = remoteConfig["min_required_version"].stringValue
     // 2️⃣ Get the current app version
     let currentVersion = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "0.0.0"
     // 3️⃣ Compare semantically

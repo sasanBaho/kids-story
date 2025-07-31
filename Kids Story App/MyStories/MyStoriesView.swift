@@ -23,7 +23,7 @@ struct MyStoriesView: View {
         NavigationStack {
             VStack {
                 if viewModel.isLoading {
-                    ProgressView("Loading stories...")
+                    ProgressView(NSLocalizedString("loading", comment: ""))
                         .font(.title2)
                         .padding()
                 } else if viewModel.filteredStories.isEmpty {
@@ -42,7 +42,7 @@ struct MyStoriesView: View {
                                     Button(role: .destructive) {
                                         viewModel.deleteStory(story)
                                     } label: {
-                                        Label("Delete", systemImage: "trash")
+                                        Label(NSLocalizedString("delete", comment: ""), systemImage: "trash")
                                     }
                                 }
                                 .listRowSeparator(.hidden)
@@ -63,7 +63,7 @@ struct MyStoriesView: View {
             .refreshable {
                 await viewModel.fetchUserStories()
             }
-            .navigationTitle("My Stories")
+            .navigationTitle(NSLocalizedString("my_storie", comment: ""))
             .navigationBarTitleDisplayMode(.inline)
             .navigationBarItems(trailing: languagePicker)
             .task {

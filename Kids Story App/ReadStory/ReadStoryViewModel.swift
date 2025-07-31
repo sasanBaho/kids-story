@@ -84,7 +84,7 @@ class ReadStoryViewModel: NSObject, ObservableObject {
         
         if !skipPermissionCheck {
             guard isSubscribed || (audioCredits?.freeAudioPlayCount ?? 0) > 0 else {
-                errorMessage = "You’ve used all your free audio plays."
+                errorMessage = NSLocalizedString("ve_used_all", comment: "")
                 return
             }
         }
@@ -95,7 +95,7 @@ class ReadStoryViewModel: NSObject, ObservableObject {
             try audioSession.setActive(true)
             
             if !player.play() {
-                errorMessage = "Playback failed to start"
+                errorMessage = NSLocalizedString("playback_failed_start", comment: "")
             } else {
                 isPlaying = true
             }
@@ -106,7 +106,7 @@ class ReadStoryViewModel: NSObject, ObservableObject {
             audioProgress = player.currentTime
             
         } catch {
-            errorMessage = "Audio session error: \(error.localizedDescription)"
+            errorMessage = "\(NSLocalizedString("playback_failed_start", comment: ""))  \(error.localizedDescription)"
         }
     }
     
@@ -140,7 +140,7 @@ class ReadStoryViewModel: NSObject, ObservableObject {
 
     private func playIfPermitted() {
         guard isSubscribed || (audioCredits?.freeAudioPlayCount ?? 0) > 0 else {
-            errorMessage = "You’ve used all your free audio plays."
+            errorMessage = NSLocalizedString("ve_used_all", comment: "")
             return
         }
         playAudio()
@@ -157,7 +157,7 @@ class ReadStoryViewModel: NSObject, ObservableObject {
                 playAudio(skipPermissionCheck: true)
                 isPlaying = true
             } catch {
-                errorMessage = "Failed to load saved audio: \(error.localizedDescription)"
+                errorMessage = "\(NSLocalizedString("playback_failed_start", comment: ""))  \(error.localizedDescription)"
                 isAudioLoading = false
             }
         }

@@ -16,7 +16,7 @@ struct FAQView: View {
     
     var body: some View {
         WebView(url: versionedURL)
-            .navigationTitle("FAQ")
+            .navigationTitle(NSLocalizedString("faq", comment: ""))
             .navigationBarTitleDisplayMode(.inline)
             .edgesIgnoringSafeArea(.bottom)
     }

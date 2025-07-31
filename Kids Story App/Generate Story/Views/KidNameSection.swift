@@ -16,6 +16,7 @@ struct KidNameSection: View {
                 Text(NSLocalizedString("kids_name_2", comment: ""))
                     .font(.ArialRoundedBold(size: 17))
                     .foregroundStyle(.mainDarkGrey)
+                    .lineLimit(2)
                 
                 Spacer()
                 

@@ -21,6 +21,7 @@ struct CustomToggleStyle: ToggleStyle {
                     .foregroundStyle(.mainDarkGrey)
                     .multilineTextAlignment(.leading)
                     .frame(maxWidth: .infinity, alignment: .leading)
+                    .lineLimit(2)
                 
                 RoundedRectangle(cornerRadius: 12)
                     .fill(isOn ? .mainYellow : .mainLightGrey)

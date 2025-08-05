@@ -58,7 +58,7 @@ struct StoryIdeaView: View {
                     }
                 }
             }
-            .modifier(NavigationBarModifier(backgroundColor: .mainWhite, titleColor: .mainYellow))
+            .modifier(NavigationBarModifier())
             .navigationTitle(NSLocalizedString("storyide", comment: ""))
             .navigationBarTitleDisplayMode(.inline)
             .navigationBarBackButtonHidden()

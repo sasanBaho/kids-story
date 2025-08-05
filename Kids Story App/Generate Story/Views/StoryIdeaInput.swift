@@ -39,14 +39,14 @@ struct StoryIdeaInput: View {
             ZStack(alignment: .topLeading) {
                 TextEditor(text: $storyGenerator.storyDescription)
                     .foregroundStyle(.mainBlack.opacity(0.7))
-                    .background(.clear)
                     .font(.ArialRoundedBold(size: 16))
                     .frame(height: 150)
-                    .cornerRadius(12)
                     .autocorrectionDisabled(true)
                     .padding(.leading, 5)
                     .padding(.bottom, 10)
                     .focused($isTextEditorFocused)
+                    .background(.mainWhite)
+                    .cornerRadius(12)
                     .overlay(
                         Button(action: {
                             selectedTab = 2

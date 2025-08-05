@@ -55,7 +55,7 @@
 "great_exploring_languages" = "Idéal pour les enfants qui découvrent de nouvelles langues avec des histoires amusantes et narrées.";
 "categories" = "Idea-categories";
 "endless" = "Des idées d’histoires à l’infini";
-"browse_themed_categories" = "Parcours des catégories à thème\\nEnregistre l’histoire préférée de ton enfant pour l’écouter au coucher !";
+"browse_themed_categories" = "Parcourez des catégories à thème et terminez chaque jour avec l’une des 100+ idées d’histoire qui enseignent quelque chose de nouveau";
 "save_favorite" = "Enregistre tes histoires préférées";
 "tap_bookmark_keep" = "Appuie sur le marque‑page pour garder tes meilleures histoires au même endroit et écouter celles que tu aimes — quand tu veux, où tu veux.";
 "skip" = "Passer";
@@ -93,3 +93,6 @@
 "mystorie_2" = "Mes histoires";
 "storyide_2" = "Idées";
 "settings_2" = "Réglages";
+"review_app" = "Noter l’app";
+"send_feedback" = "Envoyer un retour";
+"contact_with_us" = "Contactez-nous";

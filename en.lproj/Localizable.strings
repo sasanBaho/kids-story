@@ -55,7 +55,7 @@
 "great_exploring_languages" = "Great for kids exploring new languages through fun, narrated tales.";
 "categories" = "idea-categories";
 "endless" = "Endless Story Ideas";
-"browse_themed_categories" = "Browse themed categories \\nSave your child’s favorite story to listen to at bedtime!";
+"browse_themed_categories" = "Browse themed categories and end each day with one of 100+ story ideas that teach something new";
 "save_favorite" = "Save Your Favorite Stories";
 "tap_bookmark_keep" = "Tap the bookmark to keep your best stories in one place and listen to stories you love—anytime, anywhere.";
 "skip" = "Skip";
@@ -93,3 +93,6 @@
 "mystorie_2" = "My Stories";
 "storyide_2" = "Story ideas";
 "settings_2" = "Settings";
+"review_app" = "Review app";
+"send_feedback" = "Send feedback";
+"contact_with_us" = "Contact with us";

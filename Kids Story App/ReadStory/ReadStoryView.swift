@@ -100,6 +100,7 @@ struct ReadStoryView: View {
                     }
                     .toggleStyle(CustomToggleStyle(isOn: $audioVM.isLightMode, text: Text("")))
                     .frame(maxWidth: 0, alignment: .center)
+                    .disabled(viewModel.isLoading)
                     
                     Text(Image(systemName: "sun.max"))
                         .foregroundStyle(.mainBlack.opacity(0.8))
@@ -129,19 +130,19 @@ struct ReadStoryView: View {
                     } else {
                         Text(viewModel.storyText)
                             .font(.ArialRounded(size: audioVM.fontSize))
-                            .foregroundStyle(audioVM.isLightMode ? .mainBlack.opacity(0.8) : .mainWhite)
+                            .foregroundStyle(audioVM.isLightMode ? .mainBlack.opacity(0.7) : .mainWhite)
                             .lineSpacing(4)
                             .padding()
                             .padding(.bottom, 30)
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
+                .background(audioVM.isLightMode ? .mainWhite : .mainBlack.opacity(0.8))
+                .cornerRadius(10)
                 .overlay(
                     RoundedRectangle(cornerRadius: 10)
-                        .stroke(audioVM.isLightMode ? Color.mainBlack : Color.clear, lineWidth: 1)
+                        .stroke(audioVM.isLightMode ? Color.mainBlack.opacity(0.5) : Color.clear, lineWidth: 0.5)
                 )
-                .background(audioVM.isLightMode ? .clear : .mainBlack.opacity(0.8))
-                .cornerRadius(10)
                 .padding(.horizontal)
                 
             }
@@ -299,6 +300,7 @@ struct ReadStoryView: View {
             .offset(x: 0, y: -35)
             
         }
+        .background(Color.mainLightGrey.opacity(0.1))
         .sheet(isPresented: $showPaywall) {
             PaywallView(
                 displayCloseButton: true

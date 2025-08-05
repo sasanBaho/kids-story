@@ -215,6 +215,10 @@
 			<key>SKAdNetworkIdentifier</key>
 			<string>3qcr597p9d.skadnetwork</string>
 		</dict>
+        <dict>
+            <key>UILaunchStoryboardName</key>
+            <string>LaunchScreen</string>
+        </dict>
 	</array>
 	<key>ShowAdminPanel</key>
 	<string>$(SHOW_ADMIN_PANEL)</string>

@@ -37,6 +37,7 @@ class GenerateStoryViewModel: ObservableObject {
     @Published var audioURL: String? = nil
     
     private let deepSeekService = DeepSeekService()
+    private let db = Firestore.firestore()
     
     func generateStory(prompt: String, storyLanguage: String) async {
         guard !prompt.isEmpty else {
@@ -56,6 +57,8 @@ class GenerateStoryViewModel: ObservableObject {
             if let story = generatedStory {
                 extractTitleAndStory(from: story)
             }
+            
+            try await countUserGeneratedStory()
 
         } catch {
             errorMessage = error.localizedDescription
@@ -84,4 +87,27 @@ class GenerateStoryViewModel: ObservableObject {
             .joined(separator: "\n")
             .trimmingCharacters(in: .whitespacesAndNewlines)
     }
+    
+    func userSubscriptionLogToFirebase(isSubscribed: Bool) async throws {
+        // 1. Get current user
+        let user = try AuthenticationManager.shared.getAuthenticatedUser()
+        let userDocRef = db.collection("users").document(user.uid)
+
+        // 2. Atomically increment the audioPlayedCount field by 1
+        try await userDocRef.updateData([
+            "isSubscribed": isSubscribed
+        ])
+    }
+    
+    func countUserGeneratedStory() async throws {
+        // 1. Get current user
+        let user = try AuthenticationManager.shared.getAuthenticatedUser()
+        let userDocRef = db.collection("users").document(user.uid)
+
+        // 2. Atomically increment the audioPlayedCount field by 1
+        try await userDocRef.updateData([
+            "storyGeneratedCount": FieldValue.increment(Int64(1))
+        ])
+    }
+
 }

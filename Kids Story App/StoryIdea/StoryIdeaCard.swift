@@ -27,10 +27,27 @@ struct StoryIdeaCard: View {
                     .scaledToFill()
                     .frame(width: 40)
                 
-                Text((category.name.displayName))
-                    .font(.ArialRoundedBold(size: 16))
-                    .foregroundStyle(.mainBlue)
-                
+                VStack (alignment: .leading, spacing: 3){
+                    Text((category.name.displayName))
+                        .font(.ArialRoundedBold(size: 16))
+                        .foregroundStyle(.mainBlue)
+                    
+                    HStack(spacing: 5) {
+                        Text("\(category.ideas.count) ideas")
+                        
+                        /// TODO: Add hasNew boolian to firebase for each category
+                        /**
+                        Image(systemName: "circle.fill")
+                            .font(.system(size: 5))
+                            .foregroundStyle(hasNew ? .mainOrange : .clear)
+                        **/
+                    }
+                    .font(.ArialRoundedBold(size: 12))
+                    .foregroundStyle(.mainDarkGrey)
+
+                }
+                .padding(.leading, 10)
+
                 Spacer()
                 
                 Image(systemName: isExpanded ? "chevron.up" : "chevron.down")

@@ -33,8 +33,8 @@ struct OnboardingView: View {
         OnboardingPage(
             id: 3,
             imageName: "bookmark",
-            title: NSLocalizedString("tap_bookmark_keep", comment: ""),
-            subtitle: NSLocalizedString("endless", comment: "")
+            title: NSLocalizedString("save_favorite", comment: ""),
+            subtitle: NSLocalizedString("tap_bookmark_keep", comment: "")
         )
     ]
     

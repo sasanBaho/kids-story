@@ -78,7 +78,7 @@ struct MyStoriesView: View {
             }
             
         }
-        .modifier(NavigationBarModifier(backgroundColor: .mainWhite, titleColor: .mainYellow))
+        .modifier(NavigationBarModifier())
         .onChange(of: viewModel.selectedLanguage) { _ in
             viewModel.filterStoriesByLanguage()
         }

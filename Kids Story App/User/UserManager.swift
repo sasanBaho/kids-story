@@ -29,7 +29,10 @@ final class UserManager {
             let userData: [String: Any] = [
                 "user_Id": auth.uid,
                 "date_created": Timestamp(),
-                "storiesId": []
+                "storiesId": [],
+                "audioPlayedCount": 0,
+                "storyGeneratedCount": 0,
+                "isSubscribed": false
             ]
             
             try await userDocRef.setData(userData, merge: true)

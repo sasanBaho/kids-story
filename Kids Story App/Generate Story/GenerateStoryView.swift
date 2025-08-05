@@ -138,12 +138,16 @@ struct GenerateStoryView: View {
                     .zIndex(10)
                 }
             }
+            .background(Color.mainLightGrey.opacity(0.1))
             .ignoresSafeArea(edges: .top)
             .animation(.easeInOut, value: showConfirmRandomStoryAlert)
             .navigationBarBackButtonHidden()
             .navigationBarTitleDisplayMode(.automatic)
             .alert(isPresented: $showErrorAlert) {
                 Alert(title: Text(NSLocalizedString("error", comment: "")), message: Text(errorMessage), dismissButton: .default(Text(NSLocalizedString("ok", comment: ""))))
+            }
+            .task {
+                _ = try? await viewModel.userSubscriptionLogToFirebase(isSubscribed: subMgr.isSubscribed)
             }
             .onAppear {
                 if !hasLaunchedBefore {

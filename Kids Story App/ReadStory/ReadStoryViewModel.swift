@@ -185,6 +185,8 @@ class ReadStoryViewModel: NSObject, ObservableObject {
 
                 playAudio()
                 isPlaying = true
+                
+                try await countUserPlayedAudio()
 
                 if !isSubscribed, let uid = userId {
                     await audioCredits?.decrementCredits(for: uid)
@@ -235,7 +237,7 @@ class ReadStoryViewModel: NSObject, ObservableObject {
             }
             bgmPlayer = try AVAudioPlayer(contentsOf: audioURL)
             bgmPlayer?.numberOfLoops = -1 // loop forever
-            bgmPlayer?.volume = 0.08
+            bgmPlayer?.volume = 0.07
             bgmPlayer?.prepareToPlay()
             bgmPlayer?.play()
             isPlayingBGM = true
@@ -329,6 +331,18 @@ class ReadStoryViewModel: NSObject, ObservableObject {
             }
         }
     }
+    
+    func countUserPlayedAudio() async throws {
+        // 1. Get current user
+        let user = try AuthenticationManager.shared.getAuthenticatedUser()
+        let userDocRef = db.collection("users").document(user.uid)
+
+        // 2. Atomically increment the audioPlayedCount field by 1
+        try await userDocRef.updateData([
+            "audioPlayedCount": FieldValue.increment(Int64(1))
+        ])
+    }
+
     
     func seek(to time: Double) {
         audioPlayer?.currentTime = time

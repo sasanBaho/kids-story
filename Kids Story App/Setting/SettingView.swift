@@ -56,26 +56,21 @@ struct SettingView: View {
                     }
                     
                     // MARK: - App Info
-                    /**
                      Section(header:
-                                 Text("Connect With Us")
+                                 Text(NSLocalizedString("contact_with_us", comment: ""))
                          .foregroundStyle(.mainBlue)
                      ) {
                         
-                         NavigationLink("Review app") {
-                             // link to app store
-                         }
+                         Link(
+                            NSLocalizedString("review_app", comment: ""),
+                             destination: URL(string: "https://apps.apple.com/us/app/coco-stories/id6747875001")!
+                         )
+                         .foregroundStyle(.mainBlack)
                          
-                         NavigationLink("Send feedback") {
-                             //ContactFormView()
+                         NavigationLink(NSLocalizedString("send_feedback", comment: "")) {
+                             ContactUsView()
                          }
-
-                         Link("Community Website", destination: URL(string: "kidsStory.app/community")!)
-                             .foregroundStyle(.mainBlack)
                      }
-                     
-                     **/
-                    
                 }
             }
             .navigationTitle(NSLocalizedString("settings", comment: ""))
@@ -88,7 +83,7 @@ struct SettingView: View {
             }) : nil
             )
         }
-        .modifier(NavigationBarModifier(backgroundColor: .mainWhite, titleColor: .mainYellow))
+        .modifier(NavigationBarModifier())
         .sheet(isPresented: $showPaywall) {
             PaywallView(
                 displayCloseButton: true

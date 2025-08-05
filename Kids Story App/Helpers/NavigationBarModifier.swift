@@ -8,12 +8,12 @@
 import SwiftUI
 
 struct NavigationBarModifier: ViewModifier {
-    var backgroundColor: Color
-    var titleColor: Color = .mainWhite
+    var backgroundColor: Color = .mainWhite
+    var titleColor: Color = .mainOrange
     var fontName: String
     var fontSize: CGFloat
 
-    init(backgroundColor: Color, titleColor: Color = .mainWhite, fontName: String = "ArialRoundedMTBold", fontSize: CGFloat = 20) {
+    init(backgroundColor: Color = .mainWhite, titleColor: Color = .mainOrange, fontName: String = "ArialRoundedMTBold", fontSize: CGFloat = 20) {
         self.backgroundColor = backgroundColor
         self.titleColor = titleColor
         self.fontName = fontName

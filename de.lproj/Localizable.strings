@@ -55,7 +55,7 @@
 "great_exploring_languages" = "Ideal für Kinder, die neue Sprachen mit lustigen, erzählten Geschichten entdecken.";
 "categories" = "Idea-Categories";
 "endless" = "Endlose Story‑Ideen";
-"browse_themed_categories" = "Stöbere durch Themenkategorien\\nspeichere die Lieblingsgeschichte deines Kindes für die Gute‑Nacht‑Zeit!";
+"browse_themed_categories" = "Durchstöbere thematische Kategorien und beende jeden Tag mit einer von über 100 Story-Ideen, die etwas Neues vermitteln";
 "save_favorite" = "Speichere deine Lieblingsgeschichten";
 "tap_bookmark_keep" = "Tippe auf das Lesezeichen, um deine besten Geschichten an einem Ort zu behalten und Lieblingsgeschichten jederzeit und überall zu hören.";
 "skip" = "Überspringen";
@@ -93,3 +93,6 @@
 "mystorie_2" = "Meine";
 "storyide_2" = "Ideeën";
 "settings_2" = "Einstellungen";
+"review_app" = "App bewerten";
+"send_feedback" = "Feedback senden";
+"contact_with_us" = "Kontaktieren Sie uns";

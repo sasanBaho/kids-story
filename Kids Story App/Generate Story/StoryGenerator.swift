@@ -175,7 +175,10 @@ class StoryGenerator: ObservableObject {
     private func funnyPrompt() -> String {
         var p = commonSafetyInstructions()
         p += "Write a clear, kid-friendly description of \(storyDescription) and \(titleLineInstruction())"
-        p += sharedSettings(for: .country)
+        p += sharedSettings(for: .funny)
+        if useKidsName && !kidsName.isEmpty {
+            p += "For a child named \(kidsName), "
+        }
         p += "Make a funny story about \(storyDescription). to make kids laugh and surprized."
         p += outputFormatInstruction()
         return p

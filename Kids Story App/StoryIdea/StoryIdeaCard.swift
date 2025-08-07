@@ -33,7 +33,7 @@ struct StoryIdeaCard: View {
                         .foregroundStyle(.mainBlue)
                     
                     HStack(spacing: 5) {
-                        Text("\(category.ideas.count) ideas")
+                        Text("\(category.ideas.count) " + NSLocalizedString("ideas", comment: ""))
                         
                         /// TODO: Add hasNew boolian to firebase for each category
                         /**

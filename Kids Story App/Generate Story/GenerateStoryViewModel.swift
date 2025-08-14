@@ -36,7 +36,7 @@ class GenerateStoryViewModel: ObservableObject {
     @Published var selectedVoice: OpenAITTS.VoiceType = .alloy
     @Published var audioURL: String? = nil
     
-    private let deepSeekService = DeepSeekService()
+    private let openAIService = OpenAIService()
     private let db = Firestore.firestore()
     
     func generateStory(prompt: String, storyLanguage: String) async {
@@ -51,7 +51,7 @@ class GenerateStoryViewModel: ObservableObject {
         
         do {
             // 1. Generate the story
-            generatedStory = try await deepSeekService.generateStory(prompt: prompt)
+            generatedStory = try await openAIService.generateStory(prompt: prompt)
             
             // 2. Extract title and story content
             if let story = generatedStory {
@@ -72,21 +72,26 @@ class GenerateStoryViewModel: ObservableObject {
     }
 
     private func extractTitleAndStory(from response: String) {
-        let lines = response.components(separatedBy: "\n")
-
-        if let titleLine = lines.first(where: { $0.contains("[TITLE]") }) {
-            let afterTitle = titleLine.replacingOccurrences(of: "[TITLE]", with: "")
-                .trimmingCharacters(in: CharacterSet(charactersIn: "* ").union(.whitespacesAndNewlines))
-            storyTitle = afterTitle
+        let lines = response
+            .components(separatedBy: .newlines)
+            .filter { !$0.trimmingCharacters(in: .whitespaces).isEmpty } // remove empty lines
+        
+        if let firstLine = lines.first {
+            // Remove any leading/trailing brackets from the title
+            storyTitle = firstLine
+                .trimmingCharacters(in: CharacterSet(charactersIn: "[]"))
+                .trimmingCharacters(in: .whitespacesAndNewlines)
         } else {
-            storyTitle = lines.first?.trimmingCharacters(in: .whitespacesAndNewlines) ?? "Untitled Story"
+            storyTitle = "Untitled Story"
         }
 
-        let bodyLines = lines.drop { $0.contains("[TITLE]") }
+        // Remove the first line (title) from the story text
+        let bodyLines = lines.dropFirst()
         storyText = bodyLines
             .joined(separator: "\n")
             .trimmingCharacters(in: .whitespacesAndNewlines)
     }
+
     
     func userSubscriptionLogToFirebase(isSubscribed: Bool) async throws {
         // 1. Get current user

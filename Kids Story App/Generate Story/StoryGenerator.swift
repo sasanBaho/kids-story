@@ -212,13 +212,7 @@ class StoryGenerator: ObservableObject {
     }
     
     private func outputFormatInstruction() -> String {
-        return """
-        Ensure the response format is:
-
-        [TITLE] The title of the story
-
-        The full story starts here on the next line...
-        """
+        return "Ensure the response format is [TITLE] The title of the story and then start full story on the next line"
     }
 
 }

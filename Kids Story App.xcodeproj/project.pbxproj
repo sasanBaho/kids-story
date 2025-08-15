@@ -373,7 +373,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.1;
+				MARKETING_VERSION = 1.0.2;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.bahosasan.Kids-Story-App";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SHOW_ADMIN_PANEL = YES;
@@ -407,7 +407,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.1;
+				MARKETING_VERSION = 1.0.2;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.bahosasan.Kids-Story-App";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SHOW_ADMIN_PANEL = "";

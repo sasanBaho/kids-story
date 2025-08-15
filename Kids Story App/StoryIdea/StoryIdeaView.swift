@@ -11,14 +11,19 @@ struct StoryIdeaView: View {
     @ObservedObject var viewModel: StoryIdeaViewModel
     @State private var expandedCategories: [String: Bool] = [:]
     @State private var navigateToGenerateStory: Bool = false
-    
+
     @Binding var selectedPrompt: String
     @Binding var selectedCategory: CategoryName
     @Binding var selectedTab: Int
-    
+
+    // Derive app language once (e.g., "en", "fr", "de", "es")
+    private var appLang: String {
+        Locale.preferredLanguages.first.flatMap { String($0.prefix(2)) } ?? "en"
+    }
+
     var body: some View {
         let categories = viewModel.storyIdeaCategories
-        
+
         NavigationStack {
             VStack {
                 if categories.isEmpty {
@@ -28,14 +33,16 @@ struct StoryIdeaView: View {
                         .foregroundColor(.mainLightGrey)
                         .lineLimit(nil)
                 } else {
-                    ScrollView  {
+                    ScrollView {
                         VStack(alignment: .leading, spacing: 10) {
-                            ForEach(Array(categories.enumerated()), id: \.element.id) { index, category in
+                            ForEach(categories, id: \.id) { category in
                                 let isOpen = expandedCategories[category.id] ?? false
                                 let iconName = category.name.rawValue
-                                
+                                let localizedIdeas = category.displayIdeas(lang: appLang) // ← flatten to [String]
+
                                 StoryIdeaCard(
                                     category: category,
+                                    ideas: localizedIdeas,                 // ← pass localized strings
                                     isExpanded: isOpen,
                                     icon: iconName,
                                     onToggleExpand: {
@@ -47,10 +54,9 @@ struct StoryIdeaView: View {
                                         selectedTab      = 0
                                     }
                                 )
-                                
+
                                 if category.id != categories.last?.id {
-                                    Divider()
-                                        .background(Color.gray)
+                                    Divider().background(Color.gray.opacity(0.3))
                                 }
                             }
                         }
@@ -59,7 +65,7 @@ struct StoryIdeaView: View {
                 }
             }
             .modifier(NavigationBarModifier())
-            .navigationTitle(NSLocalizedString("storyide", comment: ""))
+            .navigationTitle(NSLocalizedString("storyide", comment: "")) // <- check key spelling
             .navigationBarTitleDisplayMode(.inline)
             .navigationBarBackButtonHidden()
             .task {
@@ -67,7 +73,9 @@ struct StoryIdeaView: View {
                     await viewModel.fetchStoryCategories()
                 }
             }
+            .refreshable {
+                await viewModel.fetchStoryCategories()
+            }
         }
     }
-    
 }
